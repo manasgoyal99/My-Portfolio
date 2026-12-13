@@ -284,6 +284,47 @@ function ProjectPreview({
             </div>
           </div>
         )}
+
+        {type === "hotel" && (
+          <div className="flex h-full flex-col justify-between p-4 sm:p-5">
+            <div className="flex items-center justify-between font-mono text-[10px] text-zinc-500">
+              <span className="flex items-center gap-1.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+                FIVE STAR HOTEL · FLASK
+              </span>
+              <span className="rounded border border-white/10 bg-white/[0.03] px-2 py-0.5 text-zinc-300">
+                HOTEL MANAGEMENT
+              </span>
+            </div>
+
+            <div className="my-auto grid grid-cols-2 gap-2.5">
+              {[
+                { label: "ROOMS", value: "Management" },
+                { label: "GUESTS", value: "Registration" },
+                { label: "BOOKINGS", value: "Reservations" },
+                { label: "BILLING", value: "12% GST" },
+              ].map((item) => (
+                <div
+                  key={item.label}
+                  className="rounded-xl border border-white/[0.07] bg-white/[0.025] p-3"
+                >
+                  <p className="font-mono text-[9px] text-zinc-500">
+                    {item.label}
+                  </p>
+                  <p className="mt-1.5 text-xs font-semibold text-zinc-100">
+                    {item.value}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex items-center justify-between border-t border-white/[0.06] pt-2.5 font-mono text-[10px] text-zinc-400">
+              <span>CHECK-IN · CHECK-OUT</span>
+              <span className="text-zinc-300">FLASK · SQLITE</span>
+            </div>
+          </div>
+        )}
+
       </div>
     </div>
   );

@@ -11,12 +11,13 @@ export interface ProjectItem {
   demoUrl: string | null;
   statusNote: string;
   previewType:
-    | "tradewise"
-    | "student"
-    | "house"
-    | "mediqueue"
-    | "voice"
-    | "ecommerce";
+  | "tradewise"
+  | "student"
+  | "house"
+  | "mediqueue"
+  | "voice"
+  | "ecommerce"
+  | "hotel";   
 }
 
 export interface PhilosophyItem {
@@ -333,6 +334,36 @@ export const PROJECTS: ProjectItem[] = [
     statusNote: "GitHub repository unavailable / not published under this project name",
     previewType: "ecommerce",
   },
+  {
+  id: "five-star-hotel",
+  title: "Five Star Hotel Management System",
+  subtitle: "Hotel Management Web Application",
+  category: "AI & Web Apps",
+  description:
+    "A Flask-based hotel management system designed to manage rooms, guest registration, reservations, check-in/check-out workflows, and automated billing with GST calculation.",
+  technologies: [
+    "Python",
+    "Flask",
+    "SQLite",
+    "HTML",
+    "CSS",
+  ],
+  features: [
+    "Room management for Standard, Deluxe, and Suite categories",
+    "Guest registration and booking management",
+    "Check-in and check-out workflow",
+    "Automated billing with 12% GST calculation",
+  ],
+  highlights: [
+    { label: "BACKEND", value: "Python Flask" },
+    { label: "DATABASE", value: "SQLite" },
+    { label: "BILLING", value: "Automated GST" },
+  ],
+  githubUrl: "https://github.com/manasgoyal99/Five_Star_Hotel",
+  demoUrl: null,
+  statusNote: "Verified public repository on GitHub",
+  previewType: "hotel",
+},
 ];
 
 export const TIMELINE_ITEMS: TimelineItem[] = [
