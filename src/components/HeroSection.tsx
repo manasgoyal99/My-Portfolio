@@ -10,9 +10,9 @@ export function HeroSection() {
   return (
     <section
       id="top"
-      className="relative flex min-h-[92vh] flex-col justify-between overflow-hidden pt-28 sm:pt-36"
+      className="relative flex min-h-[88vh] flex-col justify-between overflow-hidden pt-28 sm:min-h-[92vh] sm:pt-36"
     >
-      {/* Full-bleed Upper Header/Hero Background Photograph (scrolls away on scroll down) */}
+      {/* Full-bleed Upper Header/Hero Background Photograph — native crisp sharpness, zero milky haze over subject */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0"
@@ -22,18 +22,30 @@ export function HeroSection() {
           alt="Manas Goyal developer workspace background"
           fill
           priority
+          unoptimized
+          quality={100}
           sizes="100vw"
-          className="object-cover object-[76%_22%]"
+          className="object-cover object-[76%_20%]"
         />
 
-        {/* Mobile scrim for crisp readability */}
-        <div className="absolute inset-0 bg-[#EEF4FD]/80 dark:bg-[#0B1324]/75 lg:hidden" />
+        {/* Mobile scrim: keeps Manas visible while protecting text */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#EEF4FD]/85 via-[#EEF4FD]/60 to-[#EEF4FD]/30 dark:from-[#0B1324]/85 dark:via-[#0B1324]/60 dark:to-[#0B1324]/30 lg:hidden" />
 
-        {/* Desktop directional scrim matching the exact screenshots */}
-        <div className="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#EEF4FD]/95 via-[#EEF4FD]/75 to-transparent dark:from-[#0B1324]/92 dark:via-[#0B1324]/70 dark:to-[#0B1324]/10" />
-
-        {/* Top subtle edge scrim */}
-        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#EEF4FD]/70 to-transparent dark:from-[#0B1324]/75" />
+        {/* Desktop left-only scrim: stops cleanly before the right-side portrait & monitors so photo stays 100% sharp & vivid */}
+        <div
+          className="hidden lg:block absolute inset-0 dark:hidden"
+          style={{
+            background:
+              "linear-gradient(90deg, rgba(238,244,253,0.96) 0%, rgba(238,244,253,0.88) 32%, rgba(238,244,253,0.42) 48%, rgba(238,244,253,0) 60%)",
+          }}
+        />
+        <div
+          className="hidden lg:dark:block absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(90deg, rgba(11,19,36,0.95) 0%, rgba(11,19,36,0.86) 32%, rgba(11,19,36,0.42) 48%, rgba(11,19,36,0) 60%)",
+          }}
+        />
       </div>
 
       {/* Main Left Editorial Hero Content */}
@@ -64,7 +76,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.28 }}
-            className="mt-6 max-w-lg text-sm leading-relaxed text-[#0C2146]/85 dark:text-[#F6F2E9]/88 sm:text-base"
+            className="mt-6 max-w-lg text-sm leading-relaxed text-[#0C2146]/90 dark:text-[#F6F2E9]/90 sm:text-base"
           >
             {PERSONAL_INFO.heroDescription}
           </motion.p>
@@ -74,7 +86,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.35 }}
-            className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#0C2146]/10 bg-white/85 px-3.5 py-1.5 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-[#101C33]/90"
+            className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#0C2146]/10 bg-white/90 px-3.5 py-1.5 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-[#101C33]/90"
           >
             <span className="h-2 w-2 rounded-full bg-emerald-500" />
             <span className="text-xs font-medium text-[#0C2146] dark:text-[#F6F2E9]">
@@ -104,7 +116,7 @@ export function HeroSection() {
               href={PERSONAL_INFO.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-[#0C2146]/20 bg-white/75 px-5 py-3 text-xs font-medium text-[#0C2146] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-white dark:border-white/20 dark:bg-[#101C33]/75 dark:text-[#F6F2E9] dark:hover:bg-[#162544]"
+              className="inline-flex items-center gap-2 rounded-full border border-[#0C2146]/20 bg-white/85 px-5 py-3 text-xs font-medium text-[#0C2146] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-white dark:border-white/20 dark:bg-[#101C33]/80 dark:text-[#F6F2E9] dark:hover:bg-[#162544]"
             >
               <span>LinkedIn Profile</span>
               <ArrowUpRight size={14} />
@@ -113,8 +125,8 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Bottom Edge Serif Italic Tech Ticker Strip matching screenshots */}
-      <div className="relative z-10 w-full border-t border-[#0C2146]/10 bg-white/85 py-3.5 backdrop-blur-md dark:border-white/10 dark:bg-[#0B1324]/92">
+      {/* Bottom Edge Serif Italic Tech Ticker Strip */}
+      <div className="relative z-10 w-full border-t border-[#0C2146]/10 bg-white/90 py-3.5 backdrop-blur-md dark:border-white/10 dark:bg-[#0B1324]/92">
         <div className="animate-ticker flex items-center gap-7 px-4">
           {[...TECH_TICKER_ITEMS, ...TECH_TICKER_ITEMS].map((item, idx) => (
             <span
