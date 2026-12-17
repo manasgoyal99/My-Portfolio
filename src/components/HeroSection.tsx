@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight, Mail, MapPin, Sparkles } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 import { PERSONAL_INFO, TECH_TICKER_ITEMS } from "@/data/portfolio";
 import { GitHubIcon, LinkedInIcon } from "./SocialIcons";
 
@@ -24,9 +24,9 @@ export function HeroSection() {
       />
 
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
           {/* Left Column */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-6">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
@@ -122,83 +122,23 @@ export function HeroSection() {
             </motion.div>
           </div>
 
-          {/* Right Column: New Workspace Portrait Card */}
+          {/* Right Column: Full Workspace Photograph (without card wrapper) */}
           <motion.div
             initial={{ opacity: 0, y: 24, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 flex justify-center lg:justify-end"
+            className="lg:col-span-6 flex justify-center lg:justify-end"
           >
-            <div className="arch-card group relative w-full max-w-[400px] rounded-[26px] p-3.5">
-              <div className="mb-3 flex items-center justify-between px-1.5 font-mono text-[10px] tracking-[0.18em] text-slate-500 uppercase dark:text-slate-400">
-                <span className="inline-flex items-center gap-1.5">
-                  <Sparkles size={11} className="text-sky-600 dark:text-sky-400" />
-                  <span>AI SYSTEMS PORTFOLIO</span>
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400" />
-                  ACTIVE
-                </span>
-              </div>
-
-              <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-[18px] border border-slate-200 bg-slate-100 dark:border-slate-800/80 dark:bg-slate-950">
-                <Image
-                  src={PERSONAL_INFO.profileImage}
-                  alt="Manas Goyal at his developer workstation"
-                  fill
-                  priority
-                  sizes="(max-width: 768px) 90vw, 400px"
-                  className="object-cover object-[76%_22%] transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                />
-                <div
-                  className="pointer-events-none absolute inset-0"
-                  style={{
-                    background:
-                      "linear-gradient(180deg, rgba(6,8,13,0.03) 0%, rgba(6,8,13,0) 48%, rgba(6,8,13,0.88) 100%)",
-                  }}
-                />
-                <div className="absolute right-4 bottom-4 left-4 flex items-end justify-between gap-2">
-                  <div>
-                    <p className="text-base font-semibold tracking-tight text-white">
-                      {PERSONAL_INFO.name}
-                    </p>
-                    <p className="font-mono text-[10px] tracking-[0.14em] text-sky-300 uppercase">
-                      AI &amp; GenAI Developer
-                    </p>
-                  </div>
-                  <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-slate-950/75 px-2.5 py-1 font-mono text-[10px] text-slate-100 backdrop-blur-md">
-                    <MapPin size={11} className="text-sky-400" />
-                    {PERSONAL_INFO.location}
-                  </span>
-                </div>
-              </div>
-
-              <div className="mt-3 grid grid-cols-3 gap-2 rounded-2xl border border-slate-200 bg-slate-50/90 px-3 py-2.5 text-center dark:border-slate-800/70 dark:bg-slate-950/60">
-                <div>
-                  <p className="font-mono text-[9px] tracking-wider text-slate-500 uppercase">
-                    FOCUS
-                  </p>
-                  <p className="mt-0.5 text-xs font-semibold text-slate-800 dark:text-slate-200">
-                    AI &amp; ML
-                  </p>
-                </div>
-                <div className="border-x border-slate-200 dark:border-slate-800/80">
-                  <p className="font-mono text-[9px] tracking-wider text-slate-500 uppercase">
-                    DEGREE
-                  </p>
-                  <p className="mt-0.5 text-xs font-semibold text-slate-800 dark:text-slate-200">
-                    BCA
-                  </p>
-                </div>
-                <div>
-                  <p className="font-mono text-[9px] tracking-wider text-slate-500 uppercase">
-                    CORE
-                  </p>
-                  <p className="mt-0.5 text-xs font-semibold text-slate-800 dark:text-slate-200">
-                    Python
-                  </p>
-                </div>
-              </div>
+            <div className="w-full overflow-hidden rounded-2xl shadow-[0_24px_70px_rgba(15,23,42,0.16)] dark:shadow-[0_28px_80px_rgba(0,0,0,0.65)]">
+              <Image
+                src={PERSONAL_INFO.profileImage}
+                alt="Manas Goyal at his developer workstation"
+                width={1408}
+                height={768}
+                priority
+                sizes="(max-width: 1024px) 100vw, 560px"
+                className="block h-auto w-full object-cover transition-transform duration-500 ease-out hover:scale-[1.02]"
+              />
             </div>
           </motion.div>
         </div>
