@@ -12,66 +12,65 @@ export function ApproachSection() {
   return (
     <section
       id="approach"
-      className="relative border-t border-slate-200 py-24 dark:border-slate-800/70 sm:py-32"
+      className="relative border-t border-[#0C2146]/10 py-20 dark:border-white/10 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.55 }}
-          className="mb-12 max-w-2xl"
-        >
-          <p className="font-mono text-xs tracking-[0.22em] text-sky-600 uppercase dark:text-sky-400">
-            02 // Development Approach
-          </p>
-          <h2 className="mt-3 text-3xl font-bold tracking-[-0.02em] text-slate-900 dark:text-white sm:text-4xl">
-            Structured pipeline from raw data to working software.
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
-            Every machine learning and AI application follows an eight-step
-            engineering workflow—ensuring clean inputs, honest evaluation, and
-            usable interfaces.
-          </p>
-        </motion.div>
+        <div className="flex items-end justify-between gap-4 border-b border-[#0C2146]/10 pb-8 dark:border-white/10">
+          <div>
+            <p className="font-mono text-[11px] font-semibold tracking-[0.24em] text-[#1D63C5] uppercase dark:text-[#DFB963]">
+              ENGINEERING APPROACH
+            </p>
+            <h2 className="font-serif-display mt-2 text-4xl tracking-tight text-[#0C2146] dark:text-[#F6F2E9] sm:text-5xl">
+              From Data to{" "}
+              <span className="italic text-[#104A9C] dark:text-[#DFB963]">
+                Deployment
+              </span>
+            </h2>
+            <p className="mt-2.5 text-sm text-[#0C2146]/65 dark:text-slate-400">
+              Eight structured stages turning raw datasets and ideas into usable
+              software
+            </p>
+          </div>
+          <span aria-hidden="true" className="watermark-num text-6xl sm:text-8xl">
+            02
+          </span>
+        </div>
 
-        <div className="arch-card mb-8 rounded-[22px] p-6 sm:p-7">
+        <div className="arch-card mt-10 mb-8 rounded-[22px] p-6 sm:p-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 font-mono text-xs text-sky-600 dark:text-sky-400">
+              <div className="inline-flex items-center gap-2 font-mono text-xs text-[#104A9C] dark:text-[#DFB963]">
                 <Terminal size={14} />
                 <span>STAGE {current.step}</span>
-                <span className="text-slate-400 dark:text-slate-600">·</span>
-                <span className="text-slate-500 uppercase dark:text-slate-400">
-                  Active Focus
-                </span>
+                <span className="opacity-40">·</span>
+                <span className="uppercase opacity-75">Active Focus</span>
               </div>
-              <h3 className="mt-2 text-2xl font-bold text-slate-900 dark:text-white">
+              <h3 className="font-serif-display mt-2 text-3xl text-[#0C2146] dark:text-[#F6F2E9]">
                 {current.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="mt-2 text-sm leading-relaxed text-[#0C2146]/75 dark:text-slate-300">
                 {current.summary}
               </p>
             </div>
 
-            <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-slate-50/90 p-4 dark:border-slate-800/80 dark:bg-slate-950/70 lg:min-w-[290px]">
+            <div className="flex flex-col gap-3 rounded-2xl border border-[#0C2146]/10 bg-[#EEF4FD]/80 p-4 dark:border-white/10 dark:bg-[#0B1324]/80 lg:min-w-[290px]">
               <div>
-                <p className="font-mono text-[10px] tracking-wider text-slate-500 uppercase">
+                <p className="font-mono text-[10px] tracking-wider text-[#0C2146]/55 uppercase dark:text-slate-400">
                   PRIMARY TOOLS
                 </p>
                 <div className="mt-1.5 flex flex-wrap gap-1.5">
                   {current.tools.map((t) => (
                     <span
                       key={t}
-                      className="rounded-md border border-slate-200 bg-white px-2.5 py-1 font-mono text-[10px] text-sky-700 dark:border-slate-800 dark:bg-slate-900 dark:text-sky-300"
+                      className="rounded-md border border-[#0C2146]/10 bg-white px-2.5 py-1 font-mono text-[10px] text-[#104A9C] dark:border-white/10 dark:bg-[#10192D] dark:text-[#DFB963]"
                     >
                       {t}
                     </span>
                   ))}
                 </div>
               </div>
-              <div className="border-t border-slate-200 pt-2.5 dark:border-slate-800/80">
-                <p className="font-mono text-[10px] tracking-wider text-slate-500 uppercase">
+              <div className="border-t border-[#0C2146]/10 pt-2.5 dark:border-white/10">
+                <p className="font-mono text-[10px] tracking-wider text-[#0C2146]/55 uppercase dark:text-slate-400">
                   STAGE OUTPUT
                 </p>
                 <p className="mt-0.5 flex items-center gap-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
@@ -90,24 +89,24 @@ export function ApproachSection() {
               <motion.button
                 key={stage.step}
                 type="button"
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.45, delay: idx * 0.04 }}
+                transition={{ duration: 0.4, delay: idx * 0.04 }}
                 onClick={() => setActiveIdx(idx)}
-                className={`group relative flex flex-col justify-between rounded-2xl border p-5 text-left transition-all duration-250 cursor-pointer ${
+                className={`group flex flex-col justify-between rounded-2xl border p-5 text-left transition-all duration-250 cursor-pointer ${
                   isSelected
-                    ? "border-sky-500 bg-white shadow-[0_10px_30px_rgba(2,132,199,0.14)] dark:border-sky-400/70 dark:bg-slate-900/95 dark:shadow-[0_0_28px_rgba(56,189,248,0.14)]"
-                    : "border-slate-200 bg-white/70 hover:border-slate-300 hover:bg-white dark:border-slate-800/80 dark:bg-slate-900/45 dark:hover:border-slate-700 dark:hover:bg-slate-900/80"
+                    ? "border-[#104A9C] bg-white shadow-lg dark:border-[#DFB963] dark:bg-[#10192D]"
+                    : "border-[#0C2146]/10 bg-white/75 hover:border-[#104A9C]/40 hover:bg-white dark:border-white/10 dark:bg-[#10192D]/60 dark:hover:border-[#DFB963]/40"
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between">
                     <span
-                      className={`font-mono text-xs font-semibold ${
+                      className={`font-serif-display text-xl italic ${
                         isSelected
-                          ? "text-sky-600 dark:text-sky-400"
-                          : "text-slate-400 dark:text-slate-500"
+                          ? "text-[#104A9C] dark:text-[#DFB963]"
+                          : "text-[#0C2146]/45 dark:text-slate-500"
                       }`}
                     >
                       {stage.step}
@@ -115,24 +114,24 @@ export function ApproachSection() {
                     {idx < APPROACH_STAGES.length - 1 && (
                       <ArrowRight
                         size={13}
-                        className="text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-sky-500 dark:text-slate-600 dark:group-hover:text-sky-400"
+                        className="text-[#0C2146]/35 transition-transform group-hover:translate-x-0.5 group-hover:text-[#104A9C] dark:text-slate-500 dark:group-hover:text-[#DFB963]"
                       />
                     )}
                   </div>
 
-                  <h3 className="mt-3 text-base font-semibold text-slate-900 dark:text-white">
+                  <h3 className="mt-3 text-base font-semibold text-[#0C2146] dark:text-[#F6F2E9]">
                     {stage.title}
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400 line-clamp-3">
+                  <p className="mt-2 text-xs leading-relaxed text-[#0C2146]/65 dark:text-slate-400 line-clamp-3">
                     {stage.summary}
                   </p>
                 </div>
 
-                <div className="mt-4 flex flex-wrap gap-1 border-t border-slate-200 pt-2 dark:border-slate-800/70">
+                <div className="mt-4 flex flex-wrap gap-1.5 border-t border-[#0C2146]/10 pt-2.5 dark:border-white/10">
                   {stage.tools.slice(0, 2).map((tool) => (
                     <span
                       key={tool}
-                      className="font-mono text-[10px] text-slate-500 dark:text-slate-400"
+                      className="font-mono text-[10px] text-[#0C2146]/55 dark:text-slate-400"
                     >
                       {tool}
                     </span>

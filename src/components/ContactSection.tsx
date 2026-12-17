@@ -70,29 +70,40 @@ export function ContactSection() {
   };
 
   const inputClass =
-    "w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-sky-500 focus:outline-none dark:border-slate-800 dark:bg-[#06080d] dark:text-white dark:placeholder:text-slate-600 dark:focus:border-sky-400";
+    "w-full rounded-xl border border-[#0C2146]/15 bg-[#EEF4FD]/60 px-4 py-3 text-sm text-[#0C2146] placeholder:text-[#0C2146]/40 transition-colors focus:border-[#104A9C] focus:bg-white focus:outline-none dark:border-white/15 dark:bg-[#0B1324] dark:text-[#F6F2E9] dark:placeholder:text-slate-500 dark:focus:border-[#DFB963]";
 
   return (
     <section
       id="contact"
-      className="relative border-t border-slate-200 py-24 dark:border-slate-800/70 sm:py-32"
+      className="relative border-t border-[#0C2146]/10 py-20 dark:border-white/10 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+        <div className="flex items-end justify-between gap-4 border-b border-[#0C2146]/10 pb-8 dark:border-white/10">
+          <div>
+            <p className="font-mono text-[11px] font-semibold tracking-[0.24em] text-[#1D63C5] uppercase dark:text-[#DFB963]">
+              CONTACT
+            </p>
+            <h2 className="font-serif-display mt-2 text-4xl tracking-tight text-[#0C2146] dark:text-[#F6F2E9] sm:text-5xl">
+              Let&apos;s{" "}
+              <span className="italic text-[#104A9C] dark:text-[#DFB963]">
+                Connect
+              </span>
+            </h2>
+          </div>
+          <span aria-hidden="true" className="watermark-num text-6xl sm:text-8xl">
+            08
+          </span>
+        </div>
+
+        <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12">
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55 }}
+            transition={{ duration: 0.5 }}
             className="lg:col-span-5"
           >
-            <p className="font-mono text-xs tracking-[0.22em] text-sky-600 uppercase dark:text-sky-400">
-              08 // Contact
-            </p>
-            <h2 className="mt-3 text-3xl font-bold tracking-[-0.02em] text-slate-900 dark:text-white sm:text-4xl">
-              Let&apos;s connect and build something meaningful.
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
+            <p className="text-base leading-relaxed text-[#0C2146]/75 dark:text-slate-300">
               Open to internships, AI &amp; Machine Learning projects, technical
               discussions, and entry-level developer opportunities.
             </p>
@@ -102,15 +113,18 @@ export function ContactSection() {
                 href={PERSONAL_INFO.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="arch-card group flex items-center justify-between rounded-2xl px-4 py-3.5 text-sm text-slate-800 dark:text-slate-200"
+                className="arch-card group flex items-center justify-between rounded-2xl px-4 py-3.5 text-sm text-[#0C2146] dark:text-[#F6F2E9]"
               >
                 <span className="inline-flex items-center gap-3">
-                  <GitHubIcon size={17} className="text-sky-600 dark:text-sky-400" />
+                  <GitHubIcon
+                    size={17}
+                    className="text-[#104A9C] dark:text-[#DFB963]"
+                  />
                   <span>GitHub · @manasgoyal99</span>
                 </span>
                 <ArrowUpRight
                   size={15}
-                  className="text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-sky-600 dark:text-slate-500 dark:group-hover:text-sky-400"
+                  className="text-[#0C2146]/45 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#104A9C] dark:text-slate-400 dark:group-hover:text-[#DFB963]"
                 />
               </a>
 
@@ -118,44 +132,53 @@ export function ContactSection() {
                 href={PERSONAL_INFO.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="arch-card group flex items-center justify-between rounded-2xl px-4 py-3.5 text-sm text-slate-800 dark:text-slate-200"
+                className="arch-card group flex items-center justify-between rounded-2xl px-4 py-3.5 text-sm text-[#0C2146] dark:text-[#F6F2E9]"
               >
                 <span className="inline-flex items-center gap-3">
-                  <LinkedInIcon size={17} className="text-sky-600 dark:text-sky-400" />
+                  <LinkedInIcon
+                    size={17}
+                    className="text-[#104A9C] dark:text-[#DFB963]"
+                  />
                   <span>LinkedIn · Manas Goyal</span>
                 </span>
                 <ArrowUpRight
                   size={15}
-                  className="text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-sky-600 dark:text-slate-500 dark:group-hover:text-sky-400"
+                  className="text-[#0C2146]/45 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#104A9C] dark:text-slate-400 dark:group-hover:text-[#DFB963]"
                 />
               </a>
 
               <a
                 href={`mailto:${PERSONAL_INFO.email}`}
-                className="arch-card group flex items-center justify-between rounded-2xl px-4 py-3.5 text-sm text-slate-800 dark:text-slate-200"
+                className="arch-card group flex items-center justify-between rounded-2xl px-4 py-3.5 text-sm text-[#0C2146] dark:text-[#F6F2E9]"
               >
                 <span className="inline-flex items-center gap-3">
-                  <Mail size={17} className="text-sky-600 dark:text-sky-400" />
+                  <Mail
+                    size={17}
+                    className="text-[#104A9C] dark:text-[#DFB963]"
+                  />
                   <span className="font-mono text-xs">{PERSONAL_INFO.email}</span>
                 </span>
                 <ArrowUpRight
                   size={15}
-                  className="text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-sky-600 dark:text-slate-500 dark:group-hover:text-sky-400"
+                  className="text-[#0C2146]/45 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#104A9C] dark:text-slate-400 dark:group-hover:text-[#DFB963]"
                 />
               </a>
 
-              <div className="flex items-center gap-2 px-1 pt-1 font-mono text-xs text-slate-500">
-                <MapPin size={13} className="text-sky-600 dark:text-sky-400" />
+              <div className="flex items-center gap-2 px-1 pt-1 font-mono text-xs text-[#0C2146]/60 dark:text-slate-400">
+                <MapPin
+                  size={13}
+                  className="text-[#104A9C] dark:text-[#DFB963]"
+                />
                 <span>{PERSONAL_INFO.location}</span>
               </div>
             </div>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55, delay: 0.08 }}
+            transition={{ duration: 0.5, delay: 0.08 }}
             className="lg:col-span-7"
           >
             <form
@@ -167,7 +190,7 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="name"
-                    className="mb-2 block font-mono text-[11px] tracking-wider text-slate-600 uppercase dark:text-slate-400"
+                    className="mb-2 block font-mono text-[11px] tracking-wider text-[#0C2146]/65 uppercase dark:text-slate-400"
                   >
                     Name
                   </label>
@@ -180,7 +203,7 @@ export function ContactSection() {
                     className={inputClass}
                   />
                   {errors.name && (
-                    <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-500 dark:text-rose-400">
+                    <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-500">
                       <AlertCircle size={12} />
                       <span>{errors.name}</span>
                     </p>
@@ -190,7 +213,7 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="email"
-                    className="mb-2 block font-mono text-[11px] tracking-wider text-slate-600 uppercase dark:text-slate-400"
+                    className="mb-2 block font-mono text-[11px] tracking-wider text-[#0C2146]/65 uppercase dark:text-slate-400"
                   >
                     Email
                   </label>
@@ -205,7 +228,7 @@ export function ContactSection() {
                     className={inputClass}
                   />
                   {errors.email && (
-                    <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-500 dark:text-rose-400">
+                    <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-500">
                       <AlertCircle size={12} />
                       <span>{errors.email}</span>
                     </p>
@@ -216,7 +239,7 @@ export function ContactSection() {
               <div className="mt-5">
                 <label
                   htmlFor="subject"
-                  className="mb-2 block font-mono text-[11px] tracking-wider text-slate-600 uppercase dark:text-slate-400"
+                  className="mb-2 block font-mono text-[11px] tracking-wider text-[#0C2146]/65 uppercase dark:text-slate-400"
                 >
                   Subject
                 </label>
@@ -229,7 +252,7 @@ export function ContactSection() {
                   className={inputClass}
                 />
                 {errors.subject && (
-                  <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-500 dark:text-rose-400">
+                  <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-500">
                     <AlertCircle size={12} />
                     <span>{errors.subject}</span>
                   </p>
@@ -239,7 +262,7 @@ export function ContactSection() {
               <div className="mt-5">
                 <label
                   htmlFor="message"
-                  className="mb-2 block font-mono text-[11px] tracking-wider text-slate-600 uppercase dark:text-slate-400"
+                  className="mb-2 block font-mono text-[11px] tracking-wider text-[#0C2146]/65 uppercase dark:text-slate-400"
                 >
                   Message
                 </label>
@@ -252,7 +275,7 @@ export function ContactSection() {
                   className={`${inputClass} resize-none`}
                 />
                 {errors.message && (
-                  <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-500 dark:text-rose-400">
+                  <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-500">
                     <AlertCircle size={12} />
                     <span>{errors.message}</span>
                   </p>
@@ -262,19 +285,22 @@ export function ContactSection() {
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-sky-600 px-6 py-3 text-sm font-semibold text-white transition-all duration-250 hover:-translate-y-0.5 hover:bg-sky-500 dark:bg-sky-400 dark:text-slate-950 dark:hover:bg-sky-300 cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#104A9C] px-6 py-3 text-xs font-semibold text-white transition-all duration-250 hover:bg-[#0D3E84] dark:bg-[#DFB963] dark:text-[#0B1324] dark:hover:bg-[#E7C677] cursor-pointer"
                 >
-                  <Send size={15} />
+                  <Send size={14} />
                   <span>Send Message</span>
                 </button>
-                <span className="font-mono text-[10px] text-slate-500">
+                <span className="font-mono text-[10px] text-[#0C2146]/55 dark:text-slate-400">
                   Client-side validation · Backend integration required to send
                 </span>
               </div>
 
               {validationNotice && (
-                <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-sky-500/30 bg-sky-500/10 p-4 text-xs leading-relaxed text-sky-900 dark:border-sky-400/30 dark:text-sky-100">
-                  <Info size={16} className="mt-0.5 shrink-0 text-sky-600 dark:text-sky-400" />
+                <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-[#104A9C]/25 bg-[#EEF4FD] p-4 text-xs leading-relaxed text-[#0C2146] dark:border-[#DFB963]/30 dark:bg-[#0B1324] dark:text-[#F6F2E9]">
+                  <Info
+                    size={16}
+                    className="mt-0.5 shrink-0 text-[#104A9C] dark:text-[#DFB963]"
+                  />
                   <span>{validationNotice}</span>
                 </div>
               )}

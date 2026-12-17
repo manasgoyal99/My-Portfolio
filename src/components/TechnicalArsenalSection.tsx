@@ -16,70 +16,79 @@ export function TechnicalArsenalSection() {
   return (
     <section
       id="arsenal"
-      className="relative border-t border-slate-200 py-24 dark:border-slate-800/70 sm:py-32"
+      className="relative border-t border-[#0C2146]/10 py-20 dark:border-white/10 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs tracking-[0.22em] text-sky-600 uppercase dark:text-sky-400">
-              03 // Technical Arsenal
+        <div className="flex items-end justify-between gap-4 border-b border-[#0C2146]/10 pb-8 dark:border-white/10">
+          <div>
+            <p className="font-mono text-[11px] font-semibold tracking-[0.24em] text-[#1D63C5] uppercase dark:text-[#DFB963]">
+              TECHNICAL ARSENAL
             </p>
-            <h2 className="mt-3 text-3xl font-bold tracking-[-0.02em] text-slate-900 dark:text-white sm:text-4xl">
-              Technologies, libraries &amp; algorithms I work with.
+            <h2 className="font-serif-display mt-2 text-4xl tracking-tight text-[#0C2146] dark:text-[#F6F2E9] sm:text-5xl">
+              Tools &amp;{" "}
+              <span className="italic text-[#104A9C] dark:text-[#DFB963]">
+                Capabilities
+              </span>
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
-              Focused on tools I have actively studied and applied across
-              analytics, machine learning models, and Generative AI builds.
+            <p className="mt-2.5 text-sm text-[#0C2146]/65 dark:text-slate-400">
+              Languages, libraries, machine learning algorithms, and GenAI tools
+              studied and used in projects
             </p>
           </div>
+          <span aria-hidden="true" className="watermark-num text-6xl sm:text-8xl">
+            03
+          </span>
+        </div>
 
-          <div className="flex flex-wrap gap-2">
+        <div className="mt-8 mb-10 flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => setActiveTab("all")}
+            className={`rounded-full border px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+              activeTab === "all"
+                ? "border-[#104A9C] bg-[#104A9C] text-white dark:border-[#DFB963] dark:bg-[#DFB963] dark:text-[#0B1324]"
+                : "border-[#0C2146]/12 bg-white/75 text-[#0C2146]/70 hover:border-[#104A9C]/50 dark:border-white/10 dark:bg-[#10192D] dark:text-slate-300"
+            }`}
+          >
+            All
+          </button>
+          {ARSENAL_CATEGORIES.map((cat) => (
             <button
+              key={cat.id}
               type="button"
-              onClick={() => setActiveTab("all")}
-              className={`rounded-full border px-3.5 py-1.5 font-mono text-xs transition-colors cursor-pointer ${
-                activeTab === "all"
-                  ? "border-sky-600 bg-sky-600 font-semibold text-white dark:border-sky-400 dark:bg-sky-400 dark:text-slate-950"
-                  : "border-slate-300 bg-white text-slate-600 hover:border-sky-500/60 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-400 dark:hover:border-slate-600 dark:hover:text-white"
+              onClick={() => setActiveTab(cat.id)}
+              className={`rounded-full border px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                activeTab === cat.id
+                  ? "border-[#104A9C] bg-[#104A9C] text-white dark:border-[#DFB963] dark:bg-[#DFB963] dark:text-[#0B1324]"
+                  : "border-[#0C2146]/12 bg-white/75 text-[#0C2146]/70 hover:border-[#104A9C]/50 dark:border-white/10 dark:bg-[#10192D] dark:text-slate-300"
               }`}
             >
-              All
+              {cat.title}
             </button>
-            {ARSENAL_CATEGORIES.map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setActiveTab(cat.id)}
-                className={`rounded-full border px-3.5 py-1.5 font-mono text-xs transition-colors cursor-pointer ${
-                  activeTab === cat.id
-                    ? "border-sky-600 bg-sky-600 font-semibold text-white dark:border-sky-400 dark:bg-sky-400 dark:text-slate-950"
-                    : "border-slate-300 bg-white text-slate-600 hover:border-sky-500/60 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-400 dark:hover:border-slate-600 dark:hover:text-white"
-                }`}
-              >
-                {cat.title}
-              </button>
-            ))}
-          </div>
+          ))}
         </div>
 
         <div className="space-y-8">
           {visibleCategories.map((category) => (
             <motion.div
               key={category.id}
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.5 }}
-              className="rounded-[24px] border border-slate-200 bg-white/75 p-6 shadow-sm dark:border-slate-800/80 dark:bg-slate-900/35 dark:shadow-none sm:p-7"
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.45 }}
+              className="rounded-[24px] border border-[#0C2146]/10 bg-white/70 p-6 shadow-sm dark:border-white/10 dark:bg-[#10192D]/50 sm:p-7"
             >
-              <div className="mb-6 flex flex-col gap-1 border-b border-slate-200 pb-4 dark:border-slate-800/80 sm:flex-row sm:items-center sm:justify-between">
+              <div className="mb-6 flex flex-col gap-1 border-b border-[#0C2146]/10 pb-4 dark:border-white/10 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-2.5">
-                  <Cpu size={16} className="text-sky-600 dark:text-sky-400" />
-                  <h3 className="text-xl font-semibold text-slate-900 dark:text-white">
+                  <Cpu
+                    size={16}
+                    className="text-[#104A9C] dark:text-[#DFB963]"
+                  />
+                  <h3 className="font-serif-display text-2xl text-[#0C2146] dark:text-[#F6F2E9]">
                     {category.title}
                   </h3>
                 </div>
-                <p className="text-xs text-slate-600 dark:text-slate-400">
+                <p className="text-xs text-[#0C2146]/65 dark:text-slate-400">
                   {category.subtitle}
                 </p>
               </div>
@@ -88,12 +97,12 @@ export function TechnicalArsenalSection() {
                 {category.skills.map((skill) => (
                   <div key={skill.name} className="arch-card rounded-2xl p-4">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-semibold text-sky-700 dark:text-sky-300">
+                      <span className="font-mono text-xs font-semibold text-[#104A9C] dark:text-[#DFB963]">
                         {skill.name}
                       </span>
-                      <span className="h-1.5 w-1.5 rounded-full bg-sky-500/80 dark:bg-sky-400/70" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#104A9C]/60 dark:bg-[#DFB963]/75" />
                     </div>
-                    <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                    <p className="mt-2 text-xs leading-relaxed text-[#0C2146]/70 dark:text-slate-300">
                       {skill.note}
                     </p>
                   </div>

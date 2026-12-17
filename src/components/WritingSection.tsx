@@ -31,52 +31,58 @@ export function WritingSection() {
   return (
     <section
       id="writing"
-      className="relative border-t border-slate-200 py-24 dark:border-slate-800/70 sm:py-32"
+      className="relative border-t border-[#0C2146]/10 py-20 dark:border-white/10 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs tracking-[0.22em] text-sky-600 uppercase dark:text-sky-400">
-              07 // Writing &amp; Technical Insights
+        <div className="flex items-end justify-between gap-4 border-b border-[#0C2146]/10 pb-8 dark:border-white/10">
+          <div>
+            <p className="font-mono text-[11px] font-semibold tracking-[0.24em] text-[#1D63C5] uppercase dark:text-[#DFB963]">
+              WRITING &amp; TECHNICAL INSIGHTS
             </p>
-            <h2 className="mt-3 text-3xl font-bold tracking-[-0.02em] text-slate-900 dark:text-white sm:text-4xl">
-              Upcoming technical notes &amp; study guides.
+            <h2 className="font-serif-display mt-2 text-4xl tracking-tight text-[#0C2146] dark:text-[#F6F2E9] sm:text-5xl">
+              Notes &amp;{" "}
+              <span className="italic text-[#104A9C] dark:text-[#DFB963]">
+                Insights
+              </span>
             </h2>
-            <p className="mt-2.5 font-mono text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-2.5 text-sm text-[#0C2146]/65 dark:text-slate-400">
               Clearly marked upcoming article previews — drafts in preparation,
-              not yet published.
+              not yet published
             </p>
           </div>
-
-          <div className="flex flex-wrap gap-2">
-            {WRITING_CATEGORIES.map((category) => {
-              const active = selectedCategory === category;
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  onClick={() => setSelectedCategory(category)}
-                  className={`rounded-full border px-3.5 py-1.5 font-mono text-xs transition-colors cursor-pointer ${
-                    active
-                      ? "border-sky-600 bg-sky-600 font-semibold text-white dark:border-sky-400 dark:bg-sky-400 dark:text-slate-950"
-                      : "border-slate-300 bg-white text-slate-600 hover:border-sky-500/60 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-400 dark:hover:border-slate-600 dark:hover:text-white"
-                  }`}
-                >
-                  {category}
-                </button>
-              );
-            })}
-          </div>
+          <span aria-hidden="true" className="watermark-num text-6xl sm:text-8xl">
+            07
+          </span>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 mb-10 flex flex-wrap gap-2">
+          {WRITING_CATEGORIES.map((category) => {
+            const active = selectedCategory === category;
+            return (
+              <button
+                key={category}
+                type="button"
+                onClick={() => setSelectedCategory(category)}
+                className={`rounded-full border px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                  active
+                    ? "border-[#104A9C] bg-[#104A9C] text-white dark:border-[#DFB963] dark:bg-[#DFB963] dark:text-[#0B1324]"
+                    : "border-[#0C2146]/12 bg-white/75 text-[#0C2146]/70 hover:border-[#104A9C]/50 dark:border-white/10 dark:bg-[#10192D] dark:text-slate-300"
+                }`}
+              >
+                {category}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {visibleArticles.map((article, idx) => {
             const isExpanded = expandedId === article.id;
             return (
               <motion.article
                 key={article.id}
                 layout
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.45, delay: idx * 0.05 }}
@@ -84,33 +90,33 @@ export function WritingSection() {
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-md border border-slate-200 bg-slate-100 px-2.5 py-1 font-mono text-[10px] text-sky-700 dark:border-slate-800 dark:bg-slate-950 dark:text-sky-300">
+                    <span className="font-mono text-[10px] font-semibold tracking-wider text-[#104A9C] uppercase dark:text-[#DFB963]">
                       {article.category}
                     </span>
-                    <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 font-mono text-[10px] text-amber-700 dark:border-amber-400/25 dark:text-amber-300">
+                    <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 font-mono text-[10px] text-amber-700 dark:text-amber-300">
                       {article.status}
                     </span>
                   </div>
 
-                  <h3 className="mt-4 text-lg font-semibold leading-snug text-slate-900 dark:text-white">
+                  <h3 className="font-serif-display mt-4 text-2xl leading-snug text-[#0C2146] dark:text-[#F6F2E9]">
                     {article.title}
                   </h3>
 
-                  <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                  <p className="mt-3 text-sm leading-relaxed text-[#0C2146]/70 dark:text-slate-300">
                     {article.summary}
                   </p>
 
                   {isExpanded && (
-                    <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-950/80">
-                      <p className="mb-2 font-mono text-[10px] tracking-wider text-slate-500 uppercase">
+                    <div className="mt-4 rounded-xl border border-[#0C2146]/10 bg-[#EEF4FD] p-3.5 dark:border-white/10 dark:bg-[#0B1324]">
+                      <p className="mb-2 font-mono text-[10px] tracking-wider text-[#0C2146]/60 uppercase dark:text-slate-400">
                         Planned Outline
                       </p>
-                      <ul className="space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
+                      <ul className="space-y-1.5 text-xs text-[#0C2146]/80 dark:text-slate-300">
                         {article.outline.map((point) => (
                           <li key={point} className="flex items-start gap-2">
                             <FileText
                               size={12}
-                              className="mt-0.5 shrink-0 text-sky-600 dark:text-sky-400"
+                              className="mt-0.5 shrink-0 text-[#104A9C] dark:text-[#DFB963]"
                             />
                             <span>{point}</span>
                           </li>
@@ -120,14 +126,14 @@ export function WritingSection() {
                   )}
                 </div>
 
-                <div className="mt-6 flex items-center justify-between border-t border-slate-200 pt-4 dark:border-slate-800/80">
-                  <span className="font-mono text-[11px] text-slate-500">
+                <div className="mt-6 flex items-center justify-between border-t border-[#0C2146]/10 pt-4 dark:border-white/10">
+                  <span className="font-mono text-[11px] text-[#0C2146]/55 dark:text-slate-400">
                     Not yet published
                   </span>
                   <button
                     type="button"
                     onClick={() => toggleOutline(article)}
-                    className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-sky-600 transition-colors hover:text-sky-500 dark:text-sky-400 dark:hover:text-sky-300 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#104A9C] hover:underline dark:text-[#DFB963] cursor-pointer"
                   >
                     <BookOpen size={13} />
                     <span>{isExpanded ? "Hide outline" : "Preview outline"}</span>

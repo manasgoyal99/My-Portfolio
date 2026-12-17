@@ -3,15 +3,16 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --font-geist-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --background: #eef4fd;
+  --foreground: #0c2146;
+  --font-geist-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif-display: "Instrument Serif", "Playfair Display", Georgia, serif;
   --font-geist-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 .dark {
-  --background: #06080d;
-  --foreground: #f8fafc;
+  --background: #0b1324;
+  --foreground: #f6f2e9;
 }
 
 @theme inline {
@@ -23,28 +24,49 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #f8fafc;
-  color: #0f172a;
+  background-color: #eef4fd;
+  color: #0c2146;
   color-scheme: light;
 }
 
 html.dark {
-  background-color: #06080d;
-  color: #f8fafc;
+  background-color: #0b1324;
+  color: #f6f2e9;
   color-scheme: dark;
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-geist-sans);
   overflow-x: hidden;
   transition: background-color 300ms ease, color 300ms ease;
 }
 
+.font-serif-display {
+  font-family: var(--font-serif-display);
+}
+
+/* Ghost outline watermark index in section headers (01, 02, ...) */
+.watermark-num {
+  font-family: var(--font-serif-display);
+  font-style: italic;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(14, 79, 168, 0.18);
+  user-select: none;
+}
+
+.dark .watermark-num {
+  -webkit-text-stroke: 1px rgba(223, 185, 99, 0.2);
+}
+
 ::selection {
-  background: rgba(56, 189, 248, 0.25);
+  background: rgba(16, 74, 156, 0.22);
   color: inherit;
+}
+
+.dark ::selection {
+  background: rgba(223, 185, 99, 0.28);
 }
 
 ::-webkit-scrollbar {
@@ -61,108 +83,44 @@ body {
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #1e2d4d;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #0284c7;
+  background: #104a9c;
 }
 
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #38bdf8;
+  background: #dfb963;
 }
 
-/* Architectural glass card surface — crisp in both Light and Dark themes */
+/* Exact card surface matching reference screenshots */
 .arch-card {
   position: relative;
-  border: 1px solid rgba(15, 23, 42, 0.09);
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.96) 0%,
-    rgba(241, 245, 249, 0.9) 100%
-  );
-  box-shadow: 0 10px 30px -15px rgba(15, 23, 42, 0.12);
-  backdrop-filter: blur(12px);
-  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1),
-    background 300ms ease;
+  border: 1px solid rgba(12, 33, 70, 0.08);
+  background: #ffffff;
+  box-shadow: 0 10px 30px -16px rgba(12, 33, 70, 0.12);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms ease,
+    box-shadow 280ms ease,
+    background-color 280ms ease;
 }
 
 .dark .arch-card {
-  border: 1px solid rgba(148, 163, 184, 0.13);
-  background: linear-gradient(
-    180deg,
-    rgba(15, 21, 34, 0.88) 0%,
-    rgba(9, 13, 22, 0.96) 100%
-  );
-  box-shadow: 0 16px 40px -20px rgba(0, 0, 0, 0.7);
-}
-
-.arch-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(
-    135deg,
-    rgba(2, 132, 199, 0.35),
-    rgba(99, 102, 241, 0.1) 45%,
-    rgba(2, 132, 199, 0.22)
-  );
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.dark .arch-card::before {
-  background: linear-gradient(
-    135deg,
-    rgba(56, 189, 248, 0.34),
-    rgba(129, 140, 248, 0.08) 45%,
-    rgba(56, 189, 248, 0.2)
-  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #10192d;
+  box-shadow: 0 16px 38px -18px rgba(0, 0, 0, 0.65);
 }
 
 .arch-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(2, 132, 199, 0.35);
-  box-shadow: 0 22px 44px -18px rgba(2, 132, 199, 0.18),
-    0 12px 24px -12px rgba(15, 23, 42, 0.12);
+  border-color: rgba(16, 74, 156, 0.28);
+  box-shadow: 0 22px 44px -18px rgba(16, 74, 156, 0.18);
 }
 
 .dark .arch-card:hover {
-  border-color: rgba(56, 189, 248, 0.34);
-  box-shadow: 0 24px 54px -20px rgba(0, 0, 0, 0.85),
-    0 0 32px -14px rgba(56, 189, 248, 0.2);
-}
-
-.arch-card:hover::before {
-  opacity: 1;
-}
-
-/* Subtle blueprint grid backdrop */
-.blueprint-grid {
-  background-image: linear-gradient(
-      to right,
-      rgba(15, 23, 42, 0.045) 1px,
-      transparent 1px
-    ),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
-  background-size: 56px 56px;
-}
-
-.dark .blueprint-grid {
-  background-image: linear-gradient(
-      to right,
-      rgba(148, 163, 184, 0.045) 1px,
-      transparent 1px
-    ),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+  border-color: rgba(223, 185, 99, 0.35);
+  box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.8);
 }
 
 /* Infinite smooth tech ticker */
@@ -178,7 +136,7 @@ body {
 .animate-ticker {
   display: flex;
   width: max-content;
-  animation: tickerScroll 34s linear infinite;
+  animation: tickerScroll 36s linear infinite;
 }
 
 .animate-ticker:hover {
