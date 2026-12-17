@@ -2,6 +2,7 @@
 
 import React from "react";
 import { MotionConfig } from "framer-motion";
+import { ThemeProvider } from "./ThemeProvider";
 import { PageLoader } from "./PageLoader";
 import { Navbar } from "./Navbar";
 import { HeroSection } from "./HeroSection";
@@ -17,25 +18,27 @@ import { Footer } from "./Footer";
 
 export function PortfolioShell() {
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#06080d] text-slate-50">
-        <PageLoader />
-        <Navbar />
+    <ThemeProvider>
+      <MotionConfig reducedMotion="user">
+        <div className="relative min-h-screen bg-slate-50 text-slate-900 transition-colors duration-300 dark:bg-[#06080d] dark:text-slate-50">
+          <PageLoader />
+          <Navbar />
 
-        <main className="relative z-10">
-          <HeroSection />
-          <SelectedWorkSection />
-          <ApproachSection />
-          <TechnicalArsenalSection />
-          <AIDevelopmentSection />
-          <LearningTimelineSection />
-          <EducationSection />
-          <WritingSection />
-          <ContactSection />
-        </main>
+          <main className="relative z-10">
+            <HeroSection />
+            <SelectedWorkSection />
+            <ApproachSection />
+            <TechnicalArsenalSection />
+            <AIDevelopmentSection />
+            <LearningTimelineSection />
+            <EducationSection />
+            <WritingSection />
+            <ContactSection />
+          </main>
 
-        <Footer />
-      </div>
-    </MotionConfig>
+          <Footer />
+        </div>
+      </MotionConfig>
+    </ThemeProvider>
   );
 }

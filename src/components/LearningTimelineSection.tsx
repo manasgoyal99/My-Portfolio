@@ -48,7 +48,7 @@ export function LearningTimelineSection() {
   return (
     <section
       id="timeline"
-      className="relative border-t border-slate-800/70 py-24 sm:py-32"
+      className="relative border-t border-slate-200 py-24 dark:border-slate-800/70 sm:py-32"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <motion.div
@@ -58,13 +58,13 @@ export function LearningTimelineSection() {
           transition={{ duration: 0.55 }}
           className="mb-14 max-w-2xl"
         >
-          <p className="font-mono text-xs tracking-[0.22em] text-sky-400 uppercase">
+          <p className="font-mono text-xs tracking-[0.22em] text-sky-600 uppercase dark:text-sky-400">
             05 // Learning Timeline
           </p>
-          <h2 className="mt-3 text-3xl font-bold tracking-[-0.02em] text-white sm:text-4xl">
+          <h2 className="mt-3 text-3xl font-bold tracking-[-0.02em] text-slate-900 dark:text-white sm:text-4xl">
             Step-by-step progression into AI &amp; GenAI.
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
             From Python foundations and structured training at Excellence
             Technology to Machine Learning, Deep Learning concepts, and
             Generative AI projects.
@@ -74,13 +74,13 @@ export function LearningTimelineSection() {
         <div ref={containerRef} className="relative pl-7 sm:pl-10">
           <div
             aria-hidden="true"
-            className="absolute top-2 bottom-2 left-2.5 w-px bg-slate-800 sm:left-3.5"
+            className="absolute top-2 bottom-2 left-2.5 w-px bg-slate-200 dark:bg-slate-800 sm:left-3.5"
           />
           <div
             ref={lineRef}
             aria-hidden="true"
             style={{ transformOrigin: "top center" }}
-            className="absolute top-2 bottom-2 left-2.5 w-px bg-gradient-to-b from-sky-400 via-indigo-400 to-emerald-400 sm:left-3.5"
+            className="absolute top-2 bottom-2 left-2.5 w-px bg-gradient-to-b from-sky-500 via-indigo-500 to-emerald-500 dark:from-sky-400 dark:via-indigo-400 dark:to-emerald-400 sm:left-3.5"
           />
 
           <div className="space-y-6">
@@ -95,24 +95,24 @@ export function LearningTimelineSection() {
               >
                 <span
                   aria-hidden="true"
-                  className="absolute top-7 -left-[22px] h-2.5 w-2.5 rounded-full border border-sky-400 bg-[#06080d] shadow-[0_0_10px_rgba(56,189,248,0.45)] transition-transform duration-300 group-hover:scale-125 sm:-left-[30px]"
+                  className="absolute top-7 -left-[22px] h-2.5 w-2.5 rounded-full border border-sky-500 bg-slate-50 shadow-[0_0_10px_rgba(2,132,199,0.4)] transition-transform duration-300 group-hover:scale-125 dark:border-sky-400 dark:bg-[#06080d] dark:shadow-[0_0_10px_rgba(56,189,248,0.45)] sm:-left-[30px]"
                 />
 
                 <div className="arch-card rounded-[22px] p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-semibold tracking-[0.16em] text-sky-400 uppercase">
+                    <span className="font-mono text-xs font-semibold tracking-[0.16em] text-sky-600 uppercase dark:text-sky-400">
                       {item.stage}
                     </span>
-                    <span className="font-mono text-[11px] text-slate-400">
+                    <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
                       {item.context}
                     </span>
                   </div>
 
-                  <h3 className="mt-2 text-lg font-semibold text-white sm:text-xl">
+                  <h3 className="mt-2 text-lg font-semibold text-slate-900 dark:text-white sm:text-xl">
                     {item.title}
                   </h3>
 
-                  <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                     {item.description}
                   </p>
 
@@ -120,7 +120,7 @@ export function LearningTimelineSection() {
                     {item.focus.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-md border border-slate-800 bg-slate-950/75 px-2.5 py-1 font-mono text-[10px] text-slate-300"
+                        className="rounded-md border border-slate-200 bg-slate-100/80 px-2.5 py-1 font-mono text-[10px] text-slate-700 dark:border-slate-800 dark:bg-slate-950/75 dark:text-slate-300"
                       >
                         {tag}
                       </span>
