@@ -1,14 +1,16 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { MGLogo } from "./MGLogo";
 
-const NAV_LINKS = [
-  { label: "ABOUT ME", href: "#about" },
-  { label: "WORK", href: "#work" },
-  { label: "EXPERIENCE", href: "#experience" },
-  { label: "CONTACT", href: "#contact" },
+const NAV_ITEMS = [
+  { label: "Work", href: "#work" },
+  { label: "AI Development", href: "#ai-development" },
+  { label: "Timeline", href: "#timeline" },
+  { label: "Contact", href: "#contact" },
+  { label: "Writing", href: "#writing" },
 ];
 
 export function Navbar() {
@@ -16,22 +18,16 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 24);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleLinkClick = () => {
-    setMobileOpen(false);
-  };
-
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+      className={`fixed top-0 right-0 left-0 z-40 transition-all duration-300 ${
         scrolled
-          ? "border-b border-white/[0.08] bg-[#09090b]/85 backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.45)]"
+          ? "border-b border-slate-800/80 bg-[#06080d]/85 backdrop-blur-xl shadow-[0_10px_35px_rgba(0,0,0,0.45)]"
           : "bg-transparent"
       }`}
     >
@@ -39,82 +35,100 @@ export function Navbar() {
         <a
           href="#top"
           aria-label="Manas Goyal Home"
-          className="focus:outline-none"
+          className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded-xl"
         >
           <MGLogo />
         </a>
 
+        {/* Desktop Nav Links */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden items-center gap-8 md:flex"
+          className="hidden items-center gap-7 lg:flex"
         >
-          {NAV_LINKS.map((item) => (
+          {NAV_ITEMS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="nav-link-underline font-mono text-[11px] tracking-[0.2em] text-zinc-400 hover:text-white"
+              className="relative text-sm font-medium text-slate-400 transition-colors duration-200 hover:text-white after:absolute after:right-0 after:-bottom-1 after:left-0 after:h-[1.5px] after:origin-left after:scale-x-0 after:bg-sky-400 after:transition-transform after:duration-250 hover:after:scale-x-100"
             >
               {item.label}
             </a>
           ))}
         </nav>
 
+        {/* Right CTA + Mobile Menu Toggle */}
         <div className="flex items-center gap-3">
           <a
             href="#contact"
-            className="hidden rounded-full border border-white/20 bg-white/[0.03] px-5 py-2 font-mono text-[11px] tracking-[0.16em] text-zinc-100 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-red-500/60 hover:bg-red-500/10 hover:text-white hover:shadow-[0_0_22px_rgba(239,68,68,0.22)] sm:inline-flex"
+            className="hidden items-center gap-1.5 rounded-full border border-sky-400/35 bg-sky-400/10 px-4 py-2 font-mono text-xs font-medium text-sky-300 transition-all duration-250 hover:-translate-y-0.5 hover:border-sky-400 hover:bg-sky-400 hover:text-slate-950 sm:inline-flex"
           >
-            LET&apos;S TALK
+            <span>Let&apos;s Connect</span>
+            <ArrowUpRight size={14} />
           </a>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-zinc-200 transition-all duration-300 hover:border-red-500/50 hover:text-white md:hidden cursor-pointer"
+            aria-expanded={mobileOpen}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-slate-900/70 text-slate-200 transition-colors hover:border-sky-400/50 hover:text-white lg:hidden cursor-pointer"
           >
-            {mobileOpen ? <X size={17} /> : <Menu size={17} />}
+            {mobileOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
       </div>
 
-      {mobileOpen && (
-        <div className="border-b border-white/10 bg-[#09090b]/95 px-6 py-5 backdrop-blur-lg md:hidden">
-          <nav className="flex flex-col gap-4">
-            {NAV_LINKS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={handleLinkClick}
-                className="font-mono text-xs tracking-[0.2em] text-zinc-300 transition-colors duration-200 hover:text-red-400"
-              >
-                {item.label}
-              </a>
-            ))}
-            <a
-              href="#skills"
-              onClick={handleLinkClick}
-              className="font-mono text-xs tracking-[0.2em] text-zinc-400 transition-colors duration-200 hover:text-red-400"
+      {/* Responsive Mobile Navigation Drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25 }}
+            className="overflow-hidden border-b border-slate-800 bg-[#070a11]/95 backdrop-blur-xl lg:hidden"
+          >
+            <nav
+              aria-label="Mobile Navigation"
+              className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-5 sm:px-8"
             >
-              SKILLS
-            </a>
-            <a
-              href="#articles"
-              onClick={handleLinkClick}
-              className="font-mono text-xs tracking-[0.2em] text-zinc-400 transition-colors duration-200 hover:text-red-400"
-            >
-              NOTES
-            </a>
-            <a
-              href="#contact"
-              onClick={handleLinkClick}
-              className="mt-2 inline-flex w-fit rounded-full border border-white/25 px-5 py-2 font-mono text-[11px] tracking-[0.16em] text-white transition-colors hover:border-red-500/60 hover:bg-red-500/10"
-            >
-              LET&apos;S TALK
-            </a>
-          </nav>
-        </div>
-      )}
+              {NAV_ITEMS.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="rounded-xl px-3 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:bg-slate-800/60 hover:text-white"
+                >
+                  {item.label}
+                </a>
+              ))}
+              <div className="mt-2 border-t border-slate-800/80 pt-3 flex items-center justify-between gap-3">
+                <a
+                  href="#approach"
+                  onClick={() => setMobileOpen(false)}
+                  className="text-xs font-mono text-slate-400 hover:text-sky-400"
+                >
+                  Approach
+                </a>
+                <a
+                  href="#arsenal"
+                  onClick={() => setMobileOpen(false)}
+                  className="text-xs font-mono text-slate-400 hover:text-sky-400"
+                >
+                  Arsenal
+                </a>
+                <a
+                  href="#education"
+                  onClick={() => setMobileOpen(false)}
+                  className="text-xs font-mono text-slate-400 hover:text-sky-400"
+                >
+                  Education
+                </a>
+              </div>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

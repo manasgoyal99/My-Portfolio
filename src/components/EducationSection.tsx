@@ -2,58 +2,68 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { GraduationCap, MapPin } from "lucide-react";
-import { EDUCATION_ITEMS } from "@/data/portfolio";
-import { SectionHeader } from "./SectionHeader";
+import { Award, GraduationCap, MapPin } from "lucide-react";
+import { EDUCATION_RECORDS } from "@/data/portfolio";
 
 export function EducationSection() {
   return (
     <section
       id="education"
-      className="relative border-t border-white/[0.07] py-24 sm:py-28"
+      className="relative border-t border-slate-800/70 py-24 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <SectionHeader
-          index="06"
-          label="EDUCATION"
-          title="Academic background & training."
-        />
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55 }}
+          className="mb-12 max-w-2xl"
+        >
+          <p className="font-mono text-xs tracking-[0.22em] text-sky-400 uppercase">
+            06 // Education &amp; Training
+          </p>
+          <h2 className="mt-3 text-3xl font-bold tracking-[-0.02em] text-white sm:text-4xl">
+            Academic foundation &amp; technical training.
+          </h2>
+        </motion.div>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {EDUCATION_ITEMS.map((edu, idx) => (
+          {EDUCATION_RECORDS.map((record, idx) => (
             <motion.div
-              key={edu.degree}
-              initial={{ opacity: 0, y: 20 }}
+              key={record.degree}
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className={`hud-card group rounded-[22px] p-6 sm:p-7 ${
-                edu.isPlaceholder ? "border-dashed border-white/15" : ""
-              }`}
+              transition={{ duration: 0.45, delay: idx * 0.08 }}
+              className="arch-card rounded-[22px] p-6 sm:p-7"
             >
-              <div className="flex items-start justify-between gap-3">
-                <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#0b0b0e] text-zinc-300 transition-colors duration-300 group-hover:border-red-500/40 group-hover:text-red-400">
-                  <GraduationCap size={18} />
-                </div>
-                <span className="rounded-full border border-white/10 bg-[#0b0b0e] px-3 py-1 font-mono text-[10px] text-zinc-400">
-                  {edu.duration}
+              <div className="flex items-center justify-between gap-3">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-slate-950 text-sky-400">
+                  {idx === 0 ? (
+                    <GraduationCap size={19} />
+                  ) : (
+                    <Award size={19} />
+                  )}
+                </span>
+                <span className="rounded-full border border-slate-800 bg-slate-950 px-3 py-1 font-mono text-[10px] tracking-wider text-sky-300 uppercase">
+                  {record.type}
                 </span>
               </div>
 
-              <h3 className="mt-5 text-lg font-semibold text-white">
-                {edu.degree}
+              <h3 className="mt-5 text-xl font-semibold text-white">
+                {record.degree}
               </h3>
-              <p className="mt-1 text-sm font-medium text-zinc-300">
-                {edu.institution}
+              <p className="mt-1.5 text-sm font-medium text-slate-300">
+                {record.institution}
               </p>
 
-              <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-                {edu.notes}
+              <p className="mt-3 text-sm leading-relaxed text-slate-400">
+                {record.details}
               </p>
 
-              <div className="mt-5 flex items-center gap-1.5 font-mono text-[11px] text-zinc-500">
-                <MapPin size={12} className="text-red-400" />
-                <span>{edu.location}</span>
+              <div className="mt-5 flex items-center gap-1.5 border-t border-slate-800/80 pt-4 font-mono text-[11px] text-slate-500">
+                <MapPin size={12} className="text-sky-400" />
+                <span>{record.location}</span>
               </div>
             </motion.div>
           ))}

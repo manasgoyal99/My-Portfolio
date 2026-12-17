@@ -1,48 +1,41 @@
 "use client";
 
-import React, { useState } from "react";
-import { IntroPreloader } from "./IntroPreloader";
-import { ParticleBackground } from "./ParticleBackground";
-import { SpiderWebSystem } from "./SpiderWebSystem";
+import React from "react";
+import { MotionConfig } from "framer-motion";
+import { PageLoader } from "./PageLoader";
 import { Navbar } from "./Navbar";
 import { HeroSection } from "./HeroSection";
-import { AboutSection } from "./AboutSection";
-import { PhilosophySection } from "./PhilosophySection";
-import { SkillsSection } from "./SkillsSection";
-import { ProjectsSection } from "./ProjectsSection";
-import { TimelineSection } from "./TimelineSection";
+import { SelectedWorkSection } from "./SelectedWorkSection";
+import { ApproachSection } from "./ApproachSection";
+import { TechnicalArsenalSection } from "./TechnicalArsenalSection";
+import { AIDevelopmentSection } from "./AIDevelopmentSection";
+import { LearningTimelineSection } from "./LearningTimelineSection";
 import { EducationSection } from "./EducationSection";
-import { ArticlesSection } from "./ArticlesSection";
+import { WritingSection } from "./WritingSection";
 import { ContactSection } from "./ContactSection";
 import { Footer } from "./Footer";
 
 export function PortfolioShell() {
-  const [introDone, setIntroDone] = useState(false);
-
   return (
-    <div className="relative min-h-screen bg-[#09090b] text-zinc-100">
-      <IntroPreloader onComplete={() => setIntroDone(true)} />
-      <ParticleBackground />
-      <SpiderWebSystem />
-      <Navbar />
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen bg-[#06080d] text-slate-50">
+        <PageLoader />
+        <Navbar />
 
-      <main
-        className={`relative z-10 transition-opacity duration-500 ${
-          introDone ? "opacity-100" : "opacity-95"
-        }`}
-      >
-        <HeroSection />
-        <AboutSection />
-        <PhilosophySection />
-        <SkillsSection />
-        <ProjectsSection />
-        <TimelineSection />
-        <EducationSection />
-        <ArticlesSection />
-        <ContactSection />
-      </main>
+        <main className="relative z-10">
+          <HeroSection />
+          <SelectedWorkSection />
+          <ApproachSection />
+          <TechnicalArsenalSection />
+          <AIDevelopmentSection />
+          <LearningTimelineSection />
+          <EducationSection />
+          <WritingSection />
+          <ContactSection />
+        </main>
 
-      <Footer />
-    </div>
+        <Footer />
+      </div>
+    </MotionConfig>
   );
 }
