@@ -103,12 +103,12 @@ export function HeroSection() {
           >
             <a
               href="#work"
-              className="group inline-flex items-center gap-2 rounded-full bg-[#104A9C] px-6 py-3 text-xs font-semibold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0D3E84] dark:bg-[#DFB963] dark:text-[#0B1324] dark:hover:bg-[#E7C677]"
+              className="group inline-flex items-center gap-2 rounded-full bg-[#104A9C] px-6 py-3 text-xs font-semibold text-white shadow-md transition-colors duration-250 hover:bg-[#0D3E84] dark:bg-[#DFB963] dark:text-[#0B1324] dark:hover:bg-[#E7C677]"
             >
               <span>Explore My Work</span>
               <ArrowRight
                 size={15}
-                className="transition-transform duration-300 group-hover:translate-x-1"
+                className="transition-transform duration-250 group-hover:translate-x-1"
               />
             </a>
 
@@ -116,7 +116,7 @@ export function HeroSection() {
               href={PERSONAL_INFO.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-[#0C2146]/20 bg-white/85 px-5 py-3 text-xs font-medium text-[#0C2146] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-white dark:border-white/20 dark:bg-[#101C33]/80 dark:text-[#F6F2E9] dark:hover:bg-[#162544]"
+              className="inline-flex items-center gap-2 rounded-full border border-[#0C2146]/20 bg-white/85 px-5 py-3 text-xs font-medium text-[#0C2146] backdrop-blur-md transition-colors duration-250 hover:bg-white dark:border-white/20 dark:bg-[#101C33]/80 dark:text-[#F6F2E9] dark:hover:bg-[#162544]"
             >
               <span>LinkedIn Profile</span>
               <ArrowUpRight size={14} />

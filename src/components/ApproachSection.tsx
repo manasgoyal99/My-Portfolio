@@ -27,8 +27,8 @@ export function ApproachSection() {
               </span>
             </h2>
             <p className="mt-2.5 text-sm text-[#0C2146]/65 dark:text-slate-400">
-              Eight structured stages turning raw datasets and ideas into usable
-              software
+              Eight structured stages turning raw datasets and ideas into
+              deployed machine learning applications
             </p>
           </div>
           <span aria-hidden="true" className="watermark-num text-6xl sm:text-8xl">
@@ -36,14 +36,15 @@ export function ApproachSection() {
           </span>
         </div>
 
+        {/* Active Stage Inspector Banner */}
         <div className="arch-card mt-10 mb-8 rounded-[22px] p-6 sm:p-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-2 font-mono text-xs text-[#104A9C] dark:text-[#DFB963]">
                 <Terminal size={14} />
-                <span>STAGE {current.step}</span>
+                <span>STEP {current.step} OF 08</span>
                 <span className="opacity-40">·</span>
-                <span className="uppercase opacity-75">Active Focus</span>
+                <span className="uppercase opacity-75">Active Stage</span>
               </div>
               <h3 className="font-serif-display mt-2 text-3xl text-[#0C2146] dark:text-[#F6F2E9]">
                 {current.title}
@@ -53,10 +54,10 @@ export function ApproachSection() {
               </p>
             </div>
 
-            <div className="flex flex-col gap-3 rounded-2xl border border-[#0C2146]/10 bg-[#EEF4FD]/80 p-4 dark:border-white/10 dark:bg-[#0B1324]/80 lg:min-w-[290px]">
+            <div className="flex flex-col gap-3 rounded-2xl border border-[#0C2146]/10 bg-[#EEF4FD]/80 p-4 dark:border-white/10 dark:bg-[#0B1324]/80 lg:min-w-[300px]">
               <div>
                 <p className="font-mono text-[10px] tracking-wider text-[#0C2146]/55 uppercase dark:text-slate-400">
-                  PRIMARY TOOLS
+                  STAGE TECHNOLOGIES &amp; TAGS
                 </p>
                 <div className="mt-1.5 flex flex-wrap gap-1.5">
                   {current.tools.map((t) => (
@@ -80,9 +81,45 @@ export function ApproachSection() {
               </div>
             </div>
           </div>
+
+          {/* Connected Step Progress Bar */}
+          <div className="mt-6 hidden items-center gap-2 border-t border-[#0C2146]/10 pt-5 dark:border-white/10 md:flex">
+            {APPROACH_STAGES.map((stage, idx) => {
+              const active = idx === activeIdx;
+              const passed = idx <= activeIdx;
+              return (
+                <React.Fragment key={stage.step}>
+                  <button
+                    type="button"
+                    onClick={() => setActiveIdx(idx)}
+                    aria-label={`Select step ${stage.step}: ${stage.title}`}
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono text-[10px] font-semibold transition-colors cursor-pointer ${
+                      active
+                        ? "bg-[#104A9C] text-white dark:bg-[#DFB963] dark:text-[#0B1324]"
+                        : passed
+                        ? "border border-[#104A9C]/50 bg-[#104A9C]/10 text-[#104A9C] dark:border-[#DFB963]/50 dark:bg-[#DFB963]/15 dark:text-[#DFB963]"
+                        : "border border-[#0C2146]/15 text-[#0C2146]/55 hover:border-[#104A9C] dark:border-white/15 dark:text-slate-400 dark:hover:border-[#DFB963]"
+                    }`}
+                  >
+                    {stage.step}
+                  </button>
+                  {idx < APPROACH_STAGES.length - 1 && (
+                    <span
+                      className={`h-0.5 flex-1 rounded-full transition-colors ${
+                        idx < activeIdx
+                          ? "bg-[#104A9C] dark:bg-[#DFB963]"
+                          : "bg-[#0C2146]/10 dark:bg-white/10"
+                      }`}
+                    />
+                  )}
+                </React.Fragment>
+              );
+            })}
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {/* 8 Connected Stage Cards — Full descriptions and all tags shown crisply */}
+        <div className="relative grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {APPROACH_STAGES.map((stage, idx) => {
             const isSelected = idx === activeIdx;
             return (
@@ -94,27 +131,27 @@ export function ApproachSection() {
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.4, delay: idx * 0.04 }}
                 onClick={() => setActiveIdx(idx)}
-                className={`group flex flex-col justify-between rounded-2xl border p-5 text-left transition-all duration-250 cursor-pointer ${
+                className={`arch-card group flex flex-col justify-between rounded-2xl border p-5 text-left transition-colors duration-250 cursor-pointer ${
                   isSelected
-                    ? "border-[#104A9C] bg-white shadow-lg dark:border-[#DFB963] dark:bg-[#10192D]"
-                    : "border-[#0C2146]/10 bg-white/75 hover:border-[#104A9C]/40 hover:bg-white dark:border-white/10 dark:bg-[#10192D]/60 dark:hover:border-[#DFB963]/40"
+                    ? "border-[#104A9C] bg-white shadow-lg dark:border-[#DFB963] dark:bg-[#131e36]"
+                    : "border-[#0C2146]/10 bg-white/85 dark:border-white/10 dark:bg-[#10192D]"
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between">
                     <span
-                      className={`font-serif-display text-xl italic ${
+                      className={`font-serif-display text-2xl italic ${
                         isSelected
                           ? "text-[#104A9C] dark:text-[#DFB963]"
-                          : "text-[#0C2146]/45 dark:text-slate-500"
+                          : "text-[#0C2146]/50 dark:text-slate-400"
                       }`}
                     >
                       {stage.step}
                     </span>
                     {idx < APPROACH_STAGES.length - 1 && (
                       <ArrowRight
-                        size={13}
-                        className="text-[#0C2146]/35 transition-transform group-hover:translate-x-0.5 group-hover:text-[#104A9C] dark:text-slate-500 dark:group-hover:text-[#DFB963]"
+                        size={14}
+                        className="text-[#0C2146]/35 transition-colors group-hover:text-[#104A9C] dark:text-slate-500 dark:group-hover:text-[#DFB963]"
                       />
                     )}
                   </div>
@@ -122,16 +159,16 @@ export function ApproachSection() {
                   <h3 className="mt-3 text-base font-semibold text-[#0C2146] dark:text-[#F6F2E9]">
                     {stage.title}
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[#0C2146]/65 dark:text-slate-400 line-clamp-3">
+                  <p className="mt-2 text-xs leading-relaxed text-[#0C2146]/70 dark:text-slate-300">
                     {stage.summary}
                   </p>
                 </div>
 
-                <div className="mt-4 flex flex-wrap gap-1.5 border-t border-[#0C2146]/10 pt-2.5 dark:border-white/10">
-                  {stage.tools.slice(0, 2).map((tool) => (
+                <div className="mt-4 flex flex-wrap gap-1.5 border-t border-[#0C2146]/10 pt-3 dark:border-white/10">
+                  {stage.tools.map((tool) => (
                     <span
                       key={tool}
-                      className="font-mono text-[10px] text-[#0C2146]/55 dark:text-slate-400"
+                      className="rounded-md border border-[#0C2146]/10 bg-[#EEF4FD] px-2 py-0.5 font-mono text-[10px] text-[#0C2146]/80 dark:border-white/10 dark:bg-[#0B1324] dark:text-slate-300"
                     >
                       {tool}
                     </span>

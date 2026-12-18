@@ -20,11 +20,10 @@ export interface ProjectItem {
   previewType:
     | "voice"
     | "mediqueue"
-    | "tradewise"
+    | "stock"
     | "house"
     | "student"
-    | "hotel"
-    | "medihistory";
+    | "hotel";
 }
 
 export interface ApproachStage {
@@ -177,36 +176,37 @@ export const PROJECTS: ProjectItem[] = [
     previewType: "mediqueue",
   },
   {
-    id: "tradewise",
-    title: "TradeWise – Stock Market Analytics Dashboard",
-    subtitle: "Interactive Financial & Market Data Dashboard",
-    category: "Data Analytics",
+    id: "stock-market-prediction",
+    title: "Stock Market Prediction",
+    subtitle: "Machine Learning Financial Forecasting App",
+    category: "Machine Learning",
     description:
-      "An interactive stock market analytics dashboard built to track historical trends, visualize OHLC price movements, and compute market indicators from live financial data.",
+      "A machine learning stock market prediction application analyzing historical price trends, moving averages, and market indicators with interactive visual forecasts.",
     technologies: [
       "Python",
       "Pandas",
       "NumPy",
-      "Yahoo Finance",
-      "Plotly",
+      "Scikit-learn",
       "Matplotlib",
+      "Seaborn",
       "Streamlit",
+      "Yahoo Finance",
     ],
     features: [
-      "Live & historical stock market data integration via Yahoo Finance",
-      "Interactive candlestick charts and trend lines powered by Plotly",
-      "Moving averages and statistical analysis computed with Pandas & NumPy",
+      "Historical market data retrieval and feature preparation with Yahoo Finance & Pandas",
+      "Exploratory trend, volatility, and correlation charts via Matplotlib & Seaborn",
+      "Supervised ML price trend modeling with Scikit-learn inside an interactive Streamlit UI",
     ],
     highlights: [
       { label: "DATA", value: "Yahoo Finance" },
-      { label: "CHARTS", value: "Plotly + Matplotlib" },
-      { label: "UI", value: "Streamlit" },
+      { label: "ML STACK", value: "Scikit-learn" },
+      { label: "INTERFACE", value: "Streamlit App" },
     ],
-    githubUrl: "https://github.com/manasgoyal99/TradeWise",
+    githubUrl: "https://github.com/manasgoyal99/Stock_Market_Prediction",
     demoUrl: null,
     status: "Completed",
-    statusNote: "Public GitHub repository verified",
-    previewType: "tradewise",
+    statusNote: "GitHub repository linked",
+    previewType: "stock",
   },
   {
     id: "house-price-prediction",
@@ -286,30 +286,6 @@ export const PROJECTS: ProjectItem[] = [
     statusNote: "Public GitHub repository verified",
     previewType: "hotel",
   },
-  {
-    id: "medihistory-ai",
-    title: "MediHistory AI",
-    subtitle: "AI Medical History & Insights Concept",
-    category: "AI & GenAI",
-    description:
-      "An upcoming AI-assisted medical history summarization and retrieval concept designed to organize patient history notes cleanly for quick review.",
-    technologies: ["Python", "LangChain", "RAG", "NLP Fundamentals", "Flask"],
-    features: [
-      "Structured medical history ingestion and context retrieval design",
-      "Planned RAG-based Q&A over uploaded clinical text records",
-      "Focused on clarity, privacy awareness, and practical usability",
-    ],
-    highlights: [
-      { label: "STATUS", value: "In Development" },
-      { label: "FOCUS", value: "RAG & NLP" },
-      { label: "REPOSITORY", value: "Not Yet Published" },
-    ],
-    githubUrl: null,
-    demoUrl: null,
-    status: "In Progress",
-    statusNote: "In progress — public repository not yet published on GitHub",
-    previewType: "medihistory",
-  },
 ];
 
 export const APPROACH_STAGES: ApproachStage[] = [
@@ -317,65 +293,65 @@ export const APPROACH_STAGES: ApproachStage[] = [
     step: "01",
     title: "Problem Understanding",
     summary:
-      "Clarify the real-world goal, define inputs and expected outputs, and decide whether rule-based logic, ML, or GenAI fits best.",
+      "Understand the real-world problem, define objectives, identify inputs and outputs, and determine the appropriate solution.",
     tools: ["Goal Framing", "Metric Definition"],
-    output: "Clear problem statement",
+    output: "Clear problem definition & success metrics",
   },
   {
     step: "02",
     title: "Data Collection",
     summary:
-      "Gather structured datasets, CSVs, SQL tables, or live API feeds such as Yahoo Finance with attention to schema consistency.",
-    tools: ["Python", "SQL", "Yahoo Finance"],
-    output: "Raw dataset ready for inspection",
+      "Collect structured datasets, CSV files, SQL databases, and live API data.",
+    tools: ["Python", "SQL", "APIs"],
+    output: "Structured raw dataset ready for inspection",
   },
   {
     step: "03",
     title: "Data Cleaning",
     summary:
-      "Handle missing values, duplicate records, inconsistent data types, and outliers before any analysis or modeling begins.",
+      "Handle missing values, duplicate records, inconsistent data types, and outliers.",
     tools: ["Pandas", "NumPy"],
-    output: "Reliable, clean dataset",
+    output: "Clean, reliable dataset",
   },
   {
     step: "04",
     title: "Exploratory Data Analysis",
     summary:
-      "Visualize distributions, correlations, and trends to uncover meaningful patterns and spot potential data leakage early.",
-    tools: ["Matplotlib", "Seaborn", "Plotly"],
-    output: "Visual insights & hypotheses",
+      "Analyze distributions, correlations, patterns, and trends using visualizations.",
+    tools: ["Matplotlib", "Seaborn"],
+    output: "Visual patterns & feature hypotheses",
   },
   {
     step: "05",
     title: "Feature Engineering",
     summary:
-      "Transform raw columns into informative numerical/categorical features, apply scaling, and reduce noise when needed.",
-    tools: ["Scikit-learn", "PCA", "Encoding"],
+      "Select important features, encode categorical variables, scale numerical values, and prepare meaningful inputs.",
+    tools: ["Feature Selection", "Encoding", "Scaling"],
     output: "Model-ready feature matrix",
   },
   {
     step: "06",
     title: "Model Development",
     summary:
-      "Start with clean baselines (Linear/Logistic Regression) before comparing KNN, Trees, Random Forest, SVM, or clustering.",
-    tools: ["Scikit-learn", "Supervised & Unsupervised ML"],
+      "Select suitable Machine Learning algorithms and train models using appropriate techniques.",
+    tools: ["Scikit-learn", "TensorFlow", "Machine Learning"],
     output: "Trained candidate models",
   },
   {
     step: "07",
     title: "Model Evaluation",
     summary:
-      "Validate model generalization using train/test splits, cross-validation, accuracy/F1, or regression error metrics.",
-    tools: ["Confusion Matrix", "RMSE / R²", "Regularization"],
-    output: "Verified model performance",
+      "Evaluate model performance using suitable metrics and improve the model through experimentation.",
+    tools: ["Accuracy", "Precision", "Recall", "RMSE", "R²"],
+    output: "Validated & tuned model performance",
   },
   {
     step: "08",
-    title: "Application Development",
+    title: "Deployment",
     summary:
-      "Wrap the model or AI workflow inside an intuitive web interface so users can actually interact with it in the browser.",
-    tools: ["Flask", "Streamlit", "LangChain / Ollama"],
-    output: "Usable software application",
+      "Deploy the final model using an interactive interface or web application.",
+    tools: ["Flask", "Streamlit", "FastAPI", "Deployment"],
+    output: "Live interactive web application",
   },
 ];
 
@@ -489,7 +465,7 @@ export const ARSENAL_CATEGORIES: ArsenalCategory[] = [
       },
       {
         name: "Streamlit",
-        note: "Rapid interactive data apps and ML dashboards like TradeWise and Predictors.",
+        note: "Rapid interactive data apps and ML dashboards like Stock Market Prediction and Predictors.",
       },
       {
         name: "Git",
@@ -644,7 +620,7 @@ export const TIMELINE_STAGES: TimelineStage[] = [
     title: "Real-World AI Projects",
     context: "Shipping Interactive Applications",
     description:
-      "Built practical applications across domains—TradeWise, AI Voice Studio, MediQueue, House & Student ML predictors, and Five Star Hotel Management.",
+      "Built practical applications across domains—Stock Market Prediction, AI Voice Studio, MediQueue, House & Student ML predictors, and Five Star Hotel Management.",
     focus: ["Flask", "Streamlit", "SQLite", "Edge TTS"],
   },
   {
@@ -652,8 +628,8 @@ export const TIMELINE_STAGES: TimelineStage[] = [
     title: "Continuous Learning",
     context: "Ongoing BCA & AI Exploration",
     description:
-      "Continuously refining engineering habits, developing upcoming projects like MediHistory AI, and deepening practical AI application skills.",
-    focus: ["BCA Studies", "MediHistory AI", "Daily Practice"],
+      "Continuously refining engineering habits, building new Machine Learning applications, and deepening practical AI & GenAI skills.",
+    focus: ["BCA Studies", "AI & GenAI", "Daily Practice"],
   },
 ];
 
@@ -705,13 +681,13 @@ export const WRITING_PREVIEWS: WritingPreview[] = [
   },
   {
     id: "eda-stock-visuals",
-    title: "Turning Raw Financial Data into Clear Visual Dashboards",
+    title: "Turning Raw Financial Data into Clear Visual Forecasts",
     category: "Data Analysis",
     status: "Upcoming Preview",
     summary:
-      "Lessons learned building TradeWise with Yahoo Finance, Pandas rolling averages, Matplotlib, and interactive Plotly charts.",
+      "Lessons learned building Stock Market Prediction with Yahoo Finance, Pandas rolling averages, Matplotlib, and Seaborn visualizations.",
     outline: [
-      "Choosing interactive Plotly views vs. static summaries",
+      "Choosing trend and distribution charts with Matplotlib & Seaborn",
       "Computing moving averages cleanly with Pandas",
       "Designing uncluttered layouts in Streamlit",
     ],
@@ -739,7 +715,7 @@ export const WRITING_PREVIEWS: WritingPreview[] = [
     outline: [
       "Core pieces of a basic RAG pipeline",
       "Why local testing with Ollama helps rapid experimentation",
-      "Lessons shaping upcoming builds like MediHistory AI",
+      "Lessons shaping upcoming AI & LLM prototypes",
     ],
   },
 ];
