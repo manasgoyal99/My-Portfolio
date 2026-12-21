@@ -40,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-full bg-[#EEF4FD] text-[#0C2146] dark:bg-[#0B1324] dark:text-[#F6F2E9] flex flex-col selection:bg-[#DFB963]/30">
+      <body className="min-h-full bg-[#EEF4FD] text-[#0C2146] dark:bg-[#060913] dark:text-[#F4F7FF] flex flex-col selection:bg-cyan-400/25">
         {children}
       </body>
     </html>

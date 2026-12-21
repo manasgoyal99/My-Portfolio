@@ -4,12 +4,22 @@ export type ProjectCategory =
   | "Data Analytics"
   | "Web Apps";
 
+export type SmartFilterTag =
+  | "ML"
+  | "DL"
+  | "GenAI"
+  | "Python"
+  | "Web Development";
+
 export interface ProjectItem {
   id: string;
   title: string;
   subtitle: string;
   category: ProjectCategory;
+  smartFilters: SmartFilterTag[];
+  accentHex: string;
   description: string;
+  problemSolved: string;
   technologies: string[];
   features: string[];
   highlights: { label: string; value: string }[];
@@ -125,8 +135,12 @@ export const PROJECTS: ProjectItem[] = [
     title: "AI Voice Studio",
     subtitle: "Text-to-Speech & Translation Application",
     category: "AI & GenAI",
+    smartFilters: ["GenAI", "Python", "Web Development"],
+    accentHex: "#22D3EE",
     description:
       "An interactive AI speech and translation web application that converts written text into natural-sounding audio across languages right inside the browser.",
+    problemSolved:
+      "Eliminates language barriers and manual voiceover friction by combining multi-language translation and natural neural speech synthesis in one streamlined web interface.",
     technologies: [
       "Python",
       "Flask",
@@ -156,8 +170,12 @@ export const PROJECTS: ProjectItem[] = [
     title: "MediQueue",
     subtitle: "Hospital Queue & Management Application",
     category: "Web Apps",
+    smartFilters: ["Python", "Web Development"],
+    accentHex: "#10B981",
     description:
       "A Flask-based hospital queue and patient workflow system built to organize patient check-ins, consultation queues, and clinical scheduling.",
+    problemSolved:
+      "Reduces waiting room confusion and manual token tracking by giving clinic staff and patients clear, real-time queue status and consultation visibility.",
     technologies: ["Python", "Flask", "HTML", "CSS"],
     features: [
       "Structured Flask routing for patient registration and queue flow",
@@ -180,8 +198,12 @@ export const PROJECTS: ProjectItem[] = [
     title: "Stock Market Prediction",
     subtitle: "Machine Learning Financial Forecasting App",
     category: "Machine Learning",
+    smartFilters: ["ML", "Python"],
+    accentHex: "#8B5CF6",
     description:
       "A machine learning stock market prediction application analyzing historical price trends, moving averages, and market indicators with interactive visual forecasts.",
+    problemSolved:
+      "Transforms noisy historical equity time-series data into clear moving-average visualizations and supervised ML trend forecasts inside an interactive dashboard.",
     technologies: [
       "Python",
       "Pandas",
@@ -213,8 +235,12 @@ export const PROJECTS: ProjectItem[] = [
     title: "House Price Prediction",
     subtitle: "Machine Learning Regression Application",
     category: "Machine Learning",
+    smartFilters: ["ML", "Python"],
+    accentHex: "#3B82F6",
     description:
       "A supervised machine learning regression application estimating residential property prices from key housing attributes via an interactive Streamlit interface.",
+    problemSolved:
+      "Helps buyers and analysts turn multi-attribute residential specifications into instant, data-driven property price estimates without manual spreadsheet modeling.",
     technologies: ["Python", "Pandas", "NumPy", "Scikit-learn", "Streamlit"],
     features: [
       "Data preprocessing, feature engineering, and numerical scaling",
@@ -237,8 +263,12 @@ export const PROJECTS: ProjectItem[] = [
     title: "Student Pass/Fail Prediction",
     subtitle: "Machine Learning Classification Application",
     category: "Machine Learning",
+    smartFilters: ["ML", "Python"],
+    accentHex: "#F59E0B",
     description:
       "A classification application predicting student pass/fail outcomes from academic and study indicators using Logistic Regression and Scikit-learn.",
+    problemSolved:
+      "Identifies students at risk early based on study habits and attendance metrics so educators or learners can take proactive academic action.",
     technologies: [
       "Python",
       "Pandas",
@@ -267,8 +297,12 @@ export const PROJECTS: ProjectItem[] = [
     title: "Five Star Hotel Management System",
     subtitle: "Full-Workflow Hotel Booking & Billing App",
     category: "Web Apps",
+    smartFilters: ["Python", "Web Development"],
+    accentHex: "#DFB963",
     description:
       "A Flask and SQLite hotel management application built to manage room categories, guest registration, reservations, check-in/check-out workflows, and automated GST billing.",
+    problemSolved:
+      "Replaces error-prone paper logs with an end-to-end digital reservation ledger tracking room availability, check-ins, and accurate 12% GST invoice generation.",
     technologies: ["Python", "Flask", "SQLite", "HTML", "CSS"],
     features: [
       "Room inventory management for Standard, Deluxe, and Suite tiers",
@@ -359,7 +393,7 @@ export const ARSENAL_CATEGORIES: ArsenalCategory[] = [
   {
     id: "programming",
     title: "Programming",
-    subtitle: "Core languages for logic, scripting, and structured queries",
+    subtitle: "Core languages for AI pipelines, backend logic, and web UIs",
     skills: [
       {
         name: "Python",
@@ -369,28 +403,9 @@ export const ARSENAL_CATEGORIES: ArsenalCategory[] = [
         name: "SQL",
         note: "Writing structured queries, filtering, joins, and aggregations for relational data.",
       },
-    ],
-  },
-  {
-    id: "data-analysis",
-    title: "Data Analysis",
-    subtitle: "Data manipulation, numerical computation, and visual storytelling",
-    skills: [
       {
-        name: "NumPy",
-        note: "Fast vectorized array math and numerical transformations.",
-      },
-      {
-        name: "Pandas",
-        note: "Cleaning, reshaping, grouping, and analyzing tabular datasets.",
-      },
-      {
-        name: "Matplotlib",
-        note: "Custom plots, trend lines, and exploratory diagnostic charts.",
-      },
-      {
-        name: "Seaborn",
-        note: "Statistical visualizations including heatmaps, distributions, and pair plots.",
+        name: "JavaScript",
+        note: "Client-side audio controls, interactive browser flows, and modern React interfaces.",
       },
     ],
   },
@@ -398,59 +413,89 @@ export const ARSENAL_CATEGORIES: ArsenalCategory[] = [
     id: "machine-learning",
     title: "Machine Learning",
     subtitle:
-      "Supervised, unsupervised, dimensionality reduction, and association techniques",
+      "Supervised, unsupervised, feature engineering, and dimensionality techniques",
     skills: [
       {
         name: "Scikit-learn",
         note: "End-to-end preprocessing, pipelines, model training, and evaluation.",
       },
       {
-        name: "Linear Regression",
-        note: "Predicting continuous targets with interpretable linear relationships.",
+        name: "Regression",
+        note: "Predicting continuous targets with Linear Regression, Ridge & Lasso regularization.",
       },
       {
-        name: "Logistic Regression",
-        note: "Binary and multi-class classification with probability outputs.",
+        name: "Classification",
+        note: "Binary and multi-class models using Logistic Regression, KNN, Decision Trees, Random Forest, Naive Bayes & SVM.",
       },
       {
-        name: "KNN",
-        note: "Distance-based classification and regression using nearest neighbors.",
+        name: "Clustering",
+        note: "Unsupervised segmentation and dimensionality reduction with K-Means, DBSCAN, PCA, and Apriori.",
       },
       {
-        name: "Decision Trees",
-        note: "Rule-based splitting for interpretable classification and regression.",
+        name: "Feature Engineering",
+        note: "Feature selection, encoding, numerical scaling, and Pandas/NumPy data preparation.",
       },
       {
-        name: "Random Forest",
-        note: "Bagged tree ensembles reducing variance and improving stability.",
+        name: "Pandas & NumPy",
+        note: "Vectorized array math, cleaning, reshaping, grouping, and exploratory analysis.",
       },
       {
-        name: "Naive Bayes",
-        note: "Probabilistic classification well-suited for text and baseline tasks.",
+        name: "Matplotlib & Seaborn",
+        note: "Custom trend charts, heatmaps, distributions, and diagnostic visualizations.",
+      },
+    ],
+  },
+  {
+    id: "deep-learning",
+    title: "Deep Learning",
+    subtitle: "Neural architectures, multi-layer perceptrons, and DL frameworks",
+    skills: [
+      {
+        name: "Neural Networks",
+        note: "Forward propagation, activation functions, loss optimization, and layered representation learning.",
       },
       {
-        name: "SVM",
-        note: "Margin-maximizing classifiers with linear and kernel boundaries.",
+        name: "MLP",
+        note: "Multi-Layer Perceptron architectures for non-linear classification and regression tasks.",
       },
       {
-        name: "Ridge and Lasso",
-        note: "L2 and L1 regularization to prevent overfitting and select features.",
+        name: "TensorFlow",
+        note: "Exploring tensor graphs, model training loops, and deep learning experimentation.",
       },
       {
-        name: "PCA",
-        note: "Dimensionality reduction projecting high-dimensional features cleanly.",
+        name: "Keras",
+        note: "Rapid high-level neural network layer composition, compilation, and validation.",
+      },
+    ],
+  },
+  {
+    id: "generative-ai",
+    title: "Generative AI",
+    subtitle: "Large language models, retrieval architectures, and prompt workflows",
+    skills: [
+      {
+        name: "LLMs",
+        note: "Working with open-weight and hosted large language models including local testing via Ollama.",
       },
       {
-        name: "K-Means",
-        note: "Centroid-based unsupervised clustering for pattern discovery.",
+        name: "LangChain",
+        note: "Composing structured prompt templates, chains, and retrieval workflows.",
       },
       {
-        name: "DBSCAN",
-        note: "Density-based clustering capable of handling noise and arbitrary shapes.",
+        name: "RAG",
+        note: "Retrieval-Augmented Generation grounding LLM answers with external source documents.",
       },
       {
-        name: "Apriori",
-        note: "Association rule mining to discover frequent item relationships.",
+        name: "Embeddings",
+        note: "Dense vector representations capturing semantic meaning across text chunks and queries.",
+      },
+      {
+        name: "Vector Databases",
+        note: "Indexing and similarity search concepts for fast semantic context lookup in RAG systems.",
+      },
+      {
+        name: "Prompt Engineering",
+        note: "Structured system instructions, few-shot patterns, and reliable output formatting.",
       },
     ],
   },
@@ -468,6 +513,10 @@ export const ARSENAL_CATEGORIES: ArsenalCategory[] = [
         note: "Rapid interactive data apps and ML dashboards like Stock Market Prediction and Predictors.",
       },
       {
+        name: "Next.js",
+        note: "React App Router framework with TypeScript and Tailwind CSS powering this portfolio.",
+      },
+      {
         name: "Git",
         note: "Tracking code history, branching, and safe iteration workflows.",
       },
@@ -476,47 +525,41 @@ export const ARSENAL_CATEGORIES: ArsenalCategory[] = [
         note: "Hosting open-source repositories, documentation, and deployment pipelines.",
       },
       {
-        name: "VS Code",
-        note: "Daily code editor for Python, Flask, and frontend development.",
-      },
-      {
-        name: "Jupyter Notebook",
-        note: "Interactive environment for EDA, model experiments, and visual analysis.",
-      },
-    ],
-  },
-  {
-    id: "ai-genai",
-    title: "AI & GenAI",
-    subtitle: "Modern language workflows, retrieval, and local LLM experimentation",
-    skills: [
-      {
-        name: "Generative AI Fundamentals",
-        note: "Understanding foundation models, prompting patterns, and generative workflows.",
-      },
-      {
-        name: "NLP Fundamentals",
-        note: "Text cleaning, tokenization, embeddings concepts, and speech/translation integration.",
-      },
-      {
-        name: "LangChain",
-        note: "Composing chains, prompt templates, and retrieval pipelines.",
-      },
-      {
-        name: "RAG",
-        note: "Retrieval-Augmented Generation grounding responses with external documents.",
-      },
-      {
-        name: "Ollama",
-        note: "Running and testing open-weight LLMs locally for private experimentation.",
-      },
-      {
-        name: "LLM Application Development",
-        note: "Building practical Python wrappers and interfaces around language models.",
+        name: "VS Code & Jupyter",
+        note: "Daily environments for Python scripting, interactive EDA, and model experimentation.",
       },
     ],
   },
 ];
+
+export const ABOUT_PROFILE = {
+  eyebrow: "ABOUT ME",
+  heading: "Engineering Practical AI From First Principles",
+  summary:
+    "I am Manas Goyal, a BCA undergraduate from Haryana studying in Punjab, India, focused on building practical Artificial Intelligence, Machine Learning, Deep Learning, and Generative AI software.",
+  pillars: [
+    {
+      title: "Technical Background",
+      tag: "FOUNDATION",
+      text: "Grounded in Python, SQL, Pandas, NumPy, and web engineering with Flask, Streamlit, and Next.js—turning analytical notebooks into usable software.",
+    },
+    {
+      title: "Learning Journey",
+      tag: "ACADEMICS & TRAINING",
+      text: "Pursuing my Bachelor of Computer Applications (BCA) at Maharaja Ranjit Singh Punjab Technical University, Bathinda, paired with structured Python and ML training at Excellence Technology.",
+    },
+    {
+      title: "AI & GenAI Focus",
+      tag: "CORE INTERESTS",
+      text: "Exploring supervised & unsupervised Machine Learning, Neural Networks (TensorFlow / Keras), and Generative AI workflows spanning LangChain, RAG, Embeddings, and local LLMs via Ollama.",
+    },
+    {
+      title: "Professional Goals",
+      tag: "DIRECTION",
+      text: "Focused on internships and entry-level AI/ML Engineering roles where I can build reliable models, ship clean full-stack AI tools, and solve real-world problems.",
+    },
+  ],
+};
 
 export const AI_DEV_PILLARS: AIDevPillar[] = [
   {

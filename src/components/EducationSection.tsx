@@ -25,7 +25,7 @@ export function EducationSection() {
             </h2>
           </div>
           <span aria-hidden="true" className="watermark-num text-6xl sm:text-8xl">
-            06
+            07
           </span>
         </div>
 

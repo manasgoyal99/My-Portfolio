@@ -53,7 +53,7 @@ export function AIDevelopmentSection() {
             </p>
           </div>
           <span aria-hidden="true" className="watermark-num text-6xl sm:text-8xl">
-            04
+            05
           </span>
         </div>
 

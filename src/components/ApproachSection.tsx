@@ -32,7 +32,7 @@ export function ApproachSection() {
             </p>
           </div>
           <span aria-hidden="true" className="watermark-num text-6xl sm:text-8xl">
-            02
+            03
           </span>
         </div>
 

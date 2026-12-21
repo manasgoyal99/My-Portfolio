@@ -35,7 +35,7 @@ export function PageLoader() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, y: -12 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-[#EEF4FD] px-6 text-[#0C2146] dark:bg-[#0B1324] dark:text-[#F6F2E9]"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-[#EEF4FD] px-6 text-[#0C2146] dark:bg-[#060913] dark:text-[#F4F7FF]"
         >
           {/* Subtle atmospheric aura */}
           <div
