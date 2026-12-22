@@ -1,78 +1,180 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import Image from "next/image";
+import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import {
-  ArrowRight,
-  Cpu,
-  FileText,
-  Mail,
-  MapPin,
-  Pause,
-  Play,
-  SkipForward,
-  Sparkles,
-} from "lucide-react";
-import { PERSONAL_INFO, PROJECTS } from "@/data/portfolio";
-import { GitHubIcon, LinkedInIcon } from "./SocialIcons";
+import { Pause, Play, SkipForward } from "lucide-react";
+import { PERSONAL_INFO } from "@/data/portfolio";
 
 interface PageLoaderProps {
   visible: boolean;
   onClose: () => void;
-  onOpenResume?: () => void;
 }
 
-const INTRO_DURATION_MS = 7200;
+const INTRO_DURATION_MS = 5600;
 
-export function PageLoader({
-  visible,
-  onClose,
-  onOpenResume,
-}: PageLoaderProps) {
+export function PageLoader({ visible, onClose }: PageLoaderProps) {
   const prefersReduced = useReducedMotion();
   const [isPlaying, setIsPlaying] = useState(true);
   const [progress, setProgress] = useState(0);
-  const [isFlipped, setIsFlipped] = useState(false);
-  const [tilt, setTilt] = useState({ rx: 0, ry: -6 });
-  const [hoveredHex, setHoveredHex] = useState<string | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const isPlayingRef = useRef(isPlaying);
 
-  // Reset timeline cleanly whenever intro opens
+  useEffect(() => {
+    isPlayingRef.current = isPlaying;
+  }, [isPlaying]);
+
+  // Animated 60fps Canvas recreation of Pinterest Reference 2 (https://pin.it/3eOb2hVoH):
+  // Futuristic dark studio holographic AI telemetry wall with glowing cyan circular core & purple corridor lighting
   useEffect(() => {
     if (!visible) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
 
+    let width = 0;
+    let height = 0;
     let rafId = 0;
-    let last = performance.now();
+    const startTime = performance.now();
     let elapsed = 0;
-    let didAutoFlip = false;
+    let lastTime = startTime;
 
-    const tick = (now: number) => {
-      const dt = now - last;
-      last = now;
+    const resize = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(width * dpr));
+      canvas.height = Math.max(1, Math.floor(height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
 
-      if (isPlaying && !prefersReduced) {
+    resize();
+    window.addEventListener("resize", resize);
+
+    const draw = (now: number) => {
+      const dt = Math.min(now - lastTime, 50);
+      lastTime = now;
+
+      if (isPlayingRef.current && !prefersReduced) {
         elapsed += dt;
         const pct = Math.min(elapsed / INTRO_DURATION_MS, 1);
         setProgress(pct);
-
-        // Dramatic mid-sequence 360 metallic spin inspired by Pinterest Ref 2 (at ~58%)
-        if (pct > 0.56 && !didAutoFlip) {
-          didAutoFlip = true;
-          setIsFlipped((prev) => !prev);
-        }
-
         if (pct >= 1) {
           onClose();
           return;
         }
       }
 
-      rafId = requestAnimationFrame(tick);
+      const t = elapsed * 0.001;
+      const pct = Math.min(elapsed / INTRO_DURATION_MS, 1);
+
+      // Deep black obsidian studio backdrop
+      ctx.fillStyle = "#03050B";
+      ctx.fillRect(0, 0, width, height);
+
+      // Camera push-in zoom effect matching reference framing
+      const camZoom = 1 + pct * 0.12;
+      const camX = (pct - 0.5) * -18;
+
+      ctx.save();
+      ctx.translate(width / 2 + camX, height / 2);
+      ctx.scale(camZoom, camZoom);
+      ctx.translate(-width / 2, -height / 2);
+
+      // Right neon corridor rim light (blue/violet strips from reference 3eOb2hVoH)
+      const corridorGrad = ctx.createLinearGradient(width * 0.72, 0, width, height);
+      corridorGrad.addColorStop(0, "rgba(59, 130, 246, 0.02)");
+      corridorGrad.addColorStop(0.5, "rgba(139, 92, 246, 0.16)");
+      corridorGrad.addColorStop(1, "rgba(56, 189, 248, 0.12)");
+      ctx.fillStyle = corridorGrad;
+      ctx.fillRect(width * 0.75, 0, width * 0.25, height);
+
+      // Neon vertical corridor light bar
+      const barX = width * 0.9;
+      ctx.fillStyle = "rgba(139, 92, 246, 0.55)";
+      ctx.fillRect(barX, height * 0.12, 2, height * 0.76);
+
+      // Center holographic AI Glass Wall glow
+      const cx = width * 0.5;
+      const cy = height * 0.48;
+      const coreRadius = Math.min(width, height) * 0.21;
+
+      const aura = ctx.createRadialGradient(cx, cy, coreRadius * 0.1, cx, cy, coreRadius * 2.3);
+      aura.addColorStop(0, "rgba(56, 189, 248, 0.24)");
+      aura.addColorStop(0.45, "rgba(59, 130, 246, 0.12)");
+      aura.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = aura;
+      ctx.fillRect(0, 0, width, height);
+
+      // Outer glass screen grid frame
+      const panelW = Math.min(width * 0.84, 900);
+      const panelH = Math.min(height * 0.7, 520);
+      const px = cx - panelW / 2;
+      const py = cy - panelH / 2;
+
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.24)";
+      ctx.lineWidth = 1.2;
+      ctx.strokeRect(px, py, panelW, panelH);
+
+      // Left holographic equalizer bars inside glass wall (visible in 3eOb2hVoH frames 00:00–00:04)
+      const barsX = px + panelW * 0.06;
+      const barsY = cy - 40;
+      for (let i = 0; i < 16; i++) {
+        const barH = (Math.sin(t * 3.2 + i * 0.6) * 0.4 + 0.55) * 68;
+        ctx.fillStyle =
+          i % 3 === 0 ? "rgba(139, 92, 246, 0.7)" : "rgba(56, 189, 248, 0.65)";
+        ctx.fillRect(barsX + i * 9, barsY + (68 - barH), 5, barH);
+      }
+
+      // Rotating segmented holographic AI dial rings
+      const rings = [
+        { r: coreRadius, speed: 0.45, dash: [24, 10], color: "rgba(56, 189, 248, 0.72)", w: 2 },
+        { r: coreRadius * 0.78, speed: -0.68, dash: [14, 12], color: "rgba(99, 102, 241, 0.68)", w: 2.4 },
+        { r: coreRadius * 0.56, speed: 0.95, dash: [8, 8], color: "rgba(56, 189, 248, 0.88)", w: 1.5 },
+      ];
+
+      rings.forEach((ring) => {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(t * ring.speed);
+        ctx.beginPath();
+        ctx.setLineDash(ring.dash);
+        ctx.arc(0, 0, ring.r, 0, Math.PI * 2);
+        ctx.strokeStyle = ring.color;
+        ctx.lineWidth = ring.w;
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // Central activation pulse (matches glowing ring pulse at 00:02-00:04)
+      const pulse = 1 + Math.sin(t * 4) * 0.08;
+      ctx.beginPath();
+      ctx.arc(cx, cy, coreRadius * 0.28 * pulse, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(56, 189, 248, 0.16)";
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "rgba(186, 230, 253, 0.85)";
+      ctx.stroke();
+
+      // Right holographic telemetry lines
+      const rightX = px + panelW * 0.74;
+      for (let r = 0; r < 6; r++) {
+        const lineW = (0.45 + 0.45 * Math.abs(Math.sin(t * 1.4 + r))) * (panelW * 0.18);
+        ctx.fillStyle = r % 2 === 0 ? "rgba(56, 189, 248, 0.45)" : "rgba(167, 139, 250, 0.4)";
+        ctx.fillRect(rightX, cy - 55 + r * 20, lineW, 4);
+      }
+
+      ctx.restore();
+      rafId = requestAnimationFrame(draw);
     };
 
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [visible, isPlaying, prefersReduced, onClose]);
+    rafId = requestAnimationFrame(draw);
+
+    return () => {
+      window.removeEventListener("resize", resize);
+      cancelAnimationFrame(rafId);
+    };
+  }, [visible, prefersReduced, onClose]);
 
   useEffect(() => {
     if (!visible) return;
@@ -83,70 +185,39 @@ export function PageLoader({
     return () => window.removeEventListener("keydown", onKey);
   }, [visible, onClose]);
 
-  const handlePassMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (prefersReduced) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({
-      rx: Math.round(-py * 18),
-      ry: Math.round(px * 24),
-    });
-  };
-
-  const resetPassTilt = () => setTilt({ rx: 0, ry: -6 });
-
-  const introProjects = PROJECTS.slice(0, 4);
-
   return (
     <AnimatePresence>
       {visible && (
         <motion.div
-          key="cinematic-digital-pass-intro"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0, scale: 1.04 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          key="holographic-cinematic-intro"
+          initial={{ opacity: 1 }}
+          exit={{ opacity: 0, scale: 1.05 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           role="dialog"
           aria-modal="true"
-          aria-label="Manas Goyal Cinematic Portfolio Intro"
-          className="fixed inset-0 z-[80] flex flex-col justify-between overflow-y-auto bg-[#04060D] px-4 py-5 text-white sm:px-8 sm:py-6"
+          aria-label="Manas Goyal Cinematic Opening"
+          className="fixed inset-0 z-[80] flex flex-col justify-between overflow-hidden bg-[#03050B] text-white"
         >
-          {/* Ambient Blue / Purple / Cyan Mesh Glow */}
-          <div
+          {/* Fullscreen 60fps Holographic Telemetry Canvas */}
+          <canvas
+            ref={canvasRef}
             aria-hidden="true"
-            className="pointer-events-none fixed inset-0 overflow-hidden"
-          >
-            <div
-              className="absolute -top-28 -left-24 h-[460px] w-[460px] rounded-full opacity-30 blur-[120px]"
-              style={{
-                background:
-                  "radial-gradient(circle, rgba(59,130,246,0.55) 0%, transparent 70%)",
-              }}
-            />
-            <div
-              className="absolute -right-24 -bottom-24 h-[460px] w-[460px] rounded-full opacity-30 blur-[120px]"
-              style={{
-                background:
-                  "radial-gradient(circle, rgba(139,92,246,0.55) 0%, transparent 70%)",
-              }}
-            />
-          </div>
+            className="pointer-events-none absolute inset-0 h-full w-full"
+          />
 
-          {/* Top Controls Bar */}
-          <div className="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[10px] tracking-[0.18em] text-slate-300 uppercase backdrop-blur-md">
-              <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-pulse" />
-              <span>CINEMATIC INTRO · DIGITAL PASS</span>
-            </div>
+          {/* Top Controls */}
+          <div className="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between px-5 pt-6 sm:px-8">
+            <span className="font-mono text-[10px] tracking-[0.24em] text-sky-300/90 uppercase">
+              INITIALIZING AI PORTFOLIO
+            </span>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2.5">
               {!prefersReduced && (
                 <button
                   type="button"
                   onClick={() => setIsPlaying((p) => !p)}
-                  aria-label={isPlaying ? "Pause intro sequence" : "Play intro sequence"}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 font-mono text-[11px] text-slate-200 transition-colors hover:border-cyan-400/60 hover:text-cyan-300 cursor-pointer"
+                  aria-label={isPlaying ? "Pause intro" : "Play intro"}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/50 px-3.5 py-1.5 font-mono text-[11px] text-slate-200 backdrop-blur-md transition-colors hover:border-blue-400 cursor-pointer"
                 >
                   {isPlaying ? <Pause size={12} /> : <Play size={12} />}
                   <span>{isPlaying ? "Pause" : "Play"}</span>
@@ -156,7 +227,7 @@ export function PageLoader({
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white text-[#04060D] px-4 py-1.5 font-mono text-[11px] font-semibold transition-transform hover:scale-[1.03] cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white px-4 py-1.5 font-mono text-[11px] font-semibold text-[#03050B] transition-transform hover:scale-[1.03] cursor-pointer"
               >
                 <span>Skip Intro</span>
                 <SkipForward size={12} />
@@ -164,328 +235,43 @@ export function PageLoader({
             </div>
           </div>
 
-          {/* Center 3-Column Obsidian Bento Showcase (Reference 2 Composition) */}
-          <div className="relative z-10 mx-auto my-auto grid w-full max-w-6xl grid-cols-1 gap-4 py-5 lg:grid-cols-12 lg:gap-5">
-            {/* LEFT COLUMN: Identity, Role Tags, Location & Entry CTAs */}
-            <motion.div
-              initial={{ opacity: 0, x: -24 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.7, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-col justify-between gap-4 lg:col-span-4"
+          {/* Center Editorial Identity Overlay */}
+          <div className="relative z-20 mx-auto flex max-w-2xl flex-col items-center px-6 text-center pointer-events-none">
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.25 }}
+              className="font-mono text-[11px] tracking-[0.26em] text-sky-300 uppercase"
             >
-              <div className="rounded-[24px] border border-white/10 bg-[#0B0E18]/90 p-6 backdrop-blur-xl">
-                <span className="font-mono text-xs text-slate-400">
-                  {PERSONAL_INFO.handle}
-                </span>
-                <h1 className="mt-3 text-3xl leading-[1.05] font-bold tracking-tight text-white sm:text-4xl">
-                  Hello!
-                  <span className="block bg-gradient-to-r from-white via-sky-200 to-violet-300 bg-clip-text text-transparent">
-                    I&apos;m Manas
-                  </span>
-                </h1>
+              {PERSONAL_INFO.role}
+            </motion.p>
 
-                <p className="mt-4 text-xs leading-relaxed text-slate-300 sm:text-sm">
-                  <strong className="font-semibold text-white">
-                    AI/ML Developer
-                  </strong>{" "}
-                  | Python Developer | Aspiring GenAI Engineer focused on
-                  machine learning models, neural pipelines, and practical AI
-                  applications.
-                </p>
-
-                <div className="mt-5 flex flex-wrap gap-1.5">
-                  {[
-                    "Python",
-                    "Machine Learning",
-                    "Deep Learning",
-                    "GenAI",
-                    "LangChain",
-                    "TensorFlow",
-                  ].map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-lg border border-white/12 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] text-slate-200"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Location Radar Card + CTA Pills */}
-              <div className="rounded-[24px] border border-white/10 bg-[#0B0E18]/90 p-5 backdrop-blur-xl">
-                <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3">
-                  <div>
-                    <p className="flex items-center gap-1.5 text-xs font-semibold text-white">
-                      <MapPin size={12} className="text-sky-400" />
-                      <span>{PERSONAL_INFO.location}</span>
-                    </p>
-                    <p className="mt-0.5 font-mono text-[10px] text-slate-400">
-                      Haryana · Open to AI/ML Roles
-                    </p>
-                  </div>
-                  <span className="relative flex h-6 w-6 items-center justify-center rounded-full bg-sky-500/15">
-                    <span className="h-2.5 w-2.5 rounded-full bg-sky-400 shadow-[0_0_12px_rgba(56,189,248,0.9)]" />
-                  </span>
-                </div>
-
-                <div className="mt-4 flex items-center gap-2.5">
-                  <button
-                    type="button"
-                    onClick={onClose}
-                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-xs font-semibold text-[#04060D] transition-transform hover:scale-[1.02] cursor-pointer"
-                  >
-                    <span>Enter Portfolio</span>
-                    <ArrowRight size={14} />
-                  </button>
-
-                  {onOpenResume && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        onClose();
-                        onOpenResume();
-                      }}
-                      aria-label="Preview Resume"
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-xs font-semibold text-white transition-colors hover:border-cyan-400 cursor-pointer"
-                    >
-                      CV
-                    </button>
-                  )}
-                </div>
-              </div>
-            </motion.div>
-
-            {/* CENTER COLUMN: 3D Hanging & Spinning Digital ID Pass with Manas's Real Portrait */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.88 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-              onMouseMove={handlePassMove}
-              onMouseLeave={resetPassTilt}
-              onClick={() => setIsFlipped((prev) => !prev)}
-              className="relative flex min-h-[380px] flex-col items-center justify-center overflow-hidden rounded-[26px] border border-white/10 bg-[#080B14]/95 p-6 lg:col-span-4 lg:min-h-[470px] cursor-pointer"
-              style={{
-                backgroundImage:
-                  "radial-gradient(rgba(148,163,184,0.16) 1px, transparent 1px)",
-                backgroundSize: "18px 18px",
-                perspective: "1100px",
-              }}
+            <motion.h1
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.45 }}
+              className="font-serif-display mt-3 text-5xl tracking-tight text-white drop-shadow-[0_10px_30px_rgba(0,0,0,0.9)] sm:text-7xl"
             >
-              {/* Subtle Blue/Violet Spotlight Behind Pass */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute h-72 w-72 rounded-full opacity-45 blur-3xl"
-                style={{
-                  background:
-                    "radial-gradient(circle, rgba(56,189,248,0.45) 0%, rgba(139,92,246,0.35) 55%, transparent 75%)",
-                }}
-              />
-
-              {/* Lanyard Strap + Clasp */}
-              <div
-                aria-hidden="true"
-                className="relative z-10 flex flex-col items-center"
-              >
-                <div className="h-7 w-7 rounded-t-lg border-x border-t border-white/20 bg-gradient-to-b from-slate-700/80 to-slate-900" />
-                <div className="h-3 w-10 rounded-full border border-white/25 bg-slate-800 shadow-md" />
-              </div>
-
-              {/* 3D Animated Digital Pass Card */}
-              <motion.div
-                animate={{
-                  rotateX: tilt.rx,
-                  rotateY: tilt.ry + (isFlipped ? 360 : 0),
-                }}
-                transition={{
-                  rotateX: { type: "spring", stiffness: 180, damping: 18 },
-                  rotateY: { duration: 0.9, ease: [0.22, 1, 0.36, 1] },
-                }}
-                className="relative z-10 -mt-1 w-[235px] overflow-hidden rounded-[22px] border border-white/25 bg-gradient-to-br from-[#1B2542] via-[#10162B] to-[#080B14] p-3 shadow-[0_28px_70px_rgba(0,0,0,0.85)] sm:w-[255px]"
-              >
-                {/* Metallic Holographic Sheen Header */}
-                <div className="flex items-center justify-between rounded-xl bg-gradient-to-r from-sky-500/25 via-indigo-500/20 to-violet-500/25 px-3 py-2">
-                  <span className="font-mono text-[10px] font-bold tracking-[0.22em] text-white">
-                    MANAS.AI
-                  </span>
-                  <span className="rounded-full border border-white/20 bg-white/10 px-2 py-0.5 font-mono text-[9px] text-cyan-200">
-                    VERIFIED
-                  </span>
-                </div>
-
-                {/* Real Untouched Suit Portrait Frame */}
-                <div className="relative mt-2.5 h-[225px] w-full overflow-hidden rounded-2xl border border-white/15 bg-[#0C1222]">
-                  <Image
-                    src={PERSONAL_INFO.passImage}
-                    alt="Manas Goyal portrait pass"
-                    fill
-                    priority
-                    unoptimized
-                    sizes="260px"
-                    className="object-cover object-top"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080B14]/70 via-transparent to-transparent"
-                  />
-                  <div className="absolute right-2.5 bottom-2.5 left-2.5 flex items-end justify-between">
-                    <div>
-                      <p className="text-xs font-bold tracking-tight text-white">
-                        {PERSONAL_INFO.name}
-                      </p>
-                      <p className="font-mono text-[9px] text-cyan-300 uppercase">
-                        AI / ML Developer
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-
-              <p className="relative z-10 mt-4 text-center font-mono text-[10px] tracking-[0.18em] text-slate-400 uppercase">
-                Digital Pass · Move or Click to Flip
-              </p>
-            </motion.div>
-
-            {/* RIGHT COLUMN: Hexagon Social Hub & Featured Projects */}
-            <motion.div
-              initial={{ opacity: 0, x: 24 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.7, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-col justify-between gap-4 lg:col-span-4"
-            >
-              {/* Top: Hexagon Social / Core Grid */}
-              <div className="rounded-[24px] border border-white/10 bg-[#0B0E18]/90 p-5 backdrop-blur-xl">
-                <div className="mb-3 flex items-center justify-between">
-                  <span className="font-mono text-[10px] tracking-[0.18em] text-slate-400 uppercase">
-                    CONNECT &amp; PROFILES
-                  </span>
-                  <span className="font-mono text-[10px] text-cyan-300">
-                    {hoveredHex ?? "Hover Node"}
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-3 gap-2.5">
-                  <a
-                    href={PERSONAL_INFO.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onMouseEnter={() => setHoveredHex("GitHub")}
-                    onMouseLeave={() => setHoveredHex(null)}
-                    className="flex h-16 flex-col items-center justify-center gap-1 rounded-2xl border border-white/10 bg-white/[0.04] text-slate-200 transition-all hover:scale-105 hover:border-cyan-400/60 hover:bg-white/[0.08]"
-                  >
-                    <GitHubIcon size={17} />
-                    <span className="font-mono text-[9px]">GitHub</span>
-                  </a>
-
-                  <a
-                    href={PERSONAL_INFO.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onMouseEnter={() => setHoveredHex("LinkedIn")}
-                    onMouseLeave={() => setHoveredHex(null)}
-                    className="flex h-16 flex-col items-center justify-center gap-1 rounded-2xl border border-white/10 bg-white/[0.04] text-slate-200 transition-all hover:scale-105 hover:border-sky-400/60 hover:bg-white/[0.08]"
-                  >
-                    <LinkedInIcon size={17} />
-                    <span className="font-mono text-[9px]">LinkedIn</span>
-                  </a>
-
-                  <a
-                    href={`mailto:${PERSONAL_INFO.email}`}
-                    onMouseEnter={() => setHoveredHex("Email")}
-                    onMouseLeave={() => setHoveredHex(null)}
-                    className="flex h-16 flex-col items-center justify-center gap-1 rounded-2xl border border-white/10 bg-white/[0.04] text-slate-200 transition-all hover:scale-105 hover:border-violet-400/60 hover:bg-white/[0.08]"
-                  >
-                    <Mail size={16} />
-                    <span className="font-mono text-[9px]">Email</span>
-                  </a>
-
-                  <button
-                    type="button"
-                    onClick={onClose}
-                    onMouseEnter={() => setHoveredHex("ML Pipeline")}
-                    onMouseLeave={() => setHoveredHex(null)}
-                    className="flex h-16 flex-col items-center justify-center gap-1 rounded-2xl border border-white/10 bg-white/[0.04] text-slate-200 transition-all hover:scale-105 hover:border-cyan-400/60 cursor-pointer"
-                  >
-                    <Cpu size={16} className="text-sky-400" />
-                    <span className="font-mono text-[9px]">AI / ML</span>
-                  </button>
-
-                  {/* Center Glow AI Orb */}
-                  <button
-                    type="button"
-                    onClick={onClose}
-                    onMouseEnter={() => setHoveredHex("Enter Portfolio")}
-                    onMouseLeave={() => setHoveredHex(null)}
-                    aria-label="Enter Main Portfolio"
-                    className="flex h-16 items-center justify-center rounded-2xl border border-cyan-400/35 bg-gradient-to-br from-sky-500/25 via-indigo-500/25 to-violet-500/25 shadow-inner transition-transform hover:scale-105 cursor-pointer"
-                  >
-                    <Sparkles size={20} className="text-cyan-300" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onClose();
-                      onOpenResume?.();
-                    }}
-                    onMouseEnter={() => setHoveredHex("Resume / CV")}
-                    onMouseLeave={() => setHoveredHex(null)}
-                    className="flex h-16 flex-col items-center justify-center gap-1 rounded-2xl border border-white/10 bg-white/[0.04] text-slate-200 transition-all hover:scale-105 hover:border-violet-400/60 cursor-pointer"
-                  >
-                    <FileText size={16} className="text-violet-300" />
-                    <span className="font-mono text-[9px]">Resume</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Bottom: Featured Projects List */}
-              <div className="rounded-[24px] border border-white/10 bg-[#0B0E18]/90 p-5 backdrop-blur-xl">
-                <p className="mb-3 font-mono text-[10px] tracking-[0.18em] text-slate-400 uppercase">
-                  FEATURED PROJECTS
-                </p>
-
-                <div className="space-y-2">
-                  {introProjects.map((proj) => (
-                    <button
-                      key={proj.id}
-                      type="button"
-                      onClick={onClose}
-                      className="flex w-full items-center gap-3 rounded-xl border border-white/5 bg-white/[0.03] p-2.5 text-left transition-colors hover:border-cyan-400/40 hover:bg-white/[0.07] cursor-pointer"
-                    >
-                      <span
-                        style={{ backgroundColor: proj.accentHex }}
-                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[10px] font-bold text-[#04060D]"
-                      >
-                        {proj.title.slice(0, 2).toUpperCase()}
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-xs font-semibold text-white">
-                          {proj.title}
-                        </p>
-                        <p className="truncate text-[10px] text-slate-400">
-                          {proj.subtitle}
-                        </p>
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
+              Manas <span className="italic text-blue-400">Goyal</span>
+            </motion.h1>
           </div>
 
-          {/* Bottom Cinematic Progress Sweep */}
-          <div className="relative z-20 mx-auto flex w-full max-w-6xl items-center gap-4">
-            <div className="h-[2px] flex-1 overflow-hidden rounded-full bg-white/10">
+          {/* Bottom Timeline Scrubber & Enter Action */}
+          <div className="relative z-20 mx-auto flex w-full max-w-6xl items-center gap-4 px-5 pb-7 sm:px-8">
+            <div className="h-[2px] flex-1 overflow-hidden rounded-full bg-white/15">
               <div
                 style={{ width: `${Math.round(progress * 100)}%` }}
-                className="h-full bg-gradient-to-r from-sky-400 via-cyan-300 to-violet-400 transition-[width] duration-75"
+                className="h-full bg-gradient-to-r from-sky-400 via-blue-500 to-violet-400 transition-[width] duration-75"
               />
             </div>
-            <span className="font-mono text-[10px] text-slate-400">
-              {prefersReduced
-                ? "REDUCED MOTION"
-                : `${Math.round(progress * 100)}%`}
-            </span>
+
+            <button
+              type="button"
+              onClick={onClose}
+              className="font-mono text-[10px] tracking-[0.18em] text-slate-300 uppercase hover:text-white cursor-pointer"
+            >
+              {prefersReduced ? "Enter Portfolio →" : `${Math.round(progress * 100)}%`}
+            </button>
           </div>
         </motion.div>
       )}

@@ -12,10 +12,9 @@ import {
   X,
 } from "lucide-react";
 import {
-  ARSENAL_CATEGORIES,
-  EDUCATION_RECORDS,
   PERSONAL_INFO,
   PROJECTS,
+  SKILL_CATEGORIES,
 } from "@/data/portfolio";
 
 interface ChatMessage {
@@ -28,24 +27,19 @@ interface ChatMessage {
 const SUGGESTED_QUESTIONS = [
   "What projects has Manas built?",
   "Tell me about Stock Market Prediction",
-  "What AI & GenAI skills does he know?",
-  "Where does Manas study & train?",
+  "What skills does he use?",
   "How can I contact Manas?",
 ];
 
 function generateGroundedReply(query: string): Omit<ChatMessage, "id" | "role"> {
   const q = query.toLowerCase();
 
-  // Check for specific project matches first
   for (const project of PROJECTS) {
     const titleLower = project.title.toLowerCase();
     const keywords = titleLower.split(/\s+/).filter((w) => w.length > 3);
-    if (
-      q.includes(titleLower) ||
-      keywords.some((kw) => q.includes(kw))
-    ) {
+    if (q.includes(titleLower) || keywords.some((kw) => q.includes(kw))) {
       return {
-        text: `${project.title} (${project.category}): ${project.description} Problem it solves: ${project.problemSolved} Stack: ${project.technologies.join(", ")}.`,
+        text: `${project.title} (${project.category}): ${project.description} Stack: ${project.technologies.join(", ")}.`,
         links: project.githubUrl
           ? [
               {
@@ -63,24 +57,13 @@ function generateGroundedReply(query: string): Omit<ChatMessage, "id" | "role"> 
     q.includes("project") ||
     q.includes("build") ||
     q.includes("work") ||
-    q.includes("github") ||
-    q.includes("repo")
+    q.includes("github")
   ) {
-    const mlNames = PROJECTS.filter((p) => p.smartFilters.includes("ML"))
-      .map((p) => p.title)
-      .join(", ");
-    const otherNames = PROJECTS.filter((p) => !p.smartFilters.includes("ML"))
-      .map((p) => p.title)
-      .join(", ");
     return {
-      text: `Manas has built ${PROJECTS.length} documented projects across ML, GenAI, and Python Web Apps. ML builds: ${mlNames}. AI & Web apps: ${otherNames}. Click any circle in the Orbital Project Constellation to view full details.`,
+      text: `Manas's portfolio features ${PROJECTS.length} entries across Machine Learning, AI & GenAI, and Web Apps—including Stock Market Prediction, House Price Prediction, Student Pass/Fail Prediction, MediQueue, AI Voice Studio, and Five Star Hotel Management.`,
       links: [
-        { label: "Jump to Project Orbit", href: "#work" },
-        {
-          label: "GitHub (@manasgoyal99)",
-          href: PERSONAL_INFO.github,
-          external: true,
-        },
+        { label: "View Featured Projects", href: "#work" },
+        { label: "GitHub (@manasgoyal99)", href: PERSONAL_INFO.github, external: true },
       ],
     };
   }
@@ -90,67 +73,42 @@ function generateGroundedReply(query: string): Omit<ChatMessage, "id" | "role"> 
     q.includes("tech") ||
     q.includes("stack") ||
     q.includes("genai") ||
-    q.includes("deep learning") ||
-    q.includes("langchain") ||
-    q.includes("rag") ||
     q.includes("python")
   ) {
-    const summary = ARSENAL_CATEGORIES.map(
-      (cat) => `${cat.title}: ${cat.skills.map((s) => s.name).join(", ")}`
+    const summary = SKILL_CATEGORIES.map(
+      (cat) => `${cat.title}: ${cat.items.join(", ")}`
     ).join(" | ");
     return {
-      text: `Manas's technical stack covers 5 core areas — ${summary}.`,
-      links: [{ label: "View Technical Skills", href: "#arsenal" }],
-    };
-  }
-
-  if (
-    q.includes("education") ||
-    q.includes("college") ||
-    q.includes("degree") ||
-    q.includes("bca") ||
-    q.includes("study") ||
-    q.includes("train") ||
-    q.includes("excellence")
-  ) {
-    return {
-      text: EDUCATION_RECORDS.map(
-        (r) => `${r.degree} at ${r.institution} (${r.location}): ${r.details}`
-      ).join(" "),
-      links: [{ label: "See Education & Timeline", href: "#education" }],
+      text: `Core technical skills — ${summary}.`,
+      links: [{ label: "View Skills Section", href: "#arsenal" }],
     };
   }
 
   if (q.includes("resume") || q.includes("cv") || q.includes("download")) {
     return {
-      text: `You can preview Manas Goyal's complete resume directly in this portfolio and download a formatted copy using the Resume button in the top navigation bar or Hero section.`,
-      links: [{ label: "Scroll to About & Resume", href: "#about" }],
+      text: "You can preview Manas Goyal's resume directly inside the portfolio using the Resume button in the navigation bar or Hero section.",
+      links: [{ label: "About & CV", href: "#about" }],
     };
   }
 
   if (
     q.includes("contact") ||
     q.includes("email") ||
-    q.includes("hire") ||
     q.includes("linkedin") ||
     q.includes("reach")
   ) {
     return {
-      text: `Manas is based in ${PERSONAL_INFO.location} (from Haryana) and open to AI/ML internships and developer opportunities. Reach him via email at ${PERSONAL_INFO.email}, GitHub, or LinkedIn.`,
+      text: `Manas is based in ${PERSONAL_INFO.location}. Reach him via email at ${PERSONAL_INFO.email}, GitHub, or LinkedIn.`,
       links: [
         { label: "Email Manas", href: `mailto:${PERSONAL_INFO.email}` },
-        {
-          label: "LinkedIn Profile",
-          href: PERSONAL_INFO.linkedin,
-          external: true,
-        },
-        { label: "Go to Contact Form", href: "#contact" },
+        { label: "LinkedIn Profile", href: PERSONAL_INFO.linkedin, external: true },
+        { label: "Contact Form", href: "#contact" },
       ],
     };
   }
 
   return {
-    text: `${PERSONAL_INFO.name} is an ${PERSONAL_INFO.role.toLowerCase()} from Haryana studying BCA at MRSPTU Bathinda. Ask about his 6 projects (like Stock Market Prediction or AI Voice Studio), skills (ML, DL, GenAI, Python), education, resume, or contact links!`,
+    text: `${PERSONAL_INFO.name} (${PERSONAL_INFO.role}) builds practical AI, Machine Learning, and Python applications. Ask about his featured projects, core technologies, or contact information!`,
     links: [
       { label: "Explore Projects", href: "#work" },
       { label: "View Skills", href: "#arsenal" },
@@ -171,7 +129,7 @@ export function AIPortfolioAssistant({
     {
       id: "welcome",
       role: "assistant",
-      text: "Hi! I am Manas Goyal's AI Portfolio Assistant. Ask me about his Machine Learning, Deep Learning, or GenAI skills, real GitHub projects, education, or resume.",
+      text: "Hi! Ask me about Manas Goyal's projects, core skills, resume, or contact details.",
     },
   ]);
 
@@ -205,21 +163,20 @@ export function AIPortfolioAssistant({
             exit={{ opacity: 0, y: 14, scale: 0.96 }}
             transition={{ duration: 0.22 }}
             role="dialog"
-            aria-label="Manas Goyal AI Portfolio Assistant"
-            className="mb-3 flex h-[470px] w-[calc(100vw-2.5rem)] max-w-[390px] flex-col overflow-hidden rounded-[24px] border border-[#0C2146]/15 bg-white/95 shadow-2xl backdrop-blur-xl dark:border-cyan-400/25 dark:bg-[#080E1E]/95"
+            aria-label="Manas Goyal AI Assistant"
+            className="mb-3 flex h-[450px] w-[calc(100vw-2.5rem)] max-w-[380px] flex-col overflow-hidden rounded-[24px] border border-[#0C2146]/15 bg-white/95 shadow-2xl backdrop-blur-xl dark:border-white/15 dark:bg-[#090C16]/95"
           >
-            {/* Header */}
             <div className="flex items-center justify-between border-b border-[#0C2146]/10 px-4 py-3.5 dark:border-white/10">
               <div className="flex items-center gap-2.5">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#104A9C]/10 text-[#104A9C] dark:bg-cyan-400/15 dark:text-cyan-300">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#104A9C]/10 text-[#104A9C] dark:bg-blue-500/15 dark:text-blue-400">
                   <Bot size={17} />
                 </span>
                 <div>
-                  <p className="text-xs font-semibold text-[#0C2146] dark:text-[#F4F7FF]">
+                  <p className="text-xs font-semibold text-[#0C2146] dark:text-white">
                     Manas AI Assistant
                   </p>
-                  <p className="font-mono text-[10px] text-emerald-600 dark:text-emerald-400">
-                    Grounded in portfolio data · Offline-ready
+                  <p className="font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                    Portfolio Q&amp;A
                   </p>
                 </div>
               </div>
@@ -234,7 +191,6 @@ export function AIPortfolioAssistant({
               </button>
             </div>
 
-            {/* Message Feed */}
             <div
               ref={scrollRef}
               className="flex-1 space-y-3 overflow-y-auto p-4 text-xs"
@@ -247,7 +203,7 @@ export function AIPortfolioAssistant({
                   }`}
                 >
                   {msg.role === "assistant" && (
-                    <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#104A9C]/10 text-[#104A9C] dark:bg-cyan-400/15 dark:text-cyan-300">
+                    <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#104A9C]/10 text-[#104A9C] dark:bg-blue-500/15 dark:text-blue-400">
                       <Sparkles size={12} />
                     </span>
                   )}
@@ -255,8 +211,8 @@ export function AIPortfolioAssistant({
                   <div
                     className={`max-w-[82%] rounded-2xl px-3.5 py-2.5 leading-relaxed ${
                       msg.role === "user"
-                        ? "bg-[#104A9C] text-white dark:bg-cyan-400 dark:text-[#060913] font-medium"
-                        : "border border-[#0C2146]/10 bg-[#EEF4FD] text-[#0C2146] dark:border-white/10 dark:bg-[#0F172E] dark:text-slate-200"
+                        ? "bg-[#104A9C] text-white dark:bg-white dark:text-[#05060B] font-medium"
+                        : "border border-[#0C2146]/10 bg-[#EEF4FD] text-[#0C2146] dark:border-white/10 dark:bg-[#111524] dark:text-slate-200"
                     }`}
                   >
                     <p>{msg.text}</p>
@@ -274,7 +230,7 @@ export function AIPortfolioAssistant({
                                 setOpen(false);
                               }
                             }}
-                            className="inline-flex items-center gap-1 rounded-full border border-[#104A9C]/25 bg-white px-2.5 py-1 font-mono text-[10px] font-medium text-[#104A9C] hover:border-[#104A9C] dark:border-cyan-400/35 dark:bg-[#060913] dark:text-cyan-300"
+                            className="inline-flex items-center gap-1 rounded-full border border-[#104A9C]/25 bg-white px-2.5 py-1 font-mono text-[10px] font-medium text-[#104A9C] dark:border-white/20 dark:bg-[#05060B] dark:text-blue-300"
                           >
                             <span>{lnk.label}</span>
                             {lnk.external && <ArrowUpRight size={10} />}
@@ -293,7 +249,6 @@ export function AIPortfolioAssistant({
               ))}
             </div>
 
-            {/* Suggested Prompt Chips & Resume Trigger */}
             <div className="border-t border-[#0C2146]/10 px-3 pt-2.5 pb-1 dark:border-white/10">
               <div className="flex gap-1.5 overflow-x-auto pb-2">
                 {onOpenResume && (
@@ -303,7 +258,7 @@ export function AIPortfolioAssistant({
                       setOpen(false);
                       onOpenResume();
                     }}
-                    className="inline-flex shrink-0 items-center gap-1 rounded-full border border-cyan-500/40 bg-cyan-500/10 px-2.5 py-1 font-mono text-[10px] font-medium text-[#104A9C] dark:text-cyan-300 cursor-pointer"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-full border border-blue-500/40 bg-blue-500/10 px-2.5 py-1 font-mono text-[10px] font-medium text-[#104A9C] dark:text-blue-300 cursor-pointer"
                   >
                     <FileText size={10} />
                     <span>Resume</span>
@@ -314,14 +269,13 @@ export function AIPortfolioAssistant({
                     key={q}
                     type="button"
                     onClick={() => sendPrompt(q)}
-                    className="shrink-0 rounded-full border border-[#0C2146]/12 bg-[#EEF4FD] px-2.5 py-1 text-[10px] text-[#0C2146] transition-colors hover:border-[#104A9C] dark:border-white/10 dark:bg-[#0F172E] dark:text-slate-300 dark:hover:border-cyan-400/50 cursor-pointer"
+                    className="shrink-0 rounded-full border border-[#0C2146]/12 bg-[#EEF4FD] px-2.5 py-1 text-[10px] text-[#0C2146] dark:border-white/10 dark:bg-[#111524] dark:text-slate-300 cursor-pointer"
                   >
                     {q}
                   </button>
                 ))}
               </div>
 
-              {/* Input Row */}
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
@@ -333,13 +287,13 @@ export function AIPortfolioAssistant({
                   type="text"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="Ask about skills, projects, education..."
-                  className="flex-1 rounded-xl border border-[#0C2146]/15 bg-[#EEF4FD] px-3 py-2 text-xs text-[#0C2146] placeholder:text-[#0C2146]/45 focus:border-[#104A9C] focus:outline-none dark:border-white/15 dark:bg-[#060913] dark:text-[#F4F7FF] dark:placeholder:text-slate-500 dark:focus:border-cyan-400"
+                  placeholder="Ask about projects or skills..."
+                  className="flex-1 rounded-xl border border-[#0C2146]/15 bg-[#EEF4FD] px-3 py-2 text-xs text-[#0C2146] placeholder:text-[#0C2146]/45 focus:border-[#104A9C] focus:outline-none dark:border-white/15 dark:bg-[#05060B] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-blue-400"
                 />
                 <button
                   type="submit"
                   aria-label="Send message"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#104A9C] text-white transition-opacity hover:opacity-90 dark:bg-cyan-400 dark:text-[#060913] cursor-pointer"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#104A9C] text-white transition-opacity hover:opacity-90 dark:bg-white dark:text-[#05060B] cursor-pointer"
                 >
                   <Send size={13} />
                 </button>
@@ -349,12 +303,11 @@ export function AIPortfolioAssistant({
         )}
       </AnimatePresence>
 
-      {/* Floating Toggle Button */}
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        aria-label={open ? "Close AI Portfolio Assistant" : "Open AI Portfolio Assistant"}
-        className="ml-auto flex items-center gap-2 rounded-full border border-[#104A9C]/25 bg-[#104A9C] px-4 py-3 text-xs font-semibold text-white shadow-xl transition-transform hover:scale-105 dark:border-cyan-300/40 dark:bg-gradient-to-r dark:from-cyan-400 dark:to-sky-400 dark:text-[#060913] cursor-pointer"
+        aria-label={open ? "Close AI Assistant" : "Open AI Assistant"}
+        className="ml-auto flex items-center gap-2 rounded-full border border-[#104A9C]/25 bg-[#104A9C] px-4 py-3 text-xs font-semibold text-white shadow-xl transition-transform hover:scale-105 dark:border-white/20 dark:bg-white dark:text-[#05060B] cursor-pointer"
       >
         <Bot size={16} />
         <span>{open ? "Close AI" : "Ask Manas AI"}</span>

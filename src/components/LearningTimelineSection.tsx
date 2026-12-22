@@ -68,7 +68,7 @@ export function LearningTimelineSection() {
             </p>
           </div>
           <span aria-hidden="true" className="watermark-num text-6xl sm:text-8xl">
-            06
+            05
           </span>
         </div>
 

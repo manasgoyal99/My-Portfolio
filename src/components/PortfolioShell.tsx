@@ -4,18 +4,13 @@ import React, { useState } from "react";
 import { MotionConfig } from "framer-motion";
 import { ThemeProvider } from "./ThemeProvider";
 import { PageLoader } from "./PageLoader";
-import { InteractiveCursorSystem } from "./InteractiveCursorSystem";
 import { Navbar } from "./Navbar";
 import { HeroSection } from "./HeroSection";
 import { AboutSection } from "./AboutSection";
 import { SelectedWorkSection } from "./SelectedWorkSection";
 import { ApproachSection } from "./ApproachSection";
 import { TechnicalArsenalSection } from "./TechnicalArsenalSection";
-import { AIDevelopmentSection } from "./AIDevelopmentSection";
 import { LearningTimelineSection } from "./LearningTimelineSection";
-import { EducationSection } from "./EducationSection";
-import { GitHubShowcaseSection } from "./GitHubShowcaseSection";
-import { WritingSection } from "./WritingSection";
 import { ContactSection } from "./ContactSection";
 import { Footer } from "./Footer";
 import { ResumeModal } from "./ResumeModal";
@@ -28,13 +23,11 @@ export function PortfolioShell() {
   return (
     <ThemeProvider>
       <MotionConfig reducedMotion="user">
-        <div className="relative min-h-screen bg-[#EEF4FD] text-[#0C2146] transition-colors duration-300 dark:bg-[#060913] dark:text-[#F4F7FF]">
+        <div className="relative min-h-screen bg-[#EEF4FD] text-[#0C2146] transition-colors duration-300 dark:bg-[#05060B] dark:text-[#F8FAFC]">
           <PageLoader
             visible={introOpen}
             onClose={() => setIntroOpen(false)}
-            onOpenResume={() => setResumeOpen(true)}
           />
-          <InteractiveCursorSystem />
           <Navbar
             onOpenResume={() => setResumeOpen(true)}
             onReplayIntro={() => setIntroOpen(true)}
@@ -49,11 +42,7 @@ export function PortfolioShell() {
             <SelectedWorkSection />
             <ApproachSection />
             <TechnicalArsenalSection />
-            <AIDevelopmentSection />
             <LearningTimelineSection />
-            <EducationSection />
-            <GitHubShowcaseSection />
-            <WritingSection />
             <ContactSection />
           </main>
 

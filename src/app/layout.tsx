@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Manas Goyal · AI/ML Developer | Python Developer | Aspiring GenAI Engineer",
   description:
-    "Cinematic AI/ML & Generative AI developer portfolio of Manas Goyal (Punjab, India) featuring Machine Learning, Deep Learning, Generative AI, Python applications, and GitHub showcase.",
+    "Cinematic AI/ML & Generative AI developer portfolio of Manas Goyal (Punjab, India) featuring Machine Learning, Deep Learning, Generative AI, and Python applications.",
   keywords: [
     "Manas Goyal",
     "AI/ML Developer",
@@ -41,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-full bg-[#EEF4FD] text-[#0C2146] dark:bg-[#060913] dark:text-[#F4F7FF] flex flex-col selection:bg-cyan-400/25">
+      <body className="min-h-full bg-[#EEF4FD] text-[#0C2146] dark:bg-[#05060B] dark:text-[#F8FAFC] flex flex-col selection:bg-blue-500/25">
         {children}
       </body>
     </html>

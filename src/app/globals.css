@@ -11,8 +11,8 @@
 }
 
 .dark {
-  --background: #060913;
-  --foreground: #f4f7ff;
+  --background: #05060b;
+  --foreground: #f8fafc;
 }
 
 @theme inline {
@@ -30,8 +30,8 @@ html {
 }
 
 html.dark {
-  background-color: #060913;
-  color: #f4f7ff;
+  background-color: #05060b;
+  color: #f8fafc;
   color-scheme: dark;
 }
 
@@ -111,44 +111,20 @@ body {
 
 .dark .arch-card {
   border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(13, 19, 36, 0.88);
-  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.78);
+  background: rgba(11, 13, 22, 0.92);
+  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.85);
 }
 
 .arch-card:hover {
-  border-color: rgba(14, 165, 233, 0.38);
+  border-color: rgba(59, 130, 246, 0.4);
   box-shadow: 0 22px 44px -18px rgba(16, 74, 156, 0.2);
 }
 
 .dark .arch-card:hover {
-  border-color: rgba(56, 189, 248, 0.42);
-  background: rgba(17, 25, 48, 0.96);
-  box-shadow: 0 22px 50px -18px rgba(56, 189, 248, 0.16),
-    0 24px 48px -18px rgba(0, 0, 0, 0.86);
-}
-
-/* Futuristic floating orbit pulse */
-@keyframes orbitPulseGlow {
-  0%,
-  100% {
-    opacity: 0.45;
-  }
-  50% {
-    opacity: 0.85;
-  }
-}
-
-.animate-orbit-pulse {
-  animation: orbitPulseGlow 5s ease-in-out infinite;
-}
-
-/* Hide native pointer only when fine mouse + animated cursor active */
-@media (pointer: fine) {
-  body.custom-cursor-ready,
-  body.custom-cursor-ready a,
-  body.custom-cursor-ready button {
-    cursor: none !important;
-  }
+  border-color: rgba(139, 92, 246, 0.45);
+  background: rgba(15, 18, 30, 0.98);
+  box-shadow: 0 22px 50px -18px rgba(59, 130, 246, 0.16),
+    0 24px 48px -18px rgba(0, 0, 0, 0.9);
 }
 
 /* Infinite smooth tech ticker */
