@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Manas Goyal · AI/ML Developer | Python Developer | Aspiring GenAI Engineer",
   description:
-    "Cinematic AI/ML & Generative AI developer portfolio of Manas Goyal (Punjab, India) featuring Machine Learning, Deep Learning, Generative AI, and Python applications.",
+    "Cinematic AI/ML & Generative AI developer portfolio of Manas Goyal (Haryana, India) featuring Machine Learning, Deep Learning, Generative AI, and Python applications.",
   keywords: [
     "Manas Goyal",
     "AI/ML Developer",

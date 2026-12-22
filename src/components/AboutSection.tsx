@@ -104,7 +104,7 @@ export function AboutSection({ onOpenResume }: AboutSectionProps) {
                     <span>{PERSONAL_INFO.location}</span>
                   </p>
                   <p className="mt-0.5 font-mono text-[10px] text-slate-400">
-                    From {PERSONAL_INFO.origin}
+                    Open to AI/ML Opportunities
                   </p>
                 </div>
                 <span className="relative flex h-6 w-6 items-center justify-center rounded-full bg-blue-500/15">

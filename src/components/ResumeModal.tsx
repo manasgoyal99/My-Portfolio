@@ -54,7 +54,7 @@ function buildPrintableHtml(): string {
     <h1>${PERSONAL_INFO.name}</h1>
     <p style="margin:4px 0;font-size:14px;font-weight:600;color:#1d4ed8;">${PERSONAL_INFO.role}</p>
     <p style="margin:4px 0;font-size:12.5px;color:#334155;">
-      ${PERSONAL_INFO.origin} · ${PERSONAL_INFO.location} · ${PERSONAL_INFO.email} ·
+      ${PERSONAL_INFO.location} · ${PERSONAL_INFO.email} ·
       <a href="${PERSONAL_INFO.github}">GitHub</a> ·
       <a href="${PERSONAL_INFO.linkedin}">LinkedIn</a>
     </p>
@@ -161,7 +161,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                 <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-[11px] text-[#0C2146]/70 dark:text-slate-300">
                   <span className="inline-flex items-center gap-1">
                     <MapPin size={12} />
-                    {PERSONAL_INFO.origin} · {PERSONAL_INFO.location}
+                    {PERSONAL_INFO.location}
                   </span>
                   <a
                     href={`mailto:${PERSONAL_INFO.email}`}

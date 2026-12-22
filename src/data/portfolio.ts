@@ -59,9 +59,8 @@ export const PERSONAL_INFO = {
   heroDescription:
     "Building practical Artificial Intelligence, Machine Learning, Deep Learning, and Python applications with clean engineering.",
   intro:
-    "I am an AI/ML Developer, Python Developer, and Aspiring GenAI Engineer passionate about turning datasets and ideas into intelligent, practical software.",
-  location: "Punjab, India",
-  origin: "Haryana, India",
+    "I am an AI/ML and Python Developer & Aspiring GenAI Engineer passionate about turning complex datasets and ideas into intelligent, real-world software.",
+  location: "Haryana, India",
   email: "manasgoyal99@gmail.com",
   github: "https://github.com/manasgoyal99",
   linkedin: "https://www.linkedin.com/in/manas-goyal-08ba4b352/",
