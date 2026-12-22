@@ -12,33 +12,33 @@ export function HeroSection() {
       id="top"
       className="relative flex min-h-screen items-center overflow-hidden bg-[#050811] pt-24 pb-16 sm:pt-28 sm:pb-20"
     >
-      {/* Full-Width Seamless Photo Background (Extends Behind Left Text + Crisp Centered-Right Subject) */}
+      {/* Full-Bleed Hero Photo Background (Seamless Atmospheric Left Extension + Crisp Uncropped Center-Right Scene) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
       >
-        {/* Layer 1: Full-width ambient blurred extension of your photo behind text (eliminates blank left void) */}
+        {/* Layer 1: Full-width atmospheric extension of the scene behind text so left side glows naturally instead of solid black */}
         <Image
           src={PERSONAL_INFO.profileImage}
           alt=""
           fill
           priority
           unoptimized
-          quality={75}
+          quality={85}
           sizes="100vw"
-          className="hidden sm:block scale-110 object-cover object-[42%_22%] opacity-45 blur-2xl"
+          className="hidden sm:block scale-105 object-cover object-[28%_18%] opacity-75 blur-lg"
         />
 
-        {/* Subtle blue studio tint over full ambient layer */}
+        {/* Balanced readability gradient (preserves ambient holographic light behind left text) */}
         <div
           className="hidden sm:block absolute inset-0"
           style={{
             background:
-              "linear-gradient(90deg, rgba(5,8,17,0.82) 0%, rgba(5,8,17,0.52) 45%, rgba(5,8,17,0.35) 100%)",
+              "linear-gradient(90deg, rgba(5,8,17,0.58) 0%, rgba(5,8,17,0.34) 40%, rgba(5,8,17,0.08) 72%, rgba(5,8,17,0.28) 100%)",
           }}
         />
 
-        {/* Mobile: crisp full background portrait anchored from top */}
+        {/* Mobile: full background portrait framed so face & UI sit above lower text */}
         <Image
           src={PERSONAL_INFO.profileImage}
           alt="Manas Goyal interacting with holographic AI UI"
@@ -47,17 +47,17 @@ export function HeroSection() {
           unoptimized
           quality={100}
           sizes="100vw"
-          className="object-cover object-top sm:hidden"
+          className="object-cover object-[64%_top] sm:hidden"
         />
 
-        {/* Desktop & Tablet Layer 2: Uncropped crisp portrait positioned center-right (not shoved to far right edge) */}
+        {/* Desktop & Tablet Layer 2: Uncropped crisp active scene (0%..65% height) centered-right behind text edge & across hero */}
         <div
-          className="hidden sm:block absolute inset-y-0 right-[2%] left-[22%] lg:right-[4%] lg:left-[28%]"
+          className="hidden sm:block absolute top-0 right-[2%] lg:right-[4%] h-[155%] w-auto aspect-[4/5]"
           style={{
             WebkitMaskImage:
-              "radial-gradient(ellipse 76% 90% at 54% 46%, black 52%, rgba(0,0,0,0.68) 74%, transparent 100%)",
+              "linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.45) 14%, black 28%, black 90%, transparent 100%)",
             maskImage:
-              "radial-gradient(ellipse 76% 90% at 54% 46%, black 52%, rgba(0,0,0,0.68) 74%, transparent 100%)",
+              "linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.45) 14%, black 28%, black 90%, transparent 100%)",
           }}
         >
           <Image
@@ -67,13 +67,13 @@ export function HeroSection() {
             priority
             unoptimized
             quality={100}
-            sizes="(max-width: 1024px) 76vw, 68vw"
+            sizes="(max-width: 1024px) 82vw, 75vw"
             className="object-contain object-top"
           />
         </div>
 
-        {/* Bottom & left text contrast scrim */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#050811] via-[#050811]/55 to-transparent sm:via-transparent" />
+        {/* Bottom & mobile contrast scrim for smooth section transition */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#050811] via-[#050811]/45 to-transparent sm:via-transparent" />
       </div>
 
       {/* Left Editorial Identity + Two Action Buttons */}
