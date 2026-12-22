@@ -17,9 +17,10 @@ const NAV_ITEMS = [
 
 interface NavbarProps {
   onOpenResume?: () => void;
+  onReplayIntro?: () => void;
 }
 
-export function Navbar({ onOpenResume }: NavbarProps) {
+export function Navbar({ onOpenResume, onReplayIntro }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [activeHref, setActiveHref] = useState("#top");
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -104,8 +105,19 @@ export function Navbar({ onOpenResume }: NavbarProps) {
           })}
         </nav>
 
-        {/* Right Controls: Resume button, Let's Talk pill & Theme Toggle */}
+        {/* Right Controls: Replay Intro, Resume button, Let's Talk pill & Theme Toggle */}
         <div className="flex items-center gap-2">
+          {onReplayIntro && (
+            <button
+              type="button"
+              onClick={onReplayIntro}
+              title="Replay Cinematic Digital Pass Intro"
+              className="hidden items-center gap-1.5 rounded-full border border-[#0C2146]/12 bg-white/80 px-3 py-2 font-mono text-[10px] font-medium text-[#0C2146] backdrop-blur-md transition-colors duration-250 hover:border-[#104A9C] hover:text-[#104A9C] dark:border-white/12 dark:bg-[#0E162B]/85 dark:text-slate-200 dark:hover:border-cyan-400/60 dark:hover:text-cyan-300 md:inline-flex cursor-pointer"
+            >
+              <span>Intro</span>
+            </button>
+          )}
+
           {onOpenResume && (
             <button
               type="button"

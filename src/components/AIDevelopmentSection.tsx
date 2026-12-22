@@ -38,8 +38,8 @@ export function AIDevelopmentSection() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex items-end justify-between gap-4 border-b border-[#0C2146]/10 pb-8 dark:border-white/10">
           <div>
-            <p className="font-mono text-[11px] font-semibold tracking-[0.24em] text-[#1D63C5] uppercase dark:text-[#DFB963]">
-              AI &amp; GENAI DEVELOPMENT
+            <p className="font-mono text-[11px] font-semibold tracking-[0.24em] text-[#1D63C5] uppercase dark:text-cyan-400">
+              GENERATIVE AI JOURNEY
             </p>
             <h2 className="font-serif-display mt-2 text-4xl tracking-tight text-[#0C2146] dark:text-[#F6F2E9] sm:text-5xl">
               Intelligent{" "}

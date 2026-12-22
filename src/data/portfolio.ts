@@ -33,7 +33,9 @@ export interface ProjectItem {
     | "stock"
     | "house"
     | "student"
-    | "hotel";
+    | "hotel"
+    | "medihistory"
+    | "insurance";
 }
 
 export interface ApproachStage {
@@ -96,19 +98,21 @@ export interface WritingPreview {
 
 export const PERSONAL_INFO = {
   name: "Manas Goyal",
+  handle: "@manasgoyal99",
   monogram: "MG",
-  role: "ASPIRING AI & GENAI DEVELOPER",
+  role: "AI/ML DEVELOPER | PYTHON DEVELOPER | ASPIRING GENAI ENGINEER",
   headline: "I Build Intelligent Applications That Turn Ideas Into Reality.",
   heroDescription:
-    "Exploring Artificial Intelligence, Machine Learning, Generative AI, and Python to create practical solutions for real-world problems.",
+    "Exploring Artificial Intelligence, Machine Learning, Deep Learning, Generative AI, and Python to create practical solutions for real-world problems.",
   intro:
-    "I am an aspiring AI and Generative AI Developer passionate about building intelligent applications, machine learning solutions, data analytics systems, and practical Python applications.",
+    "I am an AI/ML Developer, Python Developer, and Aspiring GenAI Engineer passionate about creating intelligent applications, machine learning and deep learning models, data analytics systems, and practical Python software.",
   location: "Punjab, India",
   email: "manasgoyal99@gmail.com",
   github: "https://github.com/manasgoyal99",
   linkedin: "https://www.linkedin.com/in/manas-goyal-08ba4b352/",
   portfolio: "https://my-portfolio-psi-six-yhcrdavfyq.vercel.app/",
   profileImage: "/images/manas-workspace.jpg",
+  passImage: "/images/manas-pass.jpg",
 };
 
 export const TECH_TICKER_ITEMS = [
@@ -130,69 +134,6 @@ export const TECH_TICKER_ITEMS = [
 ];
 
 export const PROJECTS: ProjectItem[] = [
-  {
-    id: "ai-voice-studio",
-    title: "AI Voice Studio",
-    subtitle: "Text-to-Speech & Translation Application",
-    category: "AI & GenAI",
-    smartFilters: ["GenAI", "Python", "Web Development"],
-    accentHex: "#22D3EE",
-    description:
-      "An interactive AI speech and translation web application that converts written text into natural-sounding audio across languages right inside the browser.",
-    problemSolved:
-      "Eliminates language barriers and manual voiceover friction by combining multi-language translation and natural neural speech synthesis in one streamlined web interface.",
-    technologies: [
-      "Python",
-      "Flask",
-      "Edge TTS",
-      "HTML",
-      "CSS",
-      "JavaScript",
-    ],
-    features: [
-      "Neural text-to-speech generation powered by Edge TTS and Flask",
-      "Multi-language text translation workflow paired with speech synthesis",
-      "Browser-based audio preview and playback controls in JavaScript",
-    ],
-    highlights: [
-      { label: "ENGINE", value: "Edge TTS" },
-      { label: "BACKEND", value: "Python Flask" },
-      { label: "TYPE", value: "AI Speech App" },
-    ],
-    githubUrl: "https://github.com/manasgoyal99/AI_Voice_Studio",
-    demoUrl: null,
-    status: "Completed",
-    statusNote: "Public GitHub repository verified",
-    previewType: "voice",
-  },
-  {
-    id: "mediqueue",
-    title: "MediQueue",
-    subtitle: "Hospital Queue & Management Application",
-    category: "Web Apps",
-    smartFilters: ["Python", "Web Development"],
-    accentHex: "#10B981",
-    description:
-      "A Flask-based hospital queue and patient workflow system built to organize patient check-ins, consultation queues, and clinical scheduling.",
-    problemSolved:
-      "Reduces waiting room confusion and manual token tracking by giving clinic staff and patients clear, real-time queue status and consultation visibility.",
-    technologies: ["Python", "Flask", "HTML", "CSS"],
-    features: [
-      "Structured Flask routing for patient registration and queue flow",
-      "Clear token and consultation status tracking views",
-      "Clean HTML & CSS templates built for clinical readability",
-    ],
-    highlights: [
-      { label: "BACKEND", value: "Python Flask" },
-      { label: "INTERFACE", value: "HTML & CSS" },
-      { label: "FOCUS", value: "Queue Workflow" },
-    ],
-    githubUrl: "https://github.com/manasgoyal99/mediqueue_project",
-    demoUrl: null,
-    status: "Completed",
-    statusNote: "Public GitHub repository verified",
-    previewType: "mediqueue",
-  },
   {
     id: "stock-market-prediction",
     title: "Stock Market Prediction",
@@ -227,35 +168,44 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: "https://github.com/manasgoyal99/Stock_Market_Prediction",
     demoUrl: null,
     status: "Completed",
-    statusNote: "GitHub repository linked",
+    statusNote: "GitHub repository linked (ensure public on GitHub if 404)",
     previewType: "stock",
   },
   {
     id: "house-price-prediction",
     title: "House Price Prediction",
-    subtitle: "Machine Learning Regression Application",
+    subtitle: "Deep Learning MLP & Regression Application",
     category: "Machine Learning",
-    smartFilters: ["ML", "Python"],
+    smartFilters: ["ML", "DL", "Python"],
     accentHex: "#3B82F6",
     description:
-      "A supervised machine learning regression application estimating residential property prices from key housing attributes via an interactive Streamlit interface.",
+      "Residential property valuation built across supervised regression and a Multi-Layer Perceptron (MLP) Neural Network using TensorFlow, Scikit-learn pipelines, and Streamlit.",
     problemSolved:
-      "Helps buyers and analysts turn multi-attribute residential specifications into instant, data-driven property price estimates without manual spreadsheet modeling.",
-    technologies: ["Python", "Pandas", "NumPy", "Scikit-learn", "Streamlit"],
+      "Helps buyers and analysts turn multi-attribute residential specifications into data-driven property valuations using preprocessing pipelines and neural regression.",
+    technologies: [
+      "Python",
+      "TensorFlow",
+      "Scikit-learn",
+      "Pandas",
+      "NumPy",
+      "Matplotlib",
+      "Seaborn",
+      "Joblib",
+    ],
     features: [
-      "Data preprocessing, feature engineering, and numerical scaling",
-      "Regression modeling trained with Scikit-learn",
-      "Real-time property valuation estimates in Streamlit",
+      "ColumnTransformer preprocessing with SimpleImputer, StandardScaler & OneHotEncoder",
+      "MLP Neural Network trained in TensorFlow alongside evaluation via MAE, RMSE & R²",
+      "Reproducible Jupyter Notebook & model export pipeline (House-Price-Prediction-MLP)",
     ],
     highlights: [
-      { label: "TASK", value: "Regression" },
-      { label: "ML STACK", value: "Scikit-learn" },
-      { label: "UI", value: "Streamlit" },
+      { label: "ARCHITECTURE", value: "MLP Neural Net" },
+      { label: "FRAMEWORK", value: "TensorFlow" },
+      { label: "METRICS", value: "MAE · RMSE · R²" },
     ],
-    githubUrl: "https://github.com/manasgoyal99/House-Price-Prediction",
+    githubUrl: "https://github.com/manasgoyal99/House-Price-Prediction-MLP",
     demoUrl: null,
     status: "Completed",
-    statusNote: "Public GitHub repository verified",
+    statusNote: "Public GitHub repository verified (House-Price-Prediction-MLP)",
     previewType: "house",
   },
   {
@@ -289,8 +239,71 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: "https://github.com/manasgoyal99/Student_Pass_Fail_Prediction",
     demoUrl: null,
     status: "Completed",
-    statusNote: "Public GitHub repository verified",
+    statusNote: "GitHub link preserved (see also Student_Marks_Prediction)",
     previewType: "student",
+  },
+  {
+    id: "mediqueue",
+    title: "MediQueue Hospital Management System",
+    subtitle: "Hospital Queue & Management Application",
+    category: "Web Apps",
+    smartFilters: ["Python", "Web Development"],
+    accentHex: "#10B981",
+    description:
+      "A Flask-based hospital queue and patient workflow system built to organize patient check-ins, consultation queues, and clinical scheduling.",
+    problemSolved:
+      "Reduces waiting room confusion and manual token tracking by giving clinic staff and patients clear, real-time queue status and consultation visibility.",
+    technologies: ["Python", "Flask", "HTML", "CSS"],
+    features: [
+      "Structured Flask routing for patient registration and queue flow",
+      "Clear token and consultation status tracking views",
+      "Clean HTML & CSS templates built for clinical readability",
+    ],
+    highlights: [
+      { label: "BACKEND", value: "Python Flask" },
+      { label: "INTERFACE", value: "HTML & CSS" },
+      { label: "FOCUS", value: "Queue Workflow" },
+    ],
+    githubUrl: "https://github.com/manasgoyal99/mediqueue_project",
+    demoUrl: null,
+    status: "Completed",
+    statusNote: "GitHub link preserved (ensure public if private)",
+    previewType: "mediqueue",
+  },
+  {
+    id: "ai-voice-studio",
+    title: "AI Voice Studio",
+    subtitle: "Text-to-Speech & Translation Application",
+    category: "AI & GenAI",
+    smartFilters: ["GenAI", "Python", "Web Development"],
+    accentHex: "#22D3EE",
+    description:
+      "An interactive AI speech and translation web application that converts written text into natural-sounding audio across languages right inside the browser.",
+    problemSolved:
+      "Eliminates language barriers and manual voiceover friction by combining multi-language translation and natural neural speech synthesis in one streamlined web interface.",
+    technologies: [
+      "Python",
+      "Flask",
+      "Edge TTS",
+      "HTML",
+      "CSS",
+      "JavaScript",
+    ],
+    features: [
+      "Neural text-to-speech generation powered by Edge TTS and Flask",
+      "Multi-language text translation workflow paired with speech synthesis",
+      "Browser-based audio preview and playback controls in JavaScript",
+    ],
+    highlights: [
+      { label: "ENGINE", value: "Edge TTS" },
+      { label: "BACKEND", value: "Python Flask" },
+      { label: "TYPE", value: "AI Speech App" },
+    ],
+    githubUrl: "https://github.com/manasgoyal99/AI_Voice_Studio",
+    demoUrl: null,
+    status: "Completed",
+    statusNote: "GitHub link preserved (ensure public if private)",
+    previewType: "voice",
   },
   {
     id: "five-star-hotel",
@@ -317,8 +330,62 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: "https://github.com/manasgoyal99/Five_Star_Hotel",
     demoUrl: null,
     status: "Completed",
-    statusNote: "Public GitHub repository verified",
+    statusNote: "GitHub link preserved",
     previewType: "hotel",
+  },
+  {
+    id: "medihistory-ai",
+    title: "MediHistory AI",
+    subtitle: "Healthcare & AI Records Workspace (Coming Soon)",
+    category: "AI & GenAI",
+    smartFilters: ["GenAI", "Python"],
+    accentHex: "#A855F7",
+    description:
+      "Placeholder entry for MediHistory AI — no public repository or project specifications have been published yet. Details and verified GitHub link will be added once available.",
+    problemSolved:
+      "Placeholder slot reserved for organizing and summarizing structured patient medical history workflows using Python and Generative AI.",
+    technologies: ["Python", "AI / GenAI (Details Pending)"],
+    features: [
+      "Project specifications, screenshots, and verified metrics pending repository upload",
+      "No unverified results or placeholder claims included",
+    ],
+    highlights: [
+      { label: "STATUS", value: "Coming Soon" },
+      { label: "REPOSITORY", value: "Link Pending" },
+      { label: "DOMAIN", value: "AI Healthcare" },
+    ],
+    githubUrl: null,
+    demoUrl: null,
+    status: "In Progress",
+    statusNote: "Repository & verified details coming soon",
+    previewType: "medihistory",
+  },
+  {
+    id: "insurance-charges-prediction",
+    title: "Insurance Charges Prediction",
+    subtitle: "ML Regression Estimator (Coming Soon)",
+    category: "Machine Learning",
+    smartFilters: ["ML", "Python"],
+    accentHex: "#06B6D4",
+    description:
+      "Placeholder entry for Insurance Charges Prediction — awaiting verified GitHub repository link, exact feature list, and evaluation metrics before publication.",
+    problemSolved:
+      "Placeholder slot reserved for regression modeling of medical insurance charges from demographic and lifestyle indicators.",
+    technologies: ["Python", "Scikit-learn (Details Pending)"],
+    features: [
+      "Repository URL, dataset notes, and verified model evaluation metrics pending",
+      "Clean slot prepared to connect directly once pushed to GitHub",
+    ],
+    highlights: [
+      { label: "STATUS", value: "Coming Soon" },
+      { label: "REPOSITORY", value: "Link Pending" },
+      { label: "TASK", value: "ML Regression" },
+    ],
+    githubUrl: null,
+    demoUrl: null,
+    status: "In Progress",
+    statusNote: "Repository & verified details coming soon",
+    previewType: "insurance",
   },
 ];
 

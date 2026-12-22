@@ -2,21 +2,22 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Manas Goyal · Aspiring AI & GenAI Developer",
+  title: "Manas Goyal · AI/ML Developer | Python Developer | Aspiring GenAI Engineer",
   description:
-    "Personal portfolio of Manas Goyal, an aspiring AI & Generative AI Developer from Punjab, India building intelligent applications, machine learning workflows, data analytics systems, and practical Python applications.",
+    "Cinematic AI/ML & Generative AI developer portfolio of Manas Goyal (Punjab, India) featuring Machine Learning, Deep Learning, Generative AI, Python applications, and GitHub showcase.",
   keywords: [
     "Manas Goyal",
-    "AI Developer",
-    "Generative AI",
-    "Machine Learning",
+    "AI/ML Developer",
     "Python Developer",
+    "Aspiring GenAI Engineer",
+    "Machine Learning",
+    "Deep Learning",
     "LangChain",
     "RAG",
     "Portfolio",
   ],
   openGraph: {
-    title: "Manas Goyal · Aspiring AI & GenAI Developer",
+    title: "Manas Goyal · AI/ML Developer | Python Developer | Aspiring GenAI Engineer",
     description:
       "I Build Intelligent Applications That Turn Ideas Into Reality.",
     url: "https://my-portfolio-psi-six-yhcrdavfyq.vercel.app/",

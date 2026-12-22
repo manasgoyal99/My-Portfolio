@@ -14,6 +14,7 @@ import { TechnicalArsenalSection } from "./TechnicalArsenalSection";
 import { AIDevelopmentSection } from "./AIDevelopmentSection";
 import { LearningTimelineSection } from "./LearningTimelineSection";
 import { EducationSection } from "./EducationSection";
+import { GitHubShowcaseSection } from "./GitHubShowcaseSection";
 import { WritingSection } from "./WritingSection";
 import { ContactSection } from "./ContactSection";
 import { Footer } from "./Footer";
@@ -21,18 +22,29 @@ import { ResumeModal } from "./ResumeModal";
 import { AIPortfolioAssistant } from "./AIPortfolioAssistant";
 
 export function PortfolioShell() {
+  const [introOpen, setIntroOpen] = useState(true);
   const [resumeOpen, setResumeOpen] = useState(false);
 
   return (
     <ThemeProvider>
       <MotionConfig reducedMotion="user">
         <div className="relative min-h-screen bg-[#EEF4FD] text-[#0C2146] transition-colors duration-300 dark:bg-[#060913] dark:text-[#F4F7FF]">
-          <PageLoader />
+          <PageLoader
+            visible={introOpen}
+            onClose={() => setIntroOpen(false)}
+            onOpenResume={() => setResumeOpen(true)}
+          />
           <InteractiveCursorSystem />
-          <Navbar onOpenResume={() => setResumeOpen(true)} />
+          <Navbar
+            onOpenResume={() => setResumeOpen(true)}
+            onReplayIntro={() => setIntroOpen(true)}
+          />
 
           <main className="relative z-10">
-            <HeroSection onOpenResume={() => setResumeOpen(true)} />
+            <HeroSection
+              onOpenResume={() => setResumeOpen(true)}
+              onReplayIntro={() => setIntroOpen(true)}
+            />
             <AboutSection onOpenResume={() => setResumeOpen(true)} />
             <SelectedWorkSection />
             <ApproachSection />
@@ -40,6 +52,7 @@ export function PortfolioShell() {
             <AIDevelopmentSection />
             <LearningTimelineSection />
             <EducationSection />
+            <GitHubShowcaseSection />
             <WritingSection />
             <ContactSection />
           </main>

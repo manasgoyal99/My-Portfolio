@@ -8,6 +8,7 @@ import {
   ArrowUpRight,
   Download,
   Mail,
+  RotateCcw,
   Sparkles,
 } from "lucide-react";
 import { PERSONAL_INFO, TECH_TICKER_ITEMS } from "@/data/portfolio";
@@ -15,6 +16,7 @@ import { MagneticButton } from "./MagneticButton";
 
 interface HeroSectionProps {
   onOpenResume?: () => void;
+  onReplayIntro?: () => void;
 }
 
 function NeuralParticleCanvas({
@@ -157,7 +159,7 @@ function NeuralParticleCanvas({
   );
 }
 
-export function HeroSection({ onOpenResume }: HeroSectionProps) {
+export function HeroSection({ onOpenResume, onReplayIntro }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0, active: false });
 
@@ -302,6 +304,17 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
               <span>LinkedIn</span>
               <ArrowUpRight size={12} />
             </a>
+
+            {onReplayIntro && (
+              <button
+                type="button"
+                onClick={onReplayIntro}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#0C2146]/12 bg-white/85 px-3.5 py-1.5 font-mono text-[11px] font-medium text-[#0C2146] backdrop-blur-md transition-colors hover:border-[#104A9C] hover:text-[#104A9C] dark:border-cyan-400/25 dark:bg-[#0D162B]/85 dark:text-cyan-300 dark:hover:border-cyan-400 cursor-pointer"
+              >
+                <RotateCcw size={11} />
+                <span>Replay Intro</span>
+              </button>
+            )}
           </motion.div>
 
           {/* Magnetic CTA Buttons: Explore My Work, Download Resume, Contact Me */}

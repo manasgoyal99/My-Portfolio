@@ -51,7 +51,7 @@ export function WritingSection() {
             </p>
           </div>
           <span aria-hidden="true" className="watermark-num text-6xl sm:text-8xl">
-            08
+            09
           </span>
         </div>
 
