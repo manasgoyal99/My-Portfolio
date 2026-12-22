@@ -44,18 +44,18 @@ function ProjectVisualPreview({
 }: {
   type: ProjectItem["previewType"];
   accentHex: string;
-  size?: "mini" | "card" | "modal";
+  size?: "holo" | "card" | "modal";
 }) {
   const heightClass =
-    size === "mini"
-      ? "h-14 rounded-lg"
+    size === "holo"
+      ? "h-24 sm:h-36"
       : size === "modal"
       ? "h-64 rounded-2xl sm:h-76"
       : "h-44 rounded-2xl sm:h-48";
 
   return (
     <div
-      className={`relative w-full overflow-hidden border border-white/10 bg-[#050814] ${heightClass}`}
+      className={`relative w-full overflow-hidden rounded-xl border border-white/10 bg-[#050814] ${heightClass}`}
     >
       <div
         aria-hidden="true"
@@ -67,20 +67,18 @@ function ProjectVisualPreview({
 
       <div
         className={`relative z-10 flex h-full w-full flex-col justify-between ${
-          size === "mini" ? "p-2" : "p-4 sm:p-5"
+          size === "holo" ? "p-2.5 sm:p-3.5" : "p-4 sm:p-5"
         }`}
       >
         {type === "stock" && (
           <>
-            {size !== "mini" && (
-              <div className="flex items-center justify-between font-mono text-[10px] text-slate-300">
-                <span>YAHOO FINANCE</span>
-                <span className="text-blue-300">SCIKIT-LEARN</span>
-              </div>
-            )}
+            <div className="flex items-center justify-between font-mono text-[9px] text-slate-300">
+              <span>YAHOO FINANCE</span>
+              <span className="text-blue-300">SCIKIT-LEARN</span>
+            </div>
             <svg
               viewBox="0 0 260 95"
-              className={`my-auto w-full ${size === "mini" ? "h-9" : "h-24"}`}
+              className={`my-auto w-full ${size === "holo" ? "h-12 sm:h-20" : "h-24"}`}
               fill="none"
               aria-hidden="true"
             >
@@ -97,8 +95,9 @@ function ProjectVisualPreview({
                 strokeDasharray="5 4"
                 strokeLinecap="round"
               />
+              <circle cx="210" cy="30" r="4" fill="#A78BFA" />
             </svg>
-            {size !== "mini" && (
+            {size !== "holo" && (
               <div className="flex items-center justify-between border-t border-white/10 pt-2 font-mono text-[10px] text-slate-400">
                 <span>MARKET FORECAST</span>
                 <span className="text-blue-300">STREAMLIT</span>
@@ -109,15 +108,13 @@ function ProjectVisualPreview({
 
         {type === "house" && (
           <>
-            {size !== "mini" && (
-              <div className="flex items-center justify-between font-mono text-[10px] text-slate-300">
-                <span>MLP NEURAL NET</span>
-                <span className="text-indigo-300">TENSORFLOW</span>
-              </div>
-            )}
+            <div className="flex items-center justify-between font-mono text-[9px] text-slate-300">
+              <span>MLP NEURAL NET</span>
+              <span className="text-indigo-300">TENSORFLOW</span>
+            </div>
             <div
               className={`my-auto grid grid-cols-6 items-end gap-1.5 ${
-                size === "mini" ? "h-9" : "h-24 px-2"
+                size === "holo" ? "h-12 sm:h-18 px-1" : "h-24 px-2"
               }`}
             >
               {[38, 52, 68, 76, 88, 96].map((h, i) => (
@@ -132,7 +129,7 @@ function ProjectVisualPreview({
                 />
               ))}
             </div>
-            {size !== "mini" && (
+            {size !== "holo" && (
               <div className="flex items-center justify-between border-t border-white/10 pt-2 font-mono text-[10px] text-slate-400">
                 <span>PROPERTY VALUATION</span>
                 <span className="text-indigo-300">PYTHON</span>
@@ -143,26 +140,22 @@ function ProjectVisualPreview({
 
         {type === "student" && (
           <>
-            {size !== "mini" && (
-              <div className="flex items-center justify-between font-mono text-[10px] text-slate-300">
-                <span>ML PREDICTION</span>
-                <span className="text-violet-300">SCIKIT-LEARN</span>
+            <div className="flex items-center justify-between font-mono text-[9px] text-slate-300">
+              <span>ML PREDICTION</span>
+              <span className="text-violet-300">SCIKIT-LEARN</span>
+            </div>
+            <div className="my-auto space-y-2 rounded-lg border border-white/10 bg-white/[0.03] p-2.5">
+              <div className="flex items-center justify-between text-[10px] text-slate-200 sm:text-xs">
+                <span>Outcome Predictor</span>
+                <span className="font-mono text-[9px] text-blue-300">
+                  PASS / FAIL
+                </span>
               </div>
-            )}
-            <div className="my-auto space-y-2 rounded-lg border border-white/10 bg-white/[0.03] p-2">
-              {size !== "mini" && (
-                <div className="flex items-center justify-between text-xs text-slate-200">
-                  <span>Outcome Predictor</span>
-                  <span className="font-mono text-[10px] text-blue-300">
-                    PASS / FAIL
-                  </span>
-                </div>
-              )}
               <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
                 <div className="h-full w-4/5 rounded-full bg-gradient-to-r from-blue-400 to-violet-400" />
               </div>
             </div>
-            {size !== "mini" && (
+            {size !== "holo" && (
               <div className="flex items-center justify-between border-t border-white/10 pt-2 font-mono text-[10px] text-slate-400">
                 <span>ACADEMIC INDICATORS</span>
                 <span className="text-violet-300">STREAMLIT</span>
@@ -173,16 +166,14 @@ function ProjectVisualPreview({
 
         {type === "mediqueue" && (
           <>
-            {size !== "mini" && (
-              <div className="flex items-center justify-between font-mono text-[10px] text-slate-300">
-                <span>MEDIQUEUE</span>
-                <span className="text-sky-300">FLASK</span>
-              </div>
-            )}
+            <div className="flex items-center justify-between font-mono text-[9px] text-slate-300">
+              <span>MEDIQUEUE</span>
+              <span className="text-sky-300">FLASK</span>
+            </div>
             <div className="my-auto space-y-1">
               {[
-                { label: size === "mini" ? "#01 Active" : "Token #01 · Consultation", ok: true },
-                { label: size === "mini" ? "#02 Queue" : "Token #02 · Diagnostics", ok: false },
+                { label: "Token #01 · Active", ok: true },
+                { label: "Token #02 · Queued", ok: false },
               ].map((row) => (
                 <div
                   key={row.label}
@@ -193,7 +184,7 @@ function ProjectVisualPreview({
                 </div>
               ))}
             </div>
-            {size !== "mini" && (
+            {size !== "holo" && (
               <div className="flex items-center justify-between border-t border-white/10 pt-2 font-mono text-[10px] text-slate-400">
                 <span>HOSPITAL WORKFLOW</span>
                 <span className="text-sky-300">HTML · CSS</span>
@@ -204,15 +195,13 @@ function ProjectVisualPreview({
 
         {type === "voice" && (
           <>
-            {size !== "mini" && (
-              <div className="flex items-center justify-between font-mono text-[10px] text-slate-300">
-                <span>EDGE TTS</span>
-                <span className="text-cyan-300">FLASK · JS</span>
-              </div>
-            )}
+            <div className="flex items-center justify-between font-mono text-[9px] text-slate-300">
+              <span>EDGE TTS</span>
+              <span className="text-cyan-300">FLASK · JS</span>
+            </div>
             <div
-              className={`my-auto flex items-center justify-center gap-1 ${
-                size === "mini" ? "h-9" : "h-20"
+              className={`my-auto flex items-center justify-center gap-1.5 ${
+                size === "holo" ? "h-12 sm:h-16" : "h-20"
               }`}
             >
               {[30, 56, 86, 46, 98, 62, 88, 40, 74].map((h, i) => (
@@ -227,7 +216,7 @@ function ProjectVisualPreview({
                 />
               ))}
             </div>
-            {size !== "mini" && (
+            {size !== "holo" && (
               <div className="flex items-center justify-between border-t border-white/10 pt-2 font-mono text-[10px] text-slate-400">
                 <span>TRANSLATE &amp; SPEECH</span>
                 <span className="text-cyan-300">AUDIO UI</span>
@@ -238,21 +227,19 @@ function ProjectVisualPreview({
 
         {type === "hotel" && (
           <>
-            {size !== "mini" && (
-              <div className="flex items-center justify-between font-mono text-[10px] text-slate-300">
-                <span>FIVE STAR HOTEL</span>
-                <span className="text-blue-300">SQLITE</span>
-              </div>
-            )}
+            <div className="flex items-center justify-between font-mono text-[9px] text-slate-300">
+              <span>FIVE STAR HOTEL</span>
+              <span className="text-blue-300">SQLITE</span>
+            </div>
             <div className="my-auto grid grid-cols-2 gap-1.5">
-              <div className="rounded border border-white/10 bg-white/[0.04] p-1.5 text-center font-mono text-[9px] text-slate-200">
+              <div className="rounded border border-white/10 bg-white/[0.04] p-2 text-center font-mono text-[9px] text-slate-200">
                 SUITES
               </div>
-              <div className="rounded border border-white/10 bg-white/[0.04] p-1.5 text-center font-mono text-[9px] text-blue-300">
+              <div className="rounded border border-white/10 bg-white/[0.04] p-2 text-center font-mono text-[9px] text-blue-300">
                 12% GST
               </div>
             </div>
-            {size !== "mini" && (
+            {size !== "holo" && (
               <div className="flex items-center justify-between border-t border-white/10 pt-2 font-mono text-[10px] text-slate-400">
                 <span>HOTEL MANAGEMENT</span>
                 <span className="text-blue-300">PYTHON FLASK</span>
@@ -263,16 +250,14 @@ function ProjectVisualPreview({
 
         {type === "medihistory" && (
           <>
-            {size !== "mini" && (
-              <div className="flex items-center justify-between font-mono text-[10px] text-slate-300">
-                <span>HEALTHCARE AI</span>
-                <span className="text-purple-300">COMING SOON</span>
-              </div>
-            )}
-            <div className="my-auto flex items-center justify-center">
-              <Activity size={size === "mini" ? 18 : 26} className="text-purple-300" />
+            <div className="flex items-center justify-between font-mono text-[9px] text-slate-300">
+              <span>HEALTHCARE AI</span>
+              <span className="text-purple-300">COMING SOON</span>
             </div>
-            {size !== "mini" && (
+            <div className="my-auto flex items-center justify-center">
+              <Activity size={size === "holo" ? 22 : 26} className="text-purple-300" />
+            </div>
+            {size !== "holo" && (
               <div className="flex items-center justify-between border-t border-white/10 pt-2 font-mono text-[10px] text-slate-400">
                 <span>IN PROGRESS</span>
                 <span className="text-purple-300">GENAI</span>
@@ -283,16 +268,14 @@ function ProjectVisualPreview({
 
         {type === "insurance" && (
           <>
-            {size !== "mini" && (
-              <div className="flex items-center justify-between font-mono text-[10px] text-slate-300">
-                <span>ML ESTIMATOR</span>
-                <span className="text-sky-300">COMING SOON</span>
-              </div>
-            )}
-            <div className="my-auto flex items-center justify-center">
-              <ShieldCheck size={size === "mini" ? 18 : 26} className="text-sky-300" />
+            <div className="flex items-center justify-between font-mono text-[9px] text-slate-300">
+              <span>ML ESTIMATOR</span>
+              <span className="text-sky-300">COMING SOON</span>
             </div>
-            {size !== "mini" && (
+            <div className="my-auto flex items-center justify-center">
+              <ShieldCheck size={size === "holo" ? 22 : 26} className="text-sky-300" />
+            </div>
+            {size !== "holo" && (
               <div className="flex items-center justify-between border-t border-white/10 pt-2 font-mono text-[10px] text-slate-400">
                 <span>IN PROGRESS</span>
                 <span className="text-sky-300">PYTHON ML</span>
@@ -310,6 +293,7 @@ export function SelectedWorkSection() {
   const isFinePointer = useIsFinePointer();
 
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const [slideIdx, setSlideIdx] = useState(0);
   const [boxExpanded, setBoxExpanded] = useState<{
     openedByHover: boolean;
   } | null>(null);
@@ -323,10 +307,21 @@ export function SelectedWorkSection() {
   const hoverOpenTimerRef = useRef<number | null>(null);
   const canHoverCloseRef = useRef(false);
 
+  const currentHoloProject = PROJECTS[slideIdx % PROJECTS.length];
+
   const filteredProjects =
     activeCategory === "All"
       ? PROJECTS
       : PROJECTS.filter((p) => p.category === activeCategory);
+
+  // Move projects smoothly ONE BY ONE inside the glowing blue hologram box above his hand
+  useEffect(() => {
+    if (prefersReduced || boxExpanded !== null) return;
+    const id = window.setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % PROJECTS.length);
+    }, 2600);
+    return () => window.clearInterval(id);
+  }, [prefersReduced, boxExpanded]);
 
   const handleStageMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (prefersReduced) return;
@@ -334,8 +329,8 @@ export function SelectedWorkSection() {
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
     setTilt({
-      rx: Math.round(-py * 14),
-      ry: Math.round(px * 20),
+      rx: Math.round(-py * 12),
+      ry: Math.round(px * 18),
     });
   };
 
@@ -403,9 +398,19 @@ export function SelectedWorkSection() {
   return (
     <section
       id="work"
-      className="relative border-t border-white/10 py-20 sm:py-28"
+      className="relative overflow-hidden border-t border-white/10 bg-[#060914] py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      {/* Soft Studio Blue Ambient Backlight across full section width */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 h-[640px] w-[780px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-25 blur-[130px]"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(56,189,248,0.45) 0%, rgba(37,99,235,0.22) 55%, transparent 100%)",
+        }}
+      />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         {/* Clean Section Header */}
         <div className="flex items-end justify-between gap-4 border-b border-white/10 pb-8">
           <div>
@@ -418,8 +423,8 @@ export function SelectedWorkSection() {
             </h2>
             <p className="mt-2 text-sm text-slate-400">
               {isFinePointer
-                ? "Move cursor across to tilt in 3D · Hover over the glowing blue box above my hand to open fullscreen projects"
-                : "Tap the glowing blue box above my hand to explore all projects"}
+                ? "Move cursor to tilt · Projects slide one by one above my hand · Hover blue box to open fullscreen"
+                : "Projects slide one by one above my hand · Tap blue box to open fullscreen"}
             </p>
           </div>
           <span aria-hidden="true" className="watermark-num text-6xl sm:text-8xl">
@@ -427,9 +432,9 @@ export function SelectedWorkSection() {
           </span>
         </div>
 
-        {/* Centerpiece Hand-Held Blue Hologram Portrait Card with 3D Pointer Tilt */}
+        {/* Seamless Background Portrait (Zero outer rectangular border; edges melt cleanly into #060914) */}
         <div
-          className="mt-10 flex flex-col items-center"
+          className="mt-8 flex flex-col items-center"
           style={{ perspective: "1200px" }}
         >
           <motion.div
@@ -440,20 +445,30 @@ export function SelectedWorkSection() {
               rotateY: tilt.ry,
             }}
             transition={{ type: "spring", stiffness: 180, damping: 18 }}
-            className="relative aspect-[4/5] w-full max-w-[540px] overflow-hidden rounded-[28px] border border-white/15 bg-[#060A15] shadow-[0_28px_80px_rgba(0,0,0,0.85)]"
+            className="relative aspect-[4/5] w-full max-w-[650px]"
           >
-            {/* Uploaded Real Portrait Holding Glowing Blue Box */}
-            <Image
-              src="/images/manas-projects-holo.jpg"
-              alt="Manas Goyal holding glowing blue holographic project display"
-              fill
-              unoptimized
-              quality={100}
-              sizes="(max-width: 640px) 100vw, 540px"
-              className="object-cover object-top select-none"
-            />
+            {/* Feathered edge blend so portrait flows seamlessly as section background */}
+            <div
+              className="relative h-full w-full"
+              style={{
+                WebkitMaskImage:
+                  "radial-gradient(ellipse 76% 86% at 50% 48%, black 58%, rgba(0,0,0,0.6) 80%, transparent 100%)",
+                maskImage:
+                  "radial-gradient(ellipse 76% 86% at 50% 48%, black 58%, rgba(0,0,0,0.6) 80%, transparent 100%)",
+              }}
+            >
+              <Image
+                src="/images/manas-projects-holo.jpg"
+                alt="Manas Goyal holding glowing blue holographic project display"
+                fill
+                unoptimized
+                quality={100}
+                sizes="(max-width: 768px) 100vw, 650px"
+                className="object-cover object-top select-none"
+              />
+            </div>
 
-            {/* Interactive Auto-Moving Real Projects Overlay aligned directly inside the blue glowing box above his hand */}
+            {/* Interactive ONE-BY-ONE Sliding Project Display locked strictly over his glowing blue hologram box */}
             <div
               onMouseEnter={handleHoloBoxEnter}
               onMouseLeave={handleHoloBoxLeave}
@@ -466,73 +481,92 @@ export function SelectedWorkSection() {
                   openFullscreenBox(false);
                 }
               }}
-              aria-label="Hover or click to expand all projects fullscreen"
-              className="group absolute top-[28.5%] right-[18.5%] bottom-[27%] left-[21.5%] flex flex-col justify-between overflow-hidden rounded-[18px] border border-cyan-300/75 bg-[#040E22]/92 p-2.5 text-white shadow-[0_0_28px_rgba(56,189,248,0.45)] backdrop-blur-md transition-colors hover:border-cyan-200 cursor-pointer sm:p-3.5"
+              aria-label={`Currently showing ${currentHoloProject.title}. Hover or tap to open all projects fullscreen.`}
+              className="group absolute top-[28.5%] right-[18.5%] bottom-[27%] left-[21.5%] flex flex-col justify-between overflow-hidden rounded-[18px] border border-cyan-300/80 bg-[#040E22]/94 p-3 text-white shadow-[0_0_32px_rgba(56,189,248,0.5)] backdrop-blur-md transition-colors hover:border-cyan-200 cursor-pointer sm:p-4"
               style={{
                 transform: "perspective(800px) rotateY(4deg) rotateZ(-1.2deg)",
               }}
             >
               {/* Box Header */}
               <div className="flex items-center justify-between gap-2 border-b border-cyan-400/20 pb-1.5">
-                <div>
-                  <p className="text-[11px] font-bold tracking-wider text-white sm:text-xs">
+                <div className="flex items-center gap-2">
+                  <span className="text-[11px] font-bold tracking-wider text-white sm:text-xs">
                     MY PROJECTS
-                  </p>
-                  <p className="font-mono text-[8px] text-cyan-300 uppercase">
-                    {PROJECTS.length} AI / ML &amp; PYTHON BUILDS
-                  </p>
+                  </span>
+                  <span className="font-mono text-[9px] text-cyan-300">
+                    {String(slideIdx + 1).padStart(2, "0")}/
+                    {String(PROJECTS.length).padStart(2, "0")}
+                  </span>
                 </div>
                 <span className="inline-flex items-center gap-1 rounded-full border border-cyan-400/40 bg-cyan-400/15 px-2 py-0.5 font-mono text-[8px] text-cyan-200">
                   <Maximize2 size={9} />
-                  <span>EXPAND</span>
+                  <span>FULLSCREEN</span>
                 </span>
               </div>
 
-              {/* Automatically Moving Horizontal Showcase Rows inside the Blue Box */}
-              <div className="relative my-auto space-y-2 overflow-hidden py-1">
-                <div className="animate-ticker flex gap-2">
-                  {[...PROJECTS, ...PROJECTS].map((project, idx) => (
-                    <div
-                      key={`${project.id}-${idx}`}
-                      className="w-[104px] shrink-0 rounded-xl border border-cyan-400/25 bg-[#081733]/90 p-1.5 sm:w-[126px] sm:p-2"
-                    >
-                      <ProjectVisualPreview
-                        type={project.previewType}
-                        accentHex={project.accentHex}
-                        size="mini"
-                      />
-                      <p className="mt-1.5 truncate text-[9px] font-semibold text-white sm:text-[10px]">
-                        {project.title}
+              {/* ONE-BY-ONE Smooth Sliding Project Showcase */}
+              <div className="relative my-auto overflow-hidden py-1">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={currentHoloProject.id}
+                    initial={{ opacity: 0, x: 36 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -36 }}
+                    transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                    className="space-y-2"
+                  >
+                    <ProjectVisualPreview
+                      type={currentHoloProject.previewType}
+                      accentHex={currentHoloProject.accentHex}
+                      size="holo"
+                    />
+
+                    <div>
+                      <p className="truncate font-serif-display text-lg leading-tight text-white sm:text-xl">
+                        {currentHoloProject.title}
                       </p>
-                      <p className="truncate font-mono text-[7px] text-cyan-300">
-                        {project.category}
+                      <p className="truncate text-[10px] text-cyan-200/85 sm:text-[11px]">
+                        {currentHoloProject.subtitle}
                       </p>
+                      <div className="mt-1.5 hidden flex-wrap gap-1 sm:flex">
+                        {currentHoloProject.technologies.slice(0, 3).map((t) => (
+                          <span
+                            key={t}
+                            className="rounded border border-cyan-400/25 bg-cyan-400/10 px-1.5 py-0.5 font-mono text-[8px] text-cyan-200"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                  ))}
-                </div>
+                  </motion.div>
+                </AnimatePresence>
               </div>
 
-              {/* Bottom Interactive Hint */}
-              <div className="flex items-center justify-between border-t border-cyan-400/20 pt-1.5 font-mono text-[8px] text-cyan-200/90">
-                <span>AUTO STREAMING</span>
-                <span>{isFinePointer ? "HOVER FOR FULLSCREEN →" : "TAP FOR FULLSCREEN →"}</span>
+              {/* Progress Dots + Hint Footer */}
+              <div className="flex items-center justify-between border-t border-cyan-400/20 pt-1.5">
+                <div className="flex items-center gap-1">
+                  {PROJECTS.map((p, idx) => (
+                    <span
+                      key={p.id}
+                      className={`h-1 rounded-full transition-all duration-300 ${
+                        idx === slideIdx
+                          ? "w-4 bg-cyan-300"
+                          : "w-1 bg-cyan-300/30"
+                      }`}
+                    />
+                  ))}
+                </div>
+                <span className="font-mono text-[8px] text-cyan-200/90">
+                  {isFinePointer ? "HOVER TO EXPAND →" : "TAP TO EXPAND →"}
+                </span>
               </div>
             </div>
           </motion.div>
-
-          {/* Accessible fallback button directly underneath */}
-          <button
-            type="button"
-            onClick={() => openFullscreenBox(false)}
-            className="mt-5 inline-flex items-center gap-2 rounded-full border border-blue-400/35 bg-[#0A1124] px-5 py-2.5 font-mono text-xs font-medium text-blue-300 transition-colors hover:border-blue-400 hover:bg-blue-500 hover:text-white cursor-pointer"
-          >
-            <Maximize2 size={13} />
-            <span>Open Fullscreen Projects Grid</span>
-          </button>
         </div>
       </div>
 
-      {/* FULLSCREEN PROJECTS OVERLAY — Covers Whole Viewport on Hover / Tap */}
+      {/* FULLSCREEN PROJECTS OVERLAY — Covers Whole Screen on Hover / Tap */}
       <AnimatePresence>
         {boxExpanded && (
           <motion.div
