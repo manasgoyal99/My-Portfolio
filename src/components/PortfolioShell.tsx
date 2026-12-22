@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import { MotionConfig } from "framer-motion";
-import { ThemeProvider } from "./ThemeProvider";
 import { PageLoader } from "./PageLoader";
 import { Navbar } from "./Navbar";
 import { HeroSection } from "./HeroSection";
@@ -21,40 +20,38 @@ export function PortfolioShell() {
   const [resumeOpen, setResumeOpen] = useState(false);
 
   return (
-    <ThemeProvider>
-      <MotionConfig reducedMotion="user">
-        <div className="relative min-h-screen bg-[#EEF4FD] text-[#0C2146] transition-colors duration-300 dark:bg-[#05060B] dark:text-[#F8FAFC]">
-          <PageLoader
-            visible={introOpen}
-            onClose={() => setIntroOpen(false)}
-          />
-          <Navbar
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen bg-[#060914] text-[#F8FAFC]">
+        <PageLoader
+          visible={introOpen}
+          onClose={() => setIntroOpen(false)}
+        />
+        <Navbar
+          onOpenResume={() => setResumeOpen(true)}
+          onReplayIntro={() => setIntroOpen(true)}
+        />
+
+        <main className="relative z-10">
+          <HeroSection
             onOpenResume={() => setResumeOpen(true)}
             onReplayIntro={() => setIntroOpen(true)}
           />
+          <AboutSection onOpenResume={() => setResumeOpen(true)} />
+          <SelectedWorkSection />
+          <ApproachSection />
+          <TechnicalArsenalSection />
+          <LearningTimelineSection />
+          <ContactSection />
+        </main>
 
-          <main className="relative z-10">
-            <HeroSection
-              onOpenResume={() => setResumeOpen(true)}
-              onReplayIntro={() => setIntroOpen(true)}
-            />
-            <AboutSection onOpenResume={() => setResumeOpen(true)} />
-            <SelectedWorkSection />
-            <ApproachSection />
-            <TechnicalArsenalSection />
-            <LearningTimelineSection />
-            <ContactSection />
-          </main>
+        <Footer />
 
-          <Footer />
-
-          <ResumeModal
-            open={resumeOpen}
-            onClose={() => setResumeOpen(false)}
-          />
-          <AIPortfolioAssistant onOpenResume={() => setResumeOpen(true)} />
-        </div>
-      </MotionConfig>
-    </ThemeProvider>
+        <ResumeModal
+          open={resumeOpen}
+          onClose={() => setResumeOpen(false)}
+        />
+        <AIPortfolioAssistant onOpenResume={() => setResumeOpen(true)} />
+      </div>
+    </MotionConfig>
   );
 }

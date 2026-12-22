@@ -2,9 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { FileText, Menu, Moon, RotateCcw, Sun, X } from "lucide-react";
+import { FileText, Menu, RotateCcw, X } from "lucide-react";
 import { MGLogo } from "./MGLogo";
-import { useTheme } from "./ThemeProvider";
 
 const NAV_ITEMS = [
   { label: "Home", href: "#top" },
@@ -24,8 +23,6 @@ export function Navbar({ onOpenResume, onReplayIntro }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [activeHref, setActiveHref] = useState("#top");
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { theme, toggleTheme } = useTheme();
-  const isDark = theme === "dark";
 
   useEffect(() => {
     const onScroll = () => {
@@ -55,7 +52,7 @@ export function Navbar({ onOpenResume, onReplayIntro }: NavbarProps) {
     <header
       className={`fixed top-0 right-0 left-0 z-40 transition-all duration-300 ${
         scrolled
-          ? "bg-[#EEF4FD]/85 backdrop-blur-xl shadow-sm dark:bg-[#05060B]/88 dark:border-b dark:border-white/[0.06]"
+          ? "border-b border-white/[0.06] bg-[#060914]/88 backdrop-blur-xl shadow-sm"
           : "bg-transparent"
       }`}
     >
@@ -63,7 +60,7 @@ export function Navbar({ onOpenResume, onReplayIntro }: NavbarProps) {
         <a
           href="#top"
           aria-label="Manas Goyal Home"
-          className="rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#104A9C] dark:focus-visible:ring-blue-400"
+          className="rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
         >
           <MGLogo />
         </a>
@@ -71,7 +68,7 @@ export function Navbar({ onOpenResume, onReplayIntro }: NavbarProps) {
         {/* Minimal Centered Navigation */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden items-center gap-1 rounded-full border border-[#0C2146]/10 bg-white/80 p-1.5 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-[#0B0E18]/90 lg:flex"
+          className="hidden items-center gap-1 rounded-full border border-white/10 bg-[#0A1022]/90 p-1.5 backdrop-blur-xl lg:flex"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeHref === item.href;
@@ -82,15 +79,15 @@ export function Navbar({ onOpenResume, onReplayIntro }: NavbarProps) {
                 onClick={() => setActiveHref(item.href)}
                 className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors duration-200 ${
                   isActive
-                    ? "text-[#0C2146] dark:text-[#05060B]"
-                    : "text-[#0C2146]/75 hover:text-[#0C2146] dark:text-slate-300 dark:hover:text-white"
+                    ? "text-[#060914]"
+                    : "text-slate-300 hover:text-white"
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="nav-active-pill"
                     transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 -z-10 rounded-full bg-white shadow-sm dark:bg-white"
+                    className="absolute inset-0 -z-10 rounded-full bg-white shadow-sm"
                   />
                 )}
                 <span>{item.label}</span>
@@ -99,14 +96,14 @@ export function Navbar({ onOpenResume, onReplayIntro }: NavbarProps) {
           })}
         </nav>
 
-        {/* Right Controls */}
+        {/* Right Controls (Theme toggle removed cleanly — fixed default blue palette) */}
         <div className="flex items-center gap-2">
           {onReplayIntro && (
             <button
               type="button"
               onClick={onReplayIntro}
-              title="Replay Cinematic Intro"
-              className="hidden items-center gap-1.5 rounded-full border border-[#0C2146]/12 bg-white/80 px-3 py-2 font-mono text-[10px] font-medium text-[#0C2146] backdrop-blur-md transition-colors hover:border-[#104A9C] dark:border-white/12 dark:bg-[#0B0E18]/90 dark:text-slate-200 dark:hover:border-blue-400/60 md:inline-flex cursor-pointer"
+              title="Replay Intro Video"
+              className="hidden items-center gap-1.5 rounded-full border border-white/12 bg-[#0A1022]/90 px-3 py-2 font-mono text-[10px] font-medium text-slate-200 backdrop-blur-md transition-colors hover:border-blue-400/60 md:inline-flex cursor-pointer"
             >
               <RotateCcw size={11} />
               <span>Replay Intro</span>
@@ -117,7 +114,7 @@ export function Navbar({ onOpenResume, onReplayIntro }: NavbarProps) {
             <button
               type="button"
               onClick={onOpenResume}
-              className="hidden items-center gap-1.5 rounded-full border border-[#0C2146]/12 bg-white/80 px-3.5 py-2 text-xs font-medium text-[#0C2146] backdrop-blur-md transition-colors hover:border-[#104A9C] dark:border-white/12 dark:bg-[#0B0E18]/90 dark:text-slate-200 dark:hover:border-blue-400/60 sm:inline-flex cursor-pointer"
+              className="hidden items-center gap-1.5 rounded-full border border-white/12 bg-[#0A1022]/90 px-3.5 py-2 text-xs font-medium text-slate-200 backdrop-blur-md transition-colors hover:border-blue-400/60 sm:inline-flex cursor-pointer"
             >
               <FileText size={13} />
               <span>Resume</span>
@@ -126,20 +123,10 @@ export function Navbar({ onOpenResume, onReplayIntro }: NavbarProps) {
 
           <button
             type="button"
-            onClick={toggleTheme}
-            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#104A9C] text-white shadow-md transition-transform duration-300 hover:scale-105 dark:bg-white dark:text-[#05060B] cursor-pointer"
-          >
-            {isDark ? <Sun size={17} /> : <Moon size={16} />}
-          </button>
-
-          <button
-            type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#0C2146]/15 bg-white/85 text-[#0C2146] dark:border-white/15 dark:bg-[#0B0E18]/90 dark:text-white lg:hidden cursor-pointer"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#0A1022]/90 text-white lg:hidden cursor-pointer"
           >
             {mobileOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
@@ -154,7 +141,7 @@ export function Navbar({ onOpenResume, onReplayIntro }: NavbarProps) {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="overflow-hidden border-b border-[#0C2146]/10 bg-white/95 backdrop-blur-xl dark:border-white/10 dark:bg-[#05060B]/95 lg:hidden"
+            className="overflow-hidden border-b border-white/10 bg-[#060914]/95 backdrop-blur-xl lg:hidden"
           >
             <nav
               aria-label="Mobile Navigation"
@@ -168,7 +155,7 @@ export function Navbar({ onOpenResume, onReplayIntro }: NavbarProps) {
                     setActiveHref(item.href);
                     setMobileOpen(false);
                   }}
-                  className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#0C2146] hover:bg-[#EEF4FD] dark:text-slate-200 dark:hover:bg-[#0B0E18]"
+                  className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-200 hover:bg-[#0A1022]"
                 >
                   {item.label}
                 </a>
@@ -181,10 +168,10 @@ export function Navbar({ onOpenResume, onReplayIntro }: NavbarProps) {
                     setMobileOpen(false);
                     onReplayIntro();
                   }}
-                  className="mt-1 flex items-center gap-2 rounded-xl border border-[#0C2146]/15 px-3.5 py-2.5 text-left text-sm font-medium text-[#104A9C] dark:border-white/10 dark:text-blue-400 cursor-pointer"
+                  className="mt-1 flex items-center gap-2 rounded-xl border border-white/10 px-3.5 py-2.5 text-left text-sm font-medium text-blue-400 cursor-pointer"
                 >
                   <RotateCcw size={15} />
-                  <span>Replay Cinematic Intro</span>
+                  <span>Replay Intro Video</span>
                 </button>
               )}
 
@@ -195,7 +182,7 @@ export function Navbar({ onOpenResume, onReplayIntro }: NavbarProps) {
                     setMobileOpen(false);
                     onOpenResume();
                   }}
-                  className="flex items-center gap-2 rounded-xl border border-[#0C2146]/15 px-3.5 py-2.5 text-left text-sm font-medium text-[#104A9C] dark:border-white/10 dark:text-blue-400 cursor-pointer"
+                  className="flex items-center gap-2 rounded-xl border border-white/10 px-3.5 py-2.5 text-left text-sm font-medium text-blue-400 cursor-pointer"
                 >
                   <FileText size={15} />
                   <span>Preview &amp; Download Resume</span>

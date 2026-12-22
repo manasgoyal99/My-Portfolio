@@ -3,15 +3,15 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #eef4fd;
-  --foreground: #0c2146;
+  --background: #060914;
+  --foreground: #f8fafc;
   --font-geist-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
   --font-serif-display: "Instrument Serif", "Playfair Display", Georgia, serif;
   --font-geist-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 .dark {
-  --background: #05060b;
+  --background: #060914;
   --foreground: #f8fafc;
 }
 
@@ -24,13 +24,13 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #eef4fd;
-  color: #0c2146;
-  color-scheme: light;
+  background-color: #060914;
+  color: #f8fafc;
+  color-scheme: dark;
 }
 
 html.dark {
-  background-color: #05060b;
+  background-color: #060914;
   color: #f8fafc;
   color-scheme: dark;
 }
