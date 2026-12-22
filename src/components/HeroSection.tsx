@@ -90,7 +90,7 @@ export function HeroSection() {
 
       {/* Left Vertically Centered Editorial Text + Two CTAs */}
       <div className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-8">
-        <div className="max-w-xl pt-36 sm:pt-0 lg:max-w-lg">
+        <div className="max-w-xl pt-[46vh] sm:pt-0 lg:max-w-lg">
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}

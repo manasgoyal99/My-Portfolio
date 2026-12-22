@@ -48,7 +48,7 @@ function ProjectVisualPreview({
 }) {
   const heightClass =
     size === "holo"
-      ? "h-24 sm:h-36"
+      ? "h-16 sm:h-36"
       : size === "modal"
       ? "h-64 rounded-2xl sm:h-76"
       : "h-44 rounded-2xl sm:h-48";
@@ -522,10 +522,10 @@ export function SelectedWorkSection() {
                     />
 
                     <div>
-                      <p className="truncate font-serif-display text-lg leading-tight text-white sm:text-xl">
+                      <p className="truncate font-serif-display text-sm leading-tight text-white sm:text-xl">
                         {currentHoloProject.title}
                       </p>
-                      <p className="truncate text-[10px] text-cyan-200/85 sm:text-[11px]">
+                      <p className="truncate text-[9px] text-cyan-200/85 sm:text-[11px]">
                         {currentHoloProject.subtitle}
                       </p>
                       <div className="mt-1.5 hidden flex-wrap gap-1 sm:flex">

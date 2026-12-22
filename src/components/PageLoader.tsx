@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Play, SkipForward, Volume2, VolumeX } from "lucide-react";
+import { ArrowRight, Play, SkipForward, Volume2 } from "lucide-react";
 
 interface PageLoaderProps {
   visible: boolean;
@@ -14,7 +14,7 @@ export function PageLoader({ visible, onClose }: PageLoaderProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const bgVideoRef = useRef<HTMLVideoElement | null>(null);
 
-  const [isMuted, setIsMuted] = useState(true);
+  const [isMutedByBrowser, setIsMutedByBrowser] = useState(false);
   const [autoplayBlocked, setAutoplayBlocked] = useState(false);
   const [progress, setProgress] = useState(0);
 
@@ -25,7 +25,6 @@ export function PageLoader({ visible, onClose }: PageLoaderProps) {
     if (!vid) return;
 
     vid.currentTime = 0;
-    vid.muted = true;
     if (bgVid) {
       bgVid.currentTime = 0;
       bgVid.muted = true;
@@ -37,18 +36,56 @@ export function PageLoader({ visible, onClose }: PageLoaderProps) {
       return;
     }
 
-    const playPromise = vid.play();
-    if (playPromise !== undefined) {
-      playPromise
-        .then(() => {
-          setAutoplayBlocked(false);
-          bgVid?.play().catch(() => {});
-        })
-        .catch(() => {
-          setAutoplayBlocked(true);
-        });
-    }
+    // Attempt unmuted playback by default on every load/refresh
+    vid.muted = false;
+    vid
+      .play()
+      .then(() => {
+        setIsMutedByBrowser(false);
+        setAutoplayBlocked(false);
+        bgVid?.play().catch(() => {});
+      })
+      .catch(() => {
+        // Browser policy blocked unmuted autoplay before interaction:
+        // Start muted video immediately so intro visuals never freeze, and unlock audio on first tap anywhere
+        vid.muted = true;
+        setIsMutedByBrowser(true);
+        vid
+          .play()
+          .then(() => {
+            setAutoplayBlocked(false);
+            bgVid?.play().catch(() => {});
+          })
+          .catch(() => {
+            setAutoplayBlocked(true);
+          });
+      });
   }, [visible, prefersReduced]);
+
+  // Unlock sound automatically on first tap/click/key anywhere on screen if browser blocked unmuted autoplay
+  useEffect(() => {
+    if (!visible || !isMutedByBrowser) return;
+
+    const unlockSound = () => {
+      const vid = videoRef.current;
+      if (!vid) return;
+      vid.muted = false;
+      setIsMutedByBrowser(false);
+      if (vid.paused) {
+        vid.play().catch(() => {});
+      }
+    };
+
+    window.addEventListener("pointerdown", unlockSound, { once: true });
+    window.addEventListener("touchstart", unlockSound, { once: true });
+    window.addEventListener("keydown", unlockSound, { once: true });
+
+    return () => {
+      window.removeEventListener("pointerdown", unlockSound);
+      window.removeEventListener("touchstart", unlockSound);
+      window.removeEventListener("keydown", unlockSound);
+    };
+  }, [visible, isMutedByBrowser]);
 
   useEffect(() => {
     if (!visible) return;
@@ -59,25 +96,23 @@ export function PageLoader({ visible, onClose }: PageLoaderProps) {
     return () => window.removeEventListener("keydown", onKey);
   }, [visible, onClose]);
 
-  const handlePlayFallback = () => {
+  const handlePlayWithSound = () => {
     const vid = videoRef.current;
     const bgVid = bgVideoRef.current;
     if (!vid) return;
+    vid.muted = false;
     vid
       .play()
       .then(() => {
+        setIsMutedByBrowser(false);
         setAutoplayBlocked(false);
         bgVid?.play().catch(() => {});
       })
-      .catch(() => {});
-  };
-
-  const toggleMute = () => {
-    const vid = videoRef.current;
-    if (!vid) return;
-    const next = !isMuted;
-    vid.muted = next;
-    setIsMuted(next);
+      .catch(() => {
+        vid.muted = true;
+        setIsMutedByBrowser(true);
+        vid.play().catch(() => {});
+      });
   };
 
   const handleTimeUpdate = () => {
@@ -99,31 +134,28 @@ export function PageLoader({ visible, onClose }: PageLoaderProps) {
           aria-label="Manas Goyal Introduction Video"
           className="fixed inset-0 z-[80] h-screen w-screen overflow-hidden bg-black text-white"
         >
-          {/* Blurred Ambient Same-Video Layer filling extra space on portrait/mobile viewports without cropping */}
+          {/* Blurred Ambient Same-Video Layer filling extra vertical/horizontal space smoothly on mobile */}
           <video
             ref={bgVideoRef}
             src="/videos/manas-intro.mp4"
             muted
             playsInline
-            preload="metadata"
+            preload="auto"
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-3xl"
           />
 
-          {/* Smooth Black-to-Video Reveal */}
+          {/* Video-Only Smooth Fade In (No Poster Image!) */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.85, ease: "easeOut" }}
+            transition={{ duration: 0.65, ease: "easeOut" }}
             className="relative z-10 flex h-full w-full items-center justify-center"
           >
-            {/* Original Aspect Ratio Preserved (object-contain, zero zoom-in/out, face & upper body never cropped) */}
             <video
               ref={videoRef}
               src="/videos/manas-intro.mp4"
-              poster="/images/manas-hero-holo.jpg"
               autoPlay
-              muted
               playsInline
               preload="auto"
               onTimeUpdate={handleTimeUpdate}
@@ -132,50 +164,46 @@ export function PageLoader({ visible, onClose }: PageLoaderProps) {
             />
           </motion.div>
 
-          {/* Subtle Cinematic Blue & Vignette Lighting (Never darkens face center) */}
+          {/* Subtle Top/Bottom Cinematic Vignette */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-20"
             style={{
               background:
-                "linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 68%, rgba(5,7,13,0.9) 100%)",
+                "linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 18%, rgba(0,0,0,0) 70%, rgba(5,7,13,0.92) 100%)",
             }}
           />
 
-          {/* Top Bar: Sound Control & Visible SKIP INTRO */}
-          <div className="pointer-events-none absolute top-0 right-0 left-0 z-30 mx-auto flex max-w-6xl items-center justify-between px-4 pt-5 sm:px-8">
-            <span className="inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-black/50 px-3 py-1 font-mono text-[10px] tracking-[0.22em] text-blue-300 uppercase backdrop-blur-md">
-              <span className="h-1.5 w-1.5 rounded-full bg-blue-400 animate-pulse" />
-              <span>AI/ML STUDIO</span>
-            </span>
+          {/* Top Bar: Subtle Audio Status (only if browser muted autoplay) + Visible SKIP INTRO */}
+          <div className="pointer-events-none absolute top-0 right-0 left-0 z-30 mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 pt-4 sm:px-8 sm:pt-5">
+            {isMutedByBrowser ? (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-400/35 bg-black/65 px-3 py-1.5 font-mono text-[10px] text-blue-300 backdrop-blur-md">
+                <Volume2 size={12} />
+                <span>Tap anywhere for sound</span>
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-2 rounded-full border border-blue-400/25 bg-black/50 px-3 py-1 font-mono text-[10px] tracking-[0.2em] text-blue-300 uppercase backdrop-blur-md">
+                <span className="h-1.5 w-1.5 rounded-full bg-blue-400 animate-pulse" />
+                <span>AI/ML STUDIO</span>
+              </span>
+            )}
 
-            <div className="pointer-events-auto flex items-center gap-2">
-              <button
-                type="button"
-                onClick={toggleMute}
-                aria-label={isMuted ? "Unmute video" : "Mute video"}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/55 text-slate-200 backdrop-blur-md transition-colors hover:border-blue-400 hover:text-white cursor-pointer"
-              >
-                {isMuted ? <VolumeX size={14} /> : <Volume2 size={14} />}
-              </button>
-
-              <button
-                type="button"
-                onClick={onClose}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/60 px-4 py-2 font-mono text-[11px] font-semibold tracking-wider text-white uppercase backdrop-blur-md transition-colors hover:border-blue-400 hover:bg-blue-500 cursor-pointer"
-              >
-                <span>Skip Intro</span>
-                <SkipForward size={12} />
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/60 px-3.5 py-1.5 font-mono text-[10px] font-semibold tracking-wider text-white uppercase backdrop-blur-md transition-colors hover:border-blue-400 hover:bg-blue-500 sm:px-4 sm:py-2 sm:text-[11px] cursor-pointer"
+            >
+              <span>Skip Intro</span>
+              <SkipForward size={12} />
+            </button>
           </div>
 
-          {/* Center Play Button Fallback if Browser Autoplay Blocked */}
+          {/* Center Play Button Fallback only if Browser Blocks All Autoplay */}
           {autoplayBlocked && (
             <div className="absolute inset-0 z-35 flex items-center justify-center bg-black/55 backdrop-blur-xs">
               <button
                 type="button"
-                onClick={handlePlayFallback}
+                onClick={handlePlayWithSound}
                 className="inline-flex items-center gap-2.5 rounded-full bg-blue-500 px-6 py-3.5 text-sm font-semibold text-white shadow-2xl transition-transform hover:scale-105 cursor-pointer"
               >
                 <Play size={18} />
@@ -184,18 +212,18 @@ export function PageLoader({ visible, onClose }: PageLoaderProps) {
             </div>
           )}
 
-          {/* Bottom Cinematic Identity + Minimal ENTER PORTFOLIO */}
-          <div className="pointer-events-none absolute right-0 bottom-0 left-0 z-30 mx-auto max-w-6xl px-4 pb-6 sm:px-8 sm:pb-8">
-            <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+          {/* Bottom Identity Overlay + ENTER PORTFOLIO */}
+          <div className="pointer-events-none absolute right-0 bottom-0 left-0 z-30 mx-auto max-w-6xl px-4 pb-5 sm:px-8 sm:pb-8">
+            <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end sm:gap-4">
               <motion.div
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.35 }}
+                transition={{ duration: 0.65, delay: 0.3 }}
               >
-                <p className="font-mono text-[10px] font-semibold tracking-[0.26em] text-blue-400 uppercase sm:text-xs">
+                <p className="font-mono text-[10px] font-semibold tracking-[0.24em] text-blue-400 uppercase sm:text-xs">
                   AI/ML DEVELOPER
                 </p>
-                <h1 className="font-serif-display mt-1 text-3xl tracking-wider text-white uppercase sm:text-5xl">
+                <h1 className="font-serif-display mt-0.5 text-2xl tracking-wider text-white uppercase sm:mt-1 sm:text-5xl">
                   MANAS GOYAL
                 </h1>
               </motion.div>
@@ -205,8 +233,8 @@ export function PageLoader({ visible, onClose }: PageLoaderProps) {
                 onClick={onClose}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.5 }}
-                className="pointer-events-auto group inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 font-mono text-[11px] font-semibold tracking-[0.14em] text-[#05070D] uppercase shadow-xl transition-transform hover:scale-[1.03] cursor-pointer"
+                transition={{ duration: 0.65, delay: 0.45 }}
+                className="pointer-events-auto group inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-mono text-[10px] font-semibold tracking-[0.14em] text-[#05070D] uppercase shadow-xl transition-transform hover:scale-[1.03] sm:px-5 sm:py-2.5 sm:text-[11px] cursor-pointer"
               >
                 <span>Enter Portfolio</span>
                 <ArrowRight
@@ -216,8 +244,7 @@ export function PageLoader({ visible, onClose }: PageLoaderProps) {
               </motion.button>
             </div>
 
-            {/* Thin Progress Bar */}
-            <div className="mt-4 h-[2px] w-full overflow-hidden rounded-full bg-white/15">
+            <div className="mt-3 h-[2px] w-full overflow-hidden rounded-full bg-white/15 sm:mt-4">
               <div
                 style={{ width: `${Math.round(progress * 100)}%` }}
                 className="h-full bg-gradient-to-r from-blue-500 via-cyan-400 to-indigo-400 transition-[width] duration-100"
