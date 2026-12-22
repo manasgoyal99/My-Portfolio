@@ -12,6 +12,7 @@ interface PageLoaderProps {
 export function PageLoader({ visible, onClose }: PageLoaderProps) {
   const prefersReduced = useReducedMotion();
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const bgVideoRef = useRef<HTMLVideoElement | null>(null);
 
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(false);
@@ -21,12 +22,15 @@ export function PageLoader({ visible, onClose }: PageLoaderProps) {
   useEffect(() => {
     if (!visible) return;
     const vid = videoRef.current;
+    const bgVid = bgVideoRef.current;
     if (!vid) return;
 
     vid.currentTime = 0;
+    if (bgVid) bgVid.currentTime = 0;
 
     if (prefersReduced) {
       vid.pause();
+      if (bgVid) bgVid.pause();
       return;
     }
 
@@ -38,10 +42,11 @@ export function PageLoader({ visible, onClose }: PageLoaderProps) {
         setIsMuted(false);
         setAutoplayBlocked(false);
         setIsPlaying(true);
+        bgVid?.play().catch(() => {});
       })
       .catch(() => {
-        // Browser blocked unmuted autoplay -> start muted immediately so video auto-plays on entry,
-        // and auto-unmute on the user's first tap/click anywhere
+        // Browser blocked unmuted autoplay -> start muted immediately so video auto-plays,
+        // and auto-unmute on first interaction
         vid.muted = true;
         setIsMuted(true);
         vid
@@ -49,6 +54,7 @@ export function PageLoader({ visible, onClose }: PageLoaderProps) {
           .then(() => {
             setAutoplayBlocked(false);
             setIsPlaying(true);
+            bgVid?.play().catch(() => {});
           })
           .catch(() => {
             setAutoplayBlocked(true);
@@ -57,7 +63,6 @@ export function PageLoader({ visible, onClose }: PageLoaderProps) {
       });
   }, [visible, prefersReduced]);
 
-  // If browser forced muted autoplay, automatically enable sound on first pointer/key interaction
   useEffect(() => {
     if (!visible || !isMuted) return;
     const unlockSound = () => {
@@ -84,6 +89,7 @@ export function PageLoader({ visible, onClose }: PageLoaderProps) {
 
   const togglePlay = () => {
     const vid = videoRef.current;
+    const bgVid = bgVideoRef.current;
     if (!vid) return;
 
     if (vid.paused) {
@@ -94,14 +100,17 @@ export function PageLoader({ visible, onClose }: PageLoaderProps) {
         .then(() => {
           setIsPlaying(true);
           setAutoplayBlocked(false);
+          bgVid?.play().catch(() => {});
         })
         .catch(() => {
           vid.muted = true;
           setIsMuted(true);
           vid.play().catch(() => {});
+          bgVid?.play().catch(() => {});
         });
     } else {
       vid.pause();
+      bgVid?.pause();
       setIsPlaying(false);
     }
   };
@@ -134,28 +143,41 @@ export function PageLoader({ visible, onClose }: PageLoaderProps) {
           aria-label="Manas Goyal Intro Video"
           className="fixed inset-0 z-[80] overflow-hidden bg-[#040711] text-white"
         >
-          {/* Edge-to-Edge Fullscreen Video (Zero Box, Centered on Subject & Hologram for Desktop & Mobile) */}
+          {/* Ambient Softly Blurred Video Atmosphere across Wide Screens (no harsh black bars or box border) */}
           <video
-            ref={videoRef}
+            ref={bgVideoRef}
             src="/videos/manas-intro.mp4"
-            autoPlay
+            muted
             playsInline
             preload="auto"
-            onTimeUpdate={handleTimeUpdate}
-            onEnded={onClose}
-            onPlay={() => setIsPlaying(true)}
-            onPause={() => setIsPlaying(false)}
-            className="h-full w-full object-cover object-[50%_22%] sm:object-[50%_28%]"
+            aria-hidden="true"
+            className="pointer-events-none hidden sm:block absolute inset-0 h-full w-full scale-110 object-cover opacity-30 blur-3xl"
           />
 
-          {/* Subtle top/bottom vignette keeping controls clean over full-bleed video */}
+          {/* Natural 1:1 Unzoomed Video Frame — zero 3x zoom-in, shows 100% of Manas, AI hologram, desk & orb */}
+          <div className="relative z-10 flex h-full w-full items-center justify-center sm:[mask-image:linear-gradient(90deg,transparent_0%,black_10%,black_90%,transparent_100%)]">
+            <video
+              ref={videoRef}
+              src="/videos/manas-intro.mp4"
+              autoPlay
+              playsInline
+              preload="auto"
+              onTimeUpdate={handleTimeUpdate}
+              onEnded={onClose}
+              onPlay={() => setIsPlaying(true)}
+              onPause={() => setIsPlaying(false)}
+              className="h-full w-full object-cover sm:w-auto sm:max-w-full sm:object-contain"
+            />
+          </div>
+
+          {/* Subtle top/bottom vignette for clean readability */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/60 to-transparent"
+            className="pointer-events-none absolute inset-x-0 top-0 z-20 h-24 bg-gradient-to-b from-black/60 to-transparent"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/65 to-transparent"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-24 bg-gradient-to-t from-black/65 to-transparent"
           />
 
           {/* Top Overlay Controls */}
