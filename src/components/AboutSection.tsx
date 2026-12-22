@@ -83,7 +83,7 @@ export function AboutSection({ onOpenResume }: AboutSectionProps) {
               </p>
 
               <div className="mt-5 flex flex-wrap gap-1.5">
-                {["Python", "Machine Learning", "Deep Learning", "GenAI"].map(
+                {["Python", "Machine Learning", "Deep Learning", "GenAI Developer"].map(
                   (tag) => (
                     <span
                       key={tag}
@@ -206,7 +206,7 @@ export function AboutSection({ onOpenResume }: AboutSectionProps) {
                     {PERSONAL_INFO.name}
                   </p>
                   <p className="font-mono text-[9px] text-blue-300 uppercase">
-                    Python · ML · GenAI
+                    AI/ML · Python · GenAI Developer
                   </p>
                 </div>
               </div>

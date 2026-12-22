@@ -13,7 +13,6 @@ import { LearningTimelineSection } from "./LearningTimelineSection";
 import { ContactSection } from "./ContactSection";
 import { Footer } from "./Footer";
 import { ResumeModal } from "./ResumeModal";
-import { AIPortfolioAssistant } from "./AIPortfolioAssistant";
 
 export function PortfolioShell() {
   const [introOpen, setIntroOpen] = useState(true);
@@ -26,16 +25,10 @@ export function PortfolioShell() {
           visible={introOpen}
           onClose={() => setIntroOpen(false)}
         />
-        <Navbar
-          onOpenResume={() => setResumeOpen(true)}
-          onReplayIntro={() => setIntroOpen(true)}
-        />
+        <Navbar />
 
         <main className="relative z-10">
-          <HeroSection
-            onOpenResume={() => setResumeOpen(true)}
-            onReplayIntro={() => setIntroOpen(true)}
-          />
+          <HeroSection />
           <AboutSection onOpenResume={() => setResumeOpen(true)} />
           <SelectedWorkSection />
           <ApproachSection />
@@ -50,7 +43,6 @@ export function PortfolioShell() {
           open={resumeOpen}
           onClose={() => setResumeOpen(false)}
         />
-        <AIPortfolioAssistant onOpenResume={() => setResumeOpen(true)} />
       </div>
     </MotionConfig>
   );

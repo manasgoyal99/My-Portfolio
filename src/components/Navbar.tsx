@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { FileText, Menu, RotateCcw, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { MGLogo } from "./MGLogo";
 
 const NAV_ITEMS = [
@@ -14,12 +14,7 @@ const NAV_ITEMS = [
   { label: "Contact", href: "#contact" },
 ];
 
-interface NavbarProps {
-  onOpenResume?: () => void;
-  onReplayIntro?: () => void;
-}
-
-export function Navbar({ onOpenResume, onReplayIntro }: NavbarProps) {
+export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [activeHref, setActiveHref] = useState("#top");
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -77,7 +72,7 @@ export function Navbar({ onOpenResume, onReplayIntro }: NavbarProps) {
                 key={item.href}
                 href={item.href}
                 onClick={() => setActiveHref(item.href)}
-                className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors duration-200 ${
+                className={`relative rounded-full px-4 py-1.5 text-xs font-medium transition-colors duration-200 ${
                   isActive
                     ? "text-[#060914]"
                     : "text-slate-300 hover:text-white"
@@ -96,31 +91,8 @@ export function Navbar({ onOpenResume, onReplayIntro }: NavbarProps) {
           })}
         </nav>
 
-        {/* Right Controls (Theme toggle removed cleanly — fixed default blue palette) */}
-        <div className="flex items-center gap-2">
-          {onReplayIntro && (
-            <button
-              type="button"
-              onClick={onReplayIntro}
-              title="Replay Intro Video"
-              className="hidden items-center gap-1.5 rounded-full border border-white/12 bg-[#0A1022]/90 px-3 py-2 font-mono text-[10px] font-medium text-slate-200 backdrop-blur-md transition-colors hover:border-blue-400/60 md:inline-flex cursor-pointer"
-            >
-              <RotateCcw size={11} />
-              <span>Replay Intro</span>
-            </button>
-          )}
-
-          {onOpenResume && (
-            <button
-              type="button"
-              onClick={onOpenResume}
-              className="hidden items-center gap-1.5 rounded-full border border-white/12 bg-[#0A1022]/90 px-3.5 py-2 text-xs font-medium text-slate-200 backdrop-blur-md transition-colors hover:border-blue-400/60 sm:inline-flex cursor-pointer"
-            >
-              <FileText size={13} />
-              <span>Resume</span>
-            </button>
-          )}
-
+        {/* Mobile Menu Trigger (No Replay Intro or Resume buttons in header) */}
+        <div className="flex items-center">
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -160,34 +132,6 @@ export function Navbar({ onOpenResume, onReplayIntro }: NavbarProps) {
                   {item.label}
                 </a>
               ))}
-
-              {onReplayIntro && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileOpen(false);
-                    onReplayIntro();
-                  }}
-                  className="mt-1 flex items-center gap-2 rounded-xl border border-white/10 px-3.5 py-2.5 text-left text-sm font-medium text-blue-400 cursor-pointer"
-                >
-                  <RotateCcw size={15} />
-                  <span>Replay Intro Video</span>
-                </button>
-              )}
-
-              {onOpenResume && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileOpen(false);
-                    onOpenResume();
-                  }}
-                  className="flex items-center gap-2 rounded-xl border border-white/10 px-3.5 py-2.5 text-left text-sm font-medium text-blue-400 cursor-pointer"
-                >
-                  <FileText size={15} />
-                  <span>Preview &amp; Download Resume</span>
-                </button>
-              )}
             </nav>
           </motion.div>
         )}

@@ -54,12 +54,12 @@ export const PERSONAL_INFO = {
   name: "Manas Goyal",
   handle: "@manasgoyal99",
   monogram: "MG",
-  role: "AI/ML Developer | Python Developer | Aspiring GenAI Engineer",
+  role: "AI/ML Developer | Python Developer | GenAI Developer",
   headline: "I Build Intelligent Applications That Turn Ideas Into Reality.",
   heroDescription:
     "Building practical Artificial Intelligence, Machine Learning, Deep Learning, and Python applications with clean engineering.",
   intro:
-    "I am an AI/ML and Python Developer & Aspiring GenAI Engineer passionate about turning complex datasets and ideas into intelligent, real-world software.",
+    "I am an AI/ML, Python, and GenAI Developer passionate about turning complex datasets and bold ideas into intelligent, real-world applications. From predictive machine learning models to interactive voice and web systems, I build practical software crafted for real impact.",
   location: "Haryana, India",
   email: "manasgoyal99@gmail.com",
   github: "https://github.com/manasgoyal99",
