@@ -9,18 +9,12 @@ export function HeroSection() {
   return (
     <section
       id="top"
-      className="relative flex min-h-[88vh] flex-col justify-end overflow-hidden bg-[#060914] pt-28 pb-14 sm:min-h-[92vh] sm:pb-20"
+      className="relative flex min-h-[88vh] flex-col justify-end overflow-hidden bg-[#060914] pt-28 pb-14 sm:min-h-[94vh] sm:pb-20"
     >
-      {/* Right-weighted Crisp Hologram Background — feathered smoothly into #060914 on left so zero text obscures face or hologram charts */}
+      {/* Full-Screen Background Image Behind Text (Edge-to-Edge across Mobile & Desktop) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 z-0 w-full lg:w-[74%]"
-        style={{
-          WebkitMaskImage:
-            "linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.65) 14%, black 30%, black 100%)",
-          maskImage:
-            "linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.65) 14%, black 30%, black 100%)",
-        }}
+        className="pointer-events-none absolute inset-0 z-0"
       >
         <Image
           src={PERSONAL_INFO.profileImage}
@@ -29,22 +23,29 @@ export function HeroSection() {
           priority
           unoptimized
           quality={100}
-          sizes="(max-width: 1024px) 100vw, 74vw"
-          className="object-cover object-[68%_8%] lg:object-[62%_6%]"
+          sizes="100vw"
+          className="object-cover object-[70%_12%] sm:object-[66%_10%] lg:object-[60%_10%]"
         />
 
-        {/* Soft bottom & mobile scrim keeping text readable without dulling Manas or the glowing panels */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#060914] via-[#060914]/35 to-transparent lg:via-transparent" />
+        {/* Subtle gradient overlay so image sits seamlessly behind text while staying vivid */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#060914]/92 via-[#060914]/35 to-transparent" />
+        <div
+          className="absolute inset-0 hidden sm:block"
+          style={{
+            background:
+              "linear-gradient(90deg, rgba(6,9,20,0.82) 0%, rgba(6,9,20,0.45) 38%, rgba(6,9,20,0) 68%)",
+          }}
+        />
       </div>
 
-      {/* Bottom-Left Editorial Identity Block (No buttons below text; leaves Manas & holographic screens 100% clear) */}
+      {/* Foreground Identity Text Overlay */}
       <div className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-8">
-        <div className="max-w-md">
+        <div className="max-w-lg">
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.08 }}
-            className="font-mono text-[11px] font-semibold tracking-[0.2em] text-blue-400 uppercase"
+            className="font-mono text-[11px] font-semibold tracking-[0.2em] text-blue-400 uppercase drop-shadow"
           >
             {PERSONAL_INFO.role}
           </motion.p>
@@ -53,7 +54,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="font-serif-display mt-3 text-[3.5rem] leading-[0.94] tracking-[-0.02em] text-white sm:text-[4.75rem]"
+            className="font-serif-display mt-3 text-[3.5rem] leading-[0.94] tracking-[-0.02em] text-white drop-shadow-[0_6px_24px_rgba(0,0,0,0.65)] sm:text-[4.75rem]"
           >
             <span className="block">Manas</span>
             <span className="block pl-8 italic bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent sm:pl-12">
@@ -65,7 +66,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.24 }}
-            className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base"
+            className="mt-4 text-sm leading-relaxed text-slate-200 drop-shadow sm:text-base"
           >
             {PERSONAL_INFO.heroDescription}
           </motion.p>
@@ -74,7 +75,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.3 }}
-            className="mt-4 font-mono text-xs text-slate-400"
+            className="mt-4 font-mono text-xs text-slate-300 drop-shadow"
           >
             {PERSONAL_INFO.location}
           </motion.p>
