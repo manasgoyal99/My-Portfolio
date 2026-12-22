@@ -65,7 +65,7 @@ export const PERSONAL_INFO = {
   github: "https://github.com/manasgoyal99",
   linkedin: "https://www.linkedin.com/in/manas-goyal-08ba4b352/",
   portfolio: "https://my-portfolio-psi-six-yhcrdavfyq.vercel.app/",
-  profileImage: "/images/manas-workspace.jpg",
+  profileImage: "/images/manas-hero-holo.jpg",
   passImage: "/images/manas-pass.jpg",
 };
 

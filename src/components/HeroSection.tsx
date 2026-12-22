@@ -23,38 +23,38 @@ export function HeroSection({ onOpenResume, onReplayIntro }: HeroSectionProps) {
       id="top"
       className="relative flex min-h-[88vh] flex-col justify-center overflow-hidden pt-28 pb-16 sm:min-h-[92vh] sm:pt-36"
     >
-      {/* Clean Full-Bleed Workspace Background with Sharp Contrast Mask */}
+      {/* Clean Full-Bleed Hero Background Photograph — anchored near top so head, hand & holo charts stay crisp */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0"
       >
         <Image
           src={PERSONAL_INFO.profileImage}
-          alt="Manas Goyal developer workspace"
+          alt="Manas Goyal interacting with holographic AI UI"
           fill
           priority
           unoptimized
           quality={100}
           sizes="100vw"
-          className="object-cover object-[76%_20%]"
+          className="object-cover object-[72%_8%] lg:object-[78%_6%]"
         />
 
         {/* Mobile scrim */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#EEF4FD]/92 via-[#EEF4FD]/76 to-[#EEF4FD]/55 dark:from-[#05060B]/92 dark:via-[#05060B]/74 dark:to-[#05060B]/55 lg:hidden" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#EEF4FD]/88 via-[#EEF4FD]/70 to-[#EEF4FD]/50 dark:from-[#05060B]/88 dark:via-[#05060B]/64 dark:to-[#05060B]/45 lg:hidden" />
 
-        {/* Desktop left-only scrim leaving Manas sharp on the right */}
+        {/* Desktop left-only scrim leaving Manas & glowing blue UI panels crisp on the right */}
         <div
           className="hidden lg:block absolute inset-0 dark:hidden"
           style={{
             background:
-              "linear-gradient(90deg, rgba(238,244,253,0.98) 0%, rgba(238,244,253,0.9) 34%, rgba(238,244,253,0.44) 50%, rgba(238,244,253,0) 62%)",
+              "linear-gradient(90deg, rgba(238,244,253,0.97) 0%, rgba(238,244,253,0.88) 32%, rgba(238,244,253,0.42) 48%, rgba(238,244,253,0) 60%)",
           }}
         />
         <div
           className="hidden lg:dark:block absolute inset-0"
           style={{
             background:
-              "linear-gradient(90deg, rgba(5,6,11,0.98) 0%, rgba(5,6,11,0.9) 34%, rgba(5,6,11,0.45) 50%, rgba(5,6,11,0) 62%)",
+              "linear-gradient(90deg, rgba(5,6,11,0.96) 0%, rgba(5,6,11,0.84) 30%, rgba(5,6,11,0.34) 45%, rgba(5,6,11,0) 58%)",
           }}
         />
       </div>
