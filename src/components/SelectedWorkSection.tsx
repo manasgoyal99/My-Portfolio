@@ -33,12 +33,12 @@ function ProjectVisualPreview({
         tall ? "h-64 rounded-2xl border border-white/10 sm:h-80" : "h-full"
       }`}
     >
-      {/* Subtle Ambient Accent Backlight */}
+      {/* Warm / Cool Ambient Spotlight inside card matching ref_proj_new.mp4 */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
-          background: `radial-gradient(circle at 50% 35%, ${accentHex}2C 0%, rgba(12,16,32,0.75) 60%, #05060B 100%)`,
+          background: `radial-gradient(circle at 50% 38%, ${accentHex}38 0%, rgba(15,20,40,0.78) 58%, #05060B 100%)`,
         }}
       />
 
@@ -132,7 +132,9 @@ function ProjectVisualPreview({
             <div className="my-auto space-y-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
               <div className="flex items-center justify-between text-xs text-slate-200">
                 <span>Outcome Predictor</span>
-                <span className="font-mono text-[10px] text-blue-300">PASS / FAIL</span>
+                <span className="font-mono text-[10px] text-blue-300">
+                  PASS / FAIL
+                </span>
               </div>
               <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
                 <div className="h-full w-4/5 rounded-full bg-gradient-to-r from-blue-400 to-violet-400" />
@@ -285,7 +287,11 @@ function ProjectVisualPreview({
 export function SelectedWorkSection() {
   const prefersReduced = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
-  const [autoRotate, setAutoRotate] = useState(true);
+  // Phase toggles cleanly between tilted 3D spinning drum ("ring") & zoomed full-card spotlight ("zoom")
+  // matching https://pin.it/ykcLoLtWL (00:00 spin -> 00:01 zoom-in -> 00:02 pull back & spin -> 00:03 zoom-in)
+  const [phase, setPhase] = useState<"ring" | "zoom">("ring");
+  const [autoShowcase, setAutoShowcase] = useState(true);
+  const [isHovered, setIsHovered] = useState(false);
   const [hoveredCardId, setHoveredCardId] = useState<string | null>(null);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
     null
@@ -302,22 +308,36 @@ export function SelectedWorkSection() {
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
-  // Gentle auto-rotation matching Reference 1 cylindrical showcase (https://pin.it/ykcLoLtWL)
+  // Choreography loop reproducing ykcLoLtWL spin -> zoom spotlight -> pull back -> next project
   useEffect(() => {
     if (
       prefersReduced ||
-      !autoRotate ||
-      hoveredCardId !== null ||
+      !autoShowcase ||
+      isHovered ||
       selectedProject !== null
     ) {
       return;
     }
 
-    const id = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % count);
-    }, 3200);
-    return () => window.clearInterval(id);
-  }, [prefersReduced, autoRotate, hoveredCardId, selectedProject, count]);
+    const delay = phase === "ring" ? 1350 : 2100;
+    const timer = window.setTimeout(() => {
+      if (phase === "ring") {
+        setPhase("zoom");
+      } else {
+        setPhase("ring");
+        setActiveIndex((prev) => (prev + 1) % count);
+      }
+    }, delay);
+
+    return () => window.clearTimeout(timer);
+  }, [
+    prefersReduced,
+    autoShowcase,
+    isHovered,
+    selectedProject,
+    phase,
+    count,
+  ]);
 
   const closeModal = useCallback(() => setSelectedProject(null), []);
 
@@ -338,12 +358,17 @@ export function SelectedWorkSection() {
     return () => window.removeEventListener("keydown", onKey);
   }, [selectedProject, count, closeModal]);
 
+  const jumpTo = (idx: number) => {
+    setActiveIndex((idx + count) % count);
+    setPhase("ring");
+  };
+
   const isMobile = viewportWidth < 768;
   const isTablet = viewportWidth >= 768 && viewportWidth < 1024;
-  const cardWidth = isMobile ? 210 : isTablet ? 245 : 275;
-  const cardHeight = isMobile ? 290 : isTablet ? 335 : 375;
-  // Radius of 3D cylinder matching curved wrap showcase of ykcLoLtWL
-  const cylinderRadius = isMobile ? 275 : isTablet ? 380 : 455;
+  // Compact 3D drum proportions matching 00:00.500 & 00:07.500 so full 3D ring sits cleanly in frame
+  const cardWidth = isMobile ? 148 : isTablet ? 186 : 218;
+  const cardHeight = isMobile ? 216 : isTablet ? 270 : 316;
+  const cylinderRadius = isMobile ? 198 : isTablet ? 258 : 310;
   const stepAngle = 360 / count;
 
   return (
@@ -352,7 +377,7 @@ export function SelectedWorkSection() {
       className="relative border-t border-[#0C2146]/10 py-20 dark:border-white/10 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        {/* Clean Minimal Section Header */}
+        {/* Minimal Editorial Section Header */}
         <div className="flex items-end justify-between gap-4 border-b border-[#0C2146]/10 pb-8 dark:border-white/10">
           <div>
             <p className="font-mono text-[11px] font-semibold tracking-[0.24em] text-[#104A9C] uppercase dark:text-blue-400">
@@ -370,43 +395,57 @@ export function SelectedWorkSection() {
           </span>
         </div>
 
-        {/* Reference 1 Deep Black 3D Cylindrical Project Ring (https://pin.it/ykcLoLtWL) */}
-        <div className="relative mt-10 overflow-hidden rounded-[30px] border border-[#0C2146]/12 bg-[#04050A] px-4 py-10 text-white shadow-2xl dark:border-white/10 sm:px-8 sm:py-12">
-          {/* Subtle Ambient Glow Wave */}
+        {/* Exact Pinterest ykcLoLtWL Showcase Stage */}
+        <div
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => {
+            setIsHovered(false);
+            setHoveredCardId(null);
+          }}
+          className="relative mt-10 overflow-hidden rounded-[30px] border border-[#0C2146]/12 bg-[#04050A] px-4 py-10 text-white shadow-2xl dark:border-white/10 sm:px-8 sm:py-12"
+        >
+          {/* Curved Ambient Light Sweep on Deep Obsidian Backdrop */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-1/2 h-[340px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-25 blur-[110px]"
+            className="pointer-events-none absolute -top-24 left-1/2 h-[380px] w-[580px] -translate-x-1/2 rounded-full opacity-25 blur-[110px]"
             style={{
               background:
                 "radial-gradient(circle, rgba(59,130,246,0.5) 0%, rgba(139,92,246,0.35) 60%, transparent 100%)",
             }}
           />
 
-          {/* 3D Cylindrical Stage */}
+          {/* Main Animated Choreography Viewport */}
           <div
             className="relative mx-auto flex w-full items-center justify-center"
             style={{
-              height: cardHeight + 48,
-              perspective: isMobile ? "950px" : "1400px",
+              height: isMobile ? 390 : isTablet ? 450 : 490,
+              perspective: isMobile ? "900px" : "1300px",
             }}
           >
-            <div
+            {/* 3D Tilted Open-Drum Cylindrical Ring (visible behind or actively front-stage during "ring") */}
+            <motion.div
+              animate={{
+                scale: phase === "zoom" ? 0.84 : 1,
+                opacity: phase === "zoom" ? 0.22 : 1,
+              }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               style={{
                 width: cardWidth,
                 height: cardHeight,
                 transformStyle: "preserve-3d",
-                transform: `translateZ(-${cylinderRadius}px) rotateY(${
+                // Exact slight diagonal tilt from ykcLoLtWL (00:00.5, 00:02.5, 00:07.5)
+                transform: `rotateX(-9deg) rotateZ(-3deg) translateZ(-${cylinderRadius}px) rotateY(${
                   -activeIndex * stepAngle
                 }deg)`,
                 transition: prefersReduced
                   ? "none"
-                  : "transform 700ms cubic-bezier(0.22, 1, 0.36, 1)",
+                  : "transform 850ms cubic-bezier(0.16, 1, 0.3, 1)",
               }}
               className="relative"
             >
               {PROJECTS.map((project, idx) => {
                 const angle = idx * stepAngle;
-                const isHovered = hoveredCardId === project.id;
+                const isHoveredCard = hoveredCardId === project.id;
                 const isCurrent = idx === activeIndex;
 
                 return (
@@ -421,12 +460,13 @@ export function SelectedWorkSection() {
                       width: cardWidth,
                       height: cardHeight,
                       transform: `rotateY(${angle}deg) translateZ(${cylinderRadius}px)`,
-                      backfaceVisibility: "hidden",
+                      // Both front & interior curved cards visible like the open ring in ykcLoLtWL
+                      backfaceVisibility: "visible",
                     }}
-                    className={`group absolute top-0 left-0 overflow-hidden rounded-[22px] border text-left shadow-[0_24px_60px_rgba(0,0,0,0.85)] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 cursor-pointer ${
-                      isCurrent || isHovered
-                        ? "border-blue-400/60"
-                        : "border-white/15"
+                    className={`group absolute top-0 left-0 overflow-hidden rounded-[20px] border text-left shadow-[0_20px_55px_rgba(0,0,0,0.85)] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 cursor-pointer ${
+                      isCurrent || isHoveredCard
+                        ? "border-blue-400/70 brightness-110"
+                        : "border-white/20 opacity-85 hover:opacity-100"
                     }`}
                   >
                     <ProjectVisualPreview
@@ -434,26 +474,75 @@ export function SelectedWorkSection() {
                       accentHex={project.accentHex}
                     />
 
-                    {/* Minimal Hover Reveal: Project Name cleanly displayed */}
+                    {/* Minimal Hover Reveal: Project Name */}
                     <div
-                      className={`absolute inset-x-0 bottom-0 flex items-end bg-gradient-to-t from-black/95 via-black/60 to-transparent p-4 pt-12 transition-opacity duration-250 ${
-                        isHovered || isCurrent
+                      className={`absolute inset-x-0 bottom-0 flex items-end bg-gradient-to-t from-black/95 via-black/60 to-transparent p-3.5 pt-10 transition-opacity duration-200 ${
+                        isHoveredCard || isCurrent
                           ? "opacity-100"
                           : "opacity-0 group-hover:opacity-100"
                       }`}
                     >
-                      <p className="font-serif-display text-xl leading-tight text-white sm:text-2xl">
+                      <p className="font-serif-display text-lg leading-tight text-white sm:text-xl">
                         {project.title}
                       </p>
                     </div>
                   </button>
                 );
               })}
-            </div>
+            </motion.div>
+
+            {/* Full-Card Zoom Spotlight (00:01 -> 00:02, 00:03 -> 00:04, 00:05.5 -> 00:06.5) */}
+            <AnimatePresence>
+              {phase === "zoom" && (
+                <motion.div
+                  key={`zoom-${activeProject.id}`}
+                  initial={{ opacity: 0, scale: 0.62 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.68 }}
+                  transition={{
+                    duration: 0.55,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  onClick={() => setSelectedProject(activeProject)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setSelectedProject(activeProject);
+                    }
+                  }}
+                  aria-label={`Inspect ${activeProject.title} project details`}
+                  className="absolute z-30 h-[350px] w-[265px] overflow-hidden rounded-[26px] border border-blue-400/60 bg-[#060913] shadow-[0_32px_90px_rgba(0,0,0,0.95)] sm:h-[420px] sm:w-[330px] cursor-pointer"
+                >
+                  <ProjectVisualPreview
+                    type={activeProject.previewType}
+                    accentHex={activeProject.accentHex}
+                  />
+
+                  {/* Clean Top Centered Typography matching ykcLoLtWL spotlight frames */}
+                  <div className="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-black/85 via-black/45 to-transparent px-5 pt-6 pb-10 text-center">
+                    <h3 className="text-lg leading-snug font-bold tracking-tight text-white drop-shadow sm:text-2xl">
+                      {activeProject.title}
+                    </h3>
+                    <p className="mt-1 text-[11px] font-medium text-blue-200/90">
+                      {activeProject.subtitle}
+                    </p>
+                  </div>
+
+                  {/* Clean Bottom Action Hint */}
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-center bg-gradient-to-t from-black/90 to-transparent py-4">
+                    <span className="rounded-full border border-white/20 bg-white/10 px-3.5 py-1 font-mono text-[10px] text-white backdrop-blur-md">
+                      Click to View Project
+                    </span>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
 
           {/* Minimal Bottom Control Bar */}
-          <div className="relative z-20 mt-6 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-5 sm:flex-row">
+          <div className="relative z-20 mt-4 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-5 sm:flex-row">
             <div className="text-center sm:text-left">
               <p className="text-sm font-semibold text-white">
                 {activeProject.title}
@@ -464,9 +553,7 @@ export function SelectedWorkSection() {
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={() =>
-                  setActiveIndex((prev) => (prev - 1 + count) % count)
-                }
+                onClick={() => jumpTo(activeIndex - 1)}
                 aria-label="Previous project"
                 className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-200 hover:border-blue-400 cursor-pointer"
               >
@@ -479,7 +566,7 @@ export function SelectedWorkSection() {
                     key={p.id}
                     type="button"
                     aria-label={`Focus ${p.title}`}
-                    onClick={() => setActiveIndex(idx)}
+                    onClick={() => jumpTo(idx)}
                     className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                       idx === activeIndex
                         ? "w-6 bg-blue-400"
@@ -491,7 +578,7 @@ export function SelectedWorkSection() {
 
               <button
                 type="button"
-                onClick={() => setActiveIndex((prev) => (prev + 1) % count)}
+                onClick={() => jumpTo(activeIndex + 1)}
                 aria-label="Next project"
                 className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-200 hover:border-blue-400 cursor-pointer"
               >
@@ -503,11 +590,14 @@ export function SelectedWorkSection() {
               {!prefersReduced && (
                 <button
                   type="button"
-                  onClick={() => setAutoRotate((prev) => !prev)}
+                  onClick={() => {
+                    setAutoShowcase((prev) => !prev);
+                    setPhase("ring");
+                  }}
                   className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-slate-200 hover:border-blue-400 cursor-pointer"
                 >
-                  {autoRotate ? <Pause size={10} /> : <Play size={10} />}
-                  <span>{autoRotate ? "AUTO ROTATE" : "PAUSED"}</span>
+                  {autoShowcase ? <Pause size={10} /> : <Play size={10} />}
+                  <span>{autoShowcase ? "AUTO SHOWCASE" : "PAUSED"}</span>
                 </button>
               )}
               <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-slate-300">
@@ -519,7 +609,7 @@ export function SelectedWorkSection() {
         </div>
       </div>
 
-      {/* Subtle Zoom/Spring Transition Detail View Modal */}
+      {/* Detailed Project View Modal */}
       <AnimatePresence>
         {selectedProject && (
           <motion.div
