@@ -57,7 +57,7 @@ export const PERSONAL_INFO = {
   role: "AI/ML Developer | Python Developer | GenAI Developer",
   headline: "I Build Intelligent Applications That Turn Ideas Into Reality.",
   heroDescription:
-    "Building practical Artificial Intelligence, Machine Learning, Deep Learning, and Python applications with clean engineering.",
+    "Building practical Artificial Intelligence, Machine Learning, Deep Learning and Generative AI applications with Python and modern technologies.",
   intro:
     "I am an AI/ML, Python, and GenAI Developer passionate about turning complex datasets and bold ideas into intelligent, real-world applications. From predictive machine learning models to interactive voice and web systems, I build practical software crafted for real impact.",
   location: "Haryana, India",

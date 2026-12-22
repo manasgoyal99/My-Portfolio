@@ -41,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-full bg-[#060914] text-[#F8FAFC] flex flex-col selection:bg-blue-500/25">
+      <body className="min-h-full bg-[#05070D] text-[#F8FAFC] flex flex-col selection:bg-blue-500/25">
         {children}
       </body>
     </html>

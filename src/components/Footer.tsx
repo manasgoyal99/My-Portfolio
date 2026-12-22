@@ -6,14 +6,14 @@ import { GitHubIcon, LinkedInIcon } from "./SocialIcons";
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-[#0C2146]/10 bg-white/80 py-12 transition-colors duration-300 dark:border-white/10 dark:bg-[#080F1E]">
+    <footer className="relative border-t border-white/10 bg-[#05070D] py-12 text-white">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 sm:px-8 md:flex-row md:items-center md:justify-between">
         <div>
           <a href="#top" className="inline-block focus:outline-none">
             <MGLogo />
           </a>
-          <p className="mt-2 font-mono text-xs text-[#0C2146]/70 dark:text-slate-400">
-            MANAS GOYAL · Aspiring AI &amp; GenAI Developer ·{" "}
+          <p className="mt-2 font-mono text-xs text-slate-400">
+            MANAS GOYAL · AI/ML, Python &amp; GenAI Developer ·{" "}
             {PERSONAL_INFO.location}
           </p>
         </div>

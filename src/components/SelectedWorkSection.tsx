@@ -398,7 +398,7 @@ export function SelectedWorkSection() {
   return (
     <section
       id="work"
-      className="relative overflow-hidden border-t border-white/10 bg-[#060914] py-20 sm:py-28"
+      className="relative overflow-hidden border-t border-white/10 bg-[#05070D] py-20 sm:py-28"
     >
       {/* Soft Studio Blue Ambient Backlight across full section width */}
       <div
