@@ -6,8 +6,8 @@ import { GitHubIcon, LinkedInIcon } from "./SocialIcons";
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-white/10 bg-[#05070D] py-12 text-white">
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 sm:px-8 md:flex-row md:items-center md:justify-between">
+    <footer className="relative border-t border-white/[0.08] bg-[#06080F] py-10 text-white">
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 sm:px-8 md:flex-row md:items-center md:justify-between">
         <div>
           <a href="#top" className="inline-block focus:outline-none">
             <MGLogo />
@@ -18,12 +18,12 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-4 font-mono text-xs text-[#0C2146]/75 dark:text-slate-300">
+        <div className="flex flex-wrap items-center gap-4 font-mono text-xs text-slate-300">
           <a
             href={PERSONAL_INFO.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 transition-colors hover:text-[#104A9C] dark:hover:text-[#DFB963]"
+            className="inline-flex items-center gap-1.5 transition-colors hover:text-sky-400"
           >
             <GitHubIcon size={14} />
             <span>GitHub</span>
@@ -33,7 +33,7 @@ export function Footer() {
             href={PERSONAL_INFO.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 transition-colors hover:text-[#104A9C] dark:hover:text-[#DFB963]"
+            className="inline-flex items-center gap-1.5 transition-colors hover:text-sky-400"
           >
             <LinkedInIcon size={14} />
             <span>LinkedIn</span>
@@ -41,15 +41,15 @@ export function Footer() {
           <span className="opacity-30">|</span>
           <a
             href={`mailto:${PERSONAL_INFO.email}`}
-            className="inline-flex items-center gap-1.5 transition-colors hover:text-[#104A9C] dark:hover:text-[#DFB963]"
+            className="inline-flex items-center gap-1.5 transition-colors hover:text-sky-400"
           >
             <Mail size={14} />
             <span>Email</span>
           </a>
         </div>
 
-        <p className="font-mono text-xs text-[#0C2146]/60 dark:text-slate-400">
-          Copyright 2026 Manas Goyal.
+        <p className="font-mono text-xs text-slate-500">
+          © 2026 Manas Goyal
         </p>
       </div>
     </footer>

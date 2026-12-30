@@ -61,6 +61,9 @@ function buildPrintableHtml(): string {
   </header>
   <h2>Profile Summary</h2>
   <p style="font-size:13px;">${PERSONAL_INFO.intro}</p>
+  <h2>Education & Training</h2>
+  <p style="margin:4px 0;font-size:13px;"><strong>${PERSONAL_INFO.degree}</strong> — ${PERSONAL_INFO.university}</p>
+  <p style="margin:4px 0;font-size:13px;"><strong>Training:</strong> ${PERSONAL_INFO.training}</p>
   <h2>Technical Skills</h2>
   ${skillRows}
   <h2>Projects</h2>
@@ -104,18 +107,18 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
           role="dialog"
           aria-modal="true"
           aria-label="Manas Goyal Resume Preview"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-xl sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md sm:p-6"
         >
           <motion.div
-            initial={{ opacity: 0, y: 18, scale: 0.97 }}
+            initial={{ opacity: 0, y: 14, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.97 }}
-            transition={{ duration: 0.22 }}
+            exit={{ opacity: 0, y: 10, scale: 0.97 }}
+            transition={{ duration: 0.2 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-[26px] border border-[#0C2146]/15 bg-white p-6 text-[#0C2146] shadow-2xl dark:border-white/15 dark:bg-[#0A0D18] dark:text-white sm:p-8"
+            className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-white/15 bg-[#0B101C] p-6 text-white shadow-2xl sm:p-8"
           >
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#0C2146]/10 pb-4 dark:border-white/10">
-              <span className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#104A9C] uppercase dark:text-blue-400">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+              <span className="font-mono text-[11px] font-semibold tracking-[0.2em] text-sky-400 uppercase">
                 RESUME PREVIEW
               </span>
 
@@ -123,7 +126,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                 <button
                   type="button"
                   onClick={handlePrint}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#0C2146]/15 bg-[#EEF4FD] px-3.5 py-1.5 text-xs font-medium text-[#0C2146] hover:border-[#104A9C] dark:border-white/15 dark:bg-[#101423] dark:text-slate-200 dark:hover:border-blue-400 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-[#06080F] px-3.5 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-sky-400 hover:text-white cursor-pointer"
                 >
                   <Printer size={13} />
                   <span>Print / Save PDF</span>
@@ -132,7 +135,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                 <button
                   type="button"
                   onClick={handleDownloadHtml}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#104A9C] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#0D3E84] dark:bg-white dark:text-[#05060B] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-1.5 text-xs font-semibold text-[#06080F] transition-colors hover:bg-slate-200 cursor-pointer"
                 >
                   <Download size={13} />
                   <span>Download Resume</span>
@@ -142,7 +145,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                   type="button"
                   onClick={onClose}
                   aria-label="Close resume preview"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#0C2146]/15 text-[#0C2146] dark:border-white/15 dark:text-slate-200 cursor-pointer"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 text-slate-300 transition-colors hover:border-white hover:text-white cursor-pointer"
                 >
                   <X size={15} />
                 </button>
@@ -151,21 +154,21 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
 
             <div className="mt-6 space-y-6">
               <div>
-                <h2 className="font-serif-display text-3xl sm:text-4xl">
+                <h2 className="text-3xl font-bold tracking-tight text-white">
                   {PERSONAL_INFO.name}
                 </h2>
-                <p className="mt-1 font-mono text-xs font-semibold tracking-[0.18em] text-[#104A9C] uppercase dark:text-blue-400">
+                <p className="mt-1 font-mono text-xs font-semibold tracking-[0.16em] text-sky-400 uppercase">
                   {PERSONAL_INFO.role}
                 </p>
 
-                <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-[11px] text-[#0C2146]/70 dark:text-slate-300">
+                <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-[11px] text-slate-300">
                   <span className="inline-flex items-center gap-1">
                     <MapPin size={12} />
                     {PERSONAL_INFO.location}
                   </span>
                   <a
                     href={`mailto:${PERSONAL_INFO.email}`}
-                    className="inline-flex items-center gap-1 hover:underline"
+                    className="inline-flex items-center gap-1 hover:text-sky-300"
                   >
                     <Mail size={12} />
                     {PERSONAL_INFO.email}
@@ -174,7 +177,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                     href={PERSONAL_INFO.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 hover:underline"
+                    className="inline-flex items-center gap-1 hover:text-sky-300"
                   >
                     GitHub <ArrowUpRight size={11} />
                   </a>
@@ -182,33 +185,46 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                     href={PERSONAL_INFO.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 hover:underline"
+                    className="inline-flex items-center gap-1 hover:text-sky-300"
                   >
                     LinkedIn <ArrowUpRight size={11} />
                   </a>
                 </div>
               </div>
 
-              <div className="border-t border-[#0C2146]/10 pt-4 dark:border-white/10">
-                <p className="font-mono text-[10px] font-semibold tracking-[0.18em] text-[#104A9C] uppercase dark:text-blue-400">
+              <div className="border-t border-white/10 pt-4">
+                <p className="font-mono text-[10px] font-semibold tracking-[0.18em] text-sky-400 uppercase">
                   SUMMARY
                 </p>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#0C2146]/80 dark:text-slate-300">
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
                   {PERSONAL_INFO.intro}
                 </p>
               </div>
 
-              <div className="border-t border-[#0C2146]/10 pt-4 dark:border-white/10">
-                <p className="font-mono text-[10px] font-semibold tracking-[0.18em] text-[#104A9C] uppercase dark:text-blue-400">
+              <div className="border-t border-white/10 pt-4">
+                <p className="font-mono text-[10px] font-semibold tracking-[0.18em] text-sky-400 uppercase">
+                  EDUCATION &amp; TRAINING
+                </p>
+                <p className="mt-2 text-xs text-slate-200">
+                  <strong className="text-white">{PERSONAL_INFO.degree}</strong>{" "}
+                  — {PERSONAL_INFO.university}
+                </p>
+                <p className="mt-1 text-xs text-slate-300">
+                  {PERSONAL_INFO.training}
+                </p>
+              </div>
+
+              <div className="border-t border-white/10 pt-4">
+                <p className="font-mono text-[10px] font-semibold tracking-[0.18em] text-sky-400 uppercase">
                   TECHNICAL SKILLS
                 </p>
                 <div className="mt-2.5 space-y-2 text-xs">
                   {SKILL_CATEGORIES.map((cat) => (
                     <div key={cat.id}>
-                      <span className="font-semibold text-[#0C2146] dark:text-white">
+                      <span className="font-semibold text-white">
                         {cat.title}:{" "}
                       </span>
-                      <span className="text-[#0C2146]/75 dark:text-slate-300">
+                      <span className="text-slate-300">
                         {cat.items.join(", ")}
                       </span>
                     </div>
@@ -216,8 +232,8 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                 </div>
               </div>
 
-              <div className="border-t border-[#0C2146]/10 pt-4 dark:border-white/10">
-                <p className="font-mono text-[10px] font-semibold tracking-[0.18em] text-[#104A9C] uppercase dark:text-blue-400">
+              <div className="border-t border-white/10 pt-4">
+                <p className="font-mono text-[10px] font-semibold tracking-[0.18em] text-sky-400 uppercase">
                   FEATURED PROJECTS
                 </p>
                 <div className="mt-2.5 space-y-3">
@@ -225,12 +241,12 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                     (project) => (
                       <div
                         key={project.id}
-                        className="rounded-xl border border-[#0C2146]/10 bg-[#EEF4FD]/60 p-3 dark:border-white/10 dark:bg-white/[0.03]"
+                        className="rounded-xl border border-white/10 bg-[#06080F] p-3.5"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <p className="text-xs font-semibold text-[#0C2146] dark:text-white">
+                          <p className="text-xs font-semibold text-white">
                             {project.title} ·{" "}
-                            <span className="font-normal opacity-75">
+                            <span className="font-normal text-slate-400">
                               {project.subtitle}
                             </span>
                           </p>
@@ -239,14 +255,14 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                               href={project.githubUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 font-mono text-[10px] text-[#104A9C] hover:underline dark:text-blue-400"
+                              className="inline-flex items-center gap-1 font-mono text-[10px] text-sky-400 hover:underline"
                             >
                               <span>GitHub</span>
                               <ArrowUpRight size={10} />
                             </a>
                           )}
                         </div>
-                        <p className="mt-1 text-xs text-[#0C2146]/75 dark:text-slate-300">
+                        <p className="mt-1 text-xs text-slate-300">
                           {project.description}
                         </p>
                       </div>

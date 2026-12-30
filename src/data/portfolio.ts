@@ -57,16 +57,17 @@ export const PERSONAL_INFO = {
   role: "AI/ML Developer | Python Developer | GenAI Developer",
   headline: "I Build Intelligent Applications That Turn Ideas Into Reality.",
   heroDescription:
-    "Building practical Artificial Intelligence, Machine Learning, Deep Learning and Generative AI applications with Python and modern technologies.",
+    "Building practical Artificial Intelligence, Machine Learning, Deep Learning, and Python applications with structured engineering and clean interfaces.",
   intro:
-    "I am an AI/ML, Python, and GenAI Developer passionate about turning complex datasets and bold ideas into intelligent, real-world applications. From predictive machine learning models to interactive voice and web systems, I build practical software crafted for real impact.",
+    "I am an AI/ML, Python, and GenAI Developer passionate about turning raw datasets and real-world ideas into intelligent, dependable software. From data preprocessing and predictive modeling to Flask and Streamlit applications, I focus on practical systems built cleanly.",
   location: "Haryana, India",
   email: "manasgoyal99@gmail.com",
   github: "https://github.com/manasgoyal99",
   linkedin: "https://www.linkedin.com/in/manas-goyal-08ba4b352/",
   portfolio: "https://my-portfolio-psi-six-yhcrdavfyq.vercel.app/",
-  profileImage: "/images/manas-hero-bg.jpg",
-  passImage: "/images/manas-pass.jpg",
+  degree: "BCA — Bachelor of Computer Applications",
+  university: "Maharaja Ranjit Singh Punjab Technical University, Bathinda",
+  training: "Python, Data Analysis & AI/ML Training — Excellence Technology",
 };
 
 export const PROJECTS: ProjectItem[] = [

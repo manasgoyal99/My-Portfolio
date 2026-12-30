@@ -48,26 +48,24 @@ export function LearningTimelineSection() {
   return (
     <section
       id="timeline"
-      className="relative border-t border-[#0C2146]/10 py-20 dark:border-white/10 sm:py-28"
+      className="relative border-t border-white/[0.08] py-20 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="flex items-end justify-between gap-4 border-b border-[#0C2146]/10 pb-8 dark:border-white/10">
+        <div className="flex items-end justify-between gap-4 border-b border-white/[0.08] pb-7">
           <div>
-            <p className="font-mono text-[11px] font-semibold tracking-[0.24em] text-[#1D63C5] uppercase dark:text-[#DFB963]">
+            <p className="font-mono text-[11px] font-semibold tracking-[0.22em] text-sky-400 uppercase">
               LEARNING TIMELINE
             </p>
-            <h2 className="font-serif-display mt-2 text-4xl tracking-tight text-[#0C2146] dark:text-[#F6F2E9] sm:text-5xl">
+            <h2 className="font-serif-display mt-2 text-4xl tracking-tight text-white sm:text-5xl">
               Journey into{" "}
-              <span className="italic text-[#104A9C] dark:text-[#DFB963]">
-                AI &amp; ML
-              </span>
+              <span className="italic text-sky-400">AI &amp; ML</span>
             </h2>
-            <p className="mt-2.5 text-sm text-[#0C2146]/65 dark:text-slate-400">
+            <p className="mt-2.5 text-sm text-slate-400">
               From Python fundamentals and Excellence Technology training to
-              Generative AI applications
+              Machine Learning and Generative AI applications.
             </p>
           </div>
-          <span aria-hidden="true" className="watermark-num text-6xl sm:text-8xl">
+          <span aria-hidden="true" className="watermark-num text-6xl sm:text-7xl">
             05
           </span>
         </div>
@@ -75,45 +73,45 @@ export function LearningTimelineSection() {
         <div ref={containerRef} className="relative mt-12 pl-7 sm:pl-10">
           <div
             aria-hidden="true"
-            className="absolute top-2 bottom-2 left-2.5 w-px bg-[#0C2146]/15 dark:bg-white/10 sm:left-3.5"
+            className="absolute top-2 bottom-2 left-2.5 w-px bg-white/10 sm:left-3.5"
           />
           <div
             ref={lineRef}
             aria-hidden="true"
             style={{ transformOrigin: "top center" }}
-            className="absolute top-2 bottom-2 left-2.5 w-px bg-gradient-to-b from-[#104A9C] via-[#0891B2] to-emerald-500 dark:from-[#DFB963] dark:via-[#F6F2E9] dark:to-emerald-400 sm:left-3.5"
+            className="absolute top-2 bottom-2 left-2.5 w-px bg-gradient-to-b from-blue-500 via-sky-400 to-emerald-400 sm:left-3.5"
           />
 
-          <div className="space-y-6">
+          <div className="space-y-5">
             {TIMELINE_STAGES.map((item, idx) => (
               <motion.div
                 key={item.stage}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.18 }}
-                transition={{ duration: 0.45, delay: idx * 0.04 }}
+                transition={{ duration: 0.4, delay: idx * 0.04 }}
                 className="group relative"
               >
                 <span
                   aria-hidden="true"
-                  className="absolute top-7 -left-[22px] h-2.5 w-2.5 rounded-full border border-[#104A9C] bg-[#EEF4FD] transition-transform duration-300 group-hover:scale-125 dark:border-[#DFB963] dark:bg-[#0B1324] sm:-left-[30px]"
+                  className="absolute top-7 -left-[22px] h-2.5 w-2.5 rounded-full border border-sky-400 bg-[#06080F] transition-transform duration-200 group-hover:scale-125 sm:-left-[30px]"
                 />
 
-                <div className="arch-card rounded-[22px] p-6">
+                <div className="arch-card rounded-2xl p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-serif-display text-xl italic text-[#104A9C] dark:text-[#DFB963]">
+                    <span className="font-mono text-xs font-semibold text-sky-400">
                       {item.stage}
                     </span>
-                    <span className="font-mono text-[11px] text-[#0C2146]/60 dark:text-slate-400">
+                    <span className="font-mono text-[11px] text-slate-400">
                       {item.context}
                     </span>
                   </div>
 
-                  <h3 className="font-serif-display mt-2 text-2xl text-[#0C2146] dark:text-[#F6F2E9]">
+                  <h3 className="mt-2 text-xl font-bold tracking-tight text-white">
                     {item.title}
                   </h3>
 
-                  <p className="mt-2 text-sm leading-relaxed text-[#0C2146]/70 dark:text-slate-300">
+                  <p className="mt-2 text-sm leading-relaxed text-slate-300">
                     {item.description}
                   </p>
 
@@ -121,7 +119,7 @@ export function LearningTimelineSection() {
                     {item.focus.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-md border border-[#0C2146]/10 bg-[#EEF4FD] px-2.5 py-1 font-mono text-[10px] text-[#0C2146]/80 dark:border-white/10 dark:bg-[#0B1324] dark:text-slate-300"
+                        className="rounded-md border border-white/[0.08] bg-[#06080F] px-2.5 py-1 font-mono text-[10px] text-slate-300"
                       >
                         {tag}
                       </span>

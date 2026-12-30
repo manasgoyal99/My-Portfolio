@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Manas Goyal · AI/ML Developer | Python Developer | Aspiring GenAI Engineer",
+  title: "Manas Goyal · AI/ML, Python & GenAI Developer",
   description:
-    "Cinematic AI/ML & Generative AI developer portfolio of Manas Goyal (Haryana, India) featuring Machine Learning, Deep Learning, Generative AI, and Python applications.",
+    "Developer portfolio of Manas Goyal (Haryana, India) — building practical Machine Learning, Deep Learning, Generative AI, and Python applications.",
   keywords: [
     "Manas Goyal",
     "AI/ML Developer",
     "Python Developer",
-    "Aspiring GenAI Engineer",
+    "GenAI Developer",
     "Machine Learning",
     "Deep Learning",
     "LangChain",
@@ -17,9 +17,9 @@ export const metadata: Metadata = {
     "Portfolio",
   ],
   openGraph: {
-    title: "Manas Goyal · AI/ML Developer | Python Developer | Aspiring GenAI Engineer",
+    title: "Manas Goyal · AI/ML, Python & GenAI Developer",
     description:
-      "I Build Intelligent Applications That Turn Ideas Into Reality.",
+      "Building practical Machine Learning, Deep Learning, and Python software.",
     url: "https://my-portfolio-psi-six-yhcrdavfyq.vercel.app/",
     siteName: "Manas Goyal Portfolio",
     type: "website",
@@ -37,11 +37,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-full bg-[#05070D] text-[#F8FAFC] flex flex-col selection:bg-blue-500/25">
+      <body className="min-h-full bg-[#06080F] text-[#F8FAFC] flex flex-col selection:bg-blue-500/25">
         {children}
       </body>
     </html>

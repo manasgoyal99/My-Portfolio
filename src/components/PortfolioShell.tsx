@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import { MotionConfig } from "framer-motion";
-import { PageLoader } from "./PageLoader";
 import { Navbar } from "./Navbar";
 import { HeroSection } from "./HeroSection";
 import { AboutSection } from "./AboutSection";
@@ -15,20 +14,15 @@ import { Footer } from "./Footer";
 import { ResumeModal } from "./ResumeModal";
 
 export function PortfolioShell() {
-  const [introOpen, setIntroOpen] = useState(true);
   const [resumeOpen, setResumeOpen] = useState(false);
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen overflow-x-clip bg-[#05070D] text-[#F8FAFC]">
-        <PageLoader
-          visible={introOpen}
-          onClose={() => setIntroOpen(false)}
-        />
-        <Navbar />
+      <div className="relative min-h-screen overflow-x-clip bg-[#06080F] text-[#F8FAFC]">
+        <Navbar onOpenResume={() => setResumeOpen(true)} />
 
         <main className="relative z-10">
-          <HeroSection />
+          <HeroSection onOpenResume={() => setResumeOpen(true)} />
           <AboutSection onOpenResume={() => setResumeOpen(true)} />
           <SelectedWorkSection />
           <ApproachSection />
